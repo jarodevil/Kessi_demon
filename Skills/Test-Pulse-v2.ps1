@@ -1,0 +1,1 @@
+Write-Host '[PULS v2 ZNALEZIONY] Skrypt Test-Pulse-v2.ps1 zostal wykonany.'

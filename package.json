@@ -1,0 +1,33 @@
+{
+  "name": "kessi-demon",
+  "version": "14.0.0",
+  "type": "module",
+  "description": "Demon_Kessi v14 'Odrodzenie Demon' — Neural Architect & Autonomous Multi-Agent System",
+  "main": "KessiBridge.js",
+  "scripts": {
+    "start": "node KessiBridge.js",
+    "dev": "node --watch KessiBridge.js",
+    "bootstrap": "powershell -ExecutionPolicy Bypass -File Kessi_Bootstrap.ps1",
+    "service:install": "powershell -ExecutionPolicy Bypass -File Install-KessiService.ps1 -Action install",
+    "service:status": "powershell -ExecutionPolicy Bypass -File Install-KessiService.ps1 -Action status",
+    "repair": "node -e \"fetch('http://127.0.0.1:11435/api/self_repair').then(r=>r.json()).then(d=>console.log(JSON.stringify(d,null,2)))\""
+  },
+  "dependencies": {
+    "@genkit-ai/googleai": "^1.28.0",
+    "@google/genai": "^1.5.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^13.8.0",
+    "genkit": "^1.40.0",
+    "googleapis": "^144.0.0",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "Kessi Neural Architect Team",
+  "license": "UNLICENSED"
+}

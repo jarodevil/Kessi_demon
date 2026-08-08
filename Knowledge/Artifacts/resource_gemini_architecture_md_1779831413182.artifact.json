@@ -1,0 +1,12 @@
+{
+  "name": "Resource_Gemini_Architecture_md_1779831413182",
+  "type": "resource_index",
+  "content": "The Gemini_Architecture.md file provides a summary of the AI and Multi-Agent architecture used in the Kessi ecosystem. It highlights the mechanisms for function calling, composition, batch processing, and computer use, emphasizing the hybrid integration between local and cloud-based processing. The file encourages users to explore the available tools and knowledge base for optimal performance.",
+  "metadata": {
+    "originalPath": "E:\\Kessi_Demon\\Knowledge\\Gemini_Architecture.md",
+    "fileSize": 2702,
+    "lastModified": "2026-04-21T06:56:06.216Z",
+    "type": ".md"
+  },
+  "timestamp": "2026-05-26T21:36:53.182Z"
+}

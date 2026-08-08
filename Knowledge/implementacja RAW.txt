@@ -1,0 +1,457 @@
+[DOKUMENT KONTEKSTOWY DLA AI] Moduł Przeglądarkowego Dekodera RAW (PWA)
+1. Kontekst Projektu i Cel
+Celem jest zbudowanie profesjonalnego modułu do aplikacji PWA (Progressive Web App) służącej do edycji zdjęć. Moduł ma za zadanie odczytywać surowe pliki z aparatów cyfrowych (tzw. pliki RAW: NEF, DNG, CR2, ARW), dekodować je, przeprowadzać proces odmozaikowania (demosaicing) i renderować pełnokolorowy obraz na elemencie <canvas>.
+Wszystkie operacje muszą odbywać się w 100% po stronie klienta (w przeglądarce użytkownika, offline), bez wysyłania 40-megabajtowych plików na serwer.
+
+2. Podstawy Technologiczne i Prawne
+Technologia Dekodowania: Używamy otwartych standardów inżynierii wstecznej. Złotym standardem jest silnik LibRaw. W środowisku przeglądarkowym korzystamy z jego portu do WebAssembly (WASM), np. paczki libraw.js lub modułów opartych na magick-wasm. Działanie to jest w pełni legalne (nie łamie DRM) i polega na interpolacji danych z matrycy (zazwyczaj filtru Bayera) do przestrzeni RGB.
+
+Architektura: Aby uniknąć zablokowania głównego wątku przeglądarki (UI) podczas dekodowania ciężkich plików, operacja korzystania z WASM musi być bezwzględnie oddelegowana do Web Workera.
+
+Wydajność: Dane między głównym wątkiem a Workerem przesyłamy za pomocą ArrayBuffer jako tzw. Transferable Objects, aby unikać kopiowania dużych bloków pamięci RAM.
+
+3. Przepływ Danych (Workflow)
+Użytkownik przeciąga plik RAW (Drag & Drop) do wyznaczonej strefy w interfejsie PWA.
+
+Główny wątek (UI) odczytuje plik za pomocą FileReader jako surowe bajty (ArrayBuffer).
+
+Wątek UI wysyła bajty do Web Workera. Wyświetla się animacja ładowania.
+
+Web Worker inicjalizuje moduł WASM (LibRaw), ładuje bajty do wirtualnego systemu plików WASM i wykonuje processRaw (domyślnie uwzględniając balans bieli z aparatu: use_camera_wb=True).
+
+Worker wyciąga zdekodowaną macierz pikseli (RGB/RGBA) i odsyła ją do głównego wątku.
+
+Główny wątek rysuje otrzymane piksele za pomocą ImageData na elemencie <canvas>.
+
+4. Wzorzec Kodu (Boilerplate)
+Poniżej znajduje się kompletny szkielet implementacji uwzględniający Drag & Drop oraz komunikację z Workerem. Użyj go jako bazy do rozbudowy aplikacji.
+
+Plik: index.html (Interfejs UI z Drag & Drop)
+HTML
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA RAW Editor</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #121212; color: #fff; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        
+        /* Styl dla strefy Drag & Drop */
+        #dropZone {
+            width: 100%; max-width: 600px; height: 150px; 
+            border: 2px dashed #4caf50; border-radius: 10px;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; color: #4caf50; font-size: 1.2rem;
+            transition: background 0.3s, border-color 0.3s;
+            cursor: pointer; margin-bottom: 20px;
+        }
+        #dropZone.dragover { background: rgba(76, 175, 80, 0.2); border-color: #81c784; }
+        
+        canvas { max-width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.5); background: #000; border-radius: 8px; }
+        .loader { display: none; margin-bottom: 20px; color: #ffeb3b; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Dekoder RAW w Przeglądarce</h2>
+    
+    <div id="dropZone">
+        Przeciągnij i upuść plik RAW (NEF, DNG, CR2) tutaj<br>lub kliknij, aby wybrać.
+    </div>
+    <input type="file" id="fileInput" accept=".nef,.dng,.cr2,.arw" style="display: none;" />
+    
+    <div id="loadingStatus" class="loader">Przetwarzanie pliku przez WebAssembly...</div>
+    <canvas id="photoCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
+Plik: app.js (Główny Wątek / UI)
+JavaScript
+const worker = new Worker('raw-worker.js');
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const canvas = document.getElementById('photoCanvas');
+const ctx = canvas.getContext('2d');
+const loadingStatus = document.getElementById('loadingStatus');
+
+// --- Obsługa Drag & Drop ---
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+});
+
+dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length > 0) processFile(e.dataTransfer.files[0]);
+});
+
+// Obsługa kliknięcia (fallback)
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) processFile(e.target.files[0]);
+});
+
+// --- Główna funkcja wysyłająca plik do Workera ---
+function processFile(file) {
+    const validExts = ['.dng', '.nef', '.cr2', '.arw'];
+    const isRaw = validExts.some(ext => file.name.toLowerCase().endsWith(ext));
+    if (!isRaw) return alert("Proszę wybrać plik RAW (DNG, NEF, CR2, ARW).");
+
+    loadingStatus.style.display = 'block';
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const arrayBuffer = e.target.result;
+        // Przekazanie ArrayBuffer jako Transferable Object do workera
+        worker.postMessage({ type: 'PROCESS_RAW', data: arrayBuffer }, [arrayBuffer]);
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+// --- Odbiór danych z Workera ---
+worker.onmessage = (event) => {
+    const message = event.data;
+    if (message.type === 'SUCCESS') {
+        loadingStatus.style.display = 'none';
+        const { width, height, pixels } = message.payload;
+        
+        canvas.width = width;
+        canvas.height = height;
+        const imageData = new ImageData(new Uint8ClampedArray(pixels), width, height);
+        ctx.putImageData(imageData, 0, 0);
+    } else if (message.type === 'ERROR') {
+        loadingStatus.style.display = 'none';
+        alert("Błąd WebAssembly: " + message.payload);
+    }
+};
+Plik: raw-worker.js (Logika w tle)
+JavaScript
+// Instrukcja dla integracji WASM: W tym miejscu należy zaimportować bibliotekę
+// np. importScripts('libraw.js');
+
+self.onmessage = async (event) => {
+    if (event.data.type === 'PROCESS_RAW') {
+        const rawBuffer = event.data.data;
+
+        try {
+            // --- IMPLEMENTACJA WASM (np. LibRaw) ---
+            // 1. const wasmModule = await LibRaw();
+            // 2. wasmModule.FS.writeFile('/virtual/input.raw', new Uint8Array(rawBuffer));
+            // 3. const decoded = wasmModule.process('/virtual/input.raw', { useCameraWb: true });
+            // 4. const { width, height, rgbaPixels } = decoded;
+            
+            // Symulacja zwracanych danych na potrzeby testów architektury (do usunięcia w produkcji)
+            const width = 1024;
+            const height = 768;
+            const rgbaPixels = new Uint8ClampedArray(width * height * 4);
+            for(let i = 0; i < rgbaPixels.length; i += 4) {
+                rgbaPixels[i] = 40; rgbaPixels[i+1] = 40; rgbaPixels[i+2] = 40; rgbaPixels[i+3] = 255; 
+            }
+            
+            self.postMessage({
+                type: 'SUCCESS',
+                payload: { width, height, pixels: rgbaPixels.buffer }
+            }, [rgbaPixels.buffer]); // Wysyłka jako Transferable
+
+        } catch (error) {
+            self.postMessage({ type: 'ERROR', payload: error.message });
+        }
+    }
+};
+5. Zadania i Instrukcje dla Asystenta AI
+Jako model językowy analizujący ten kontekst, Twoim zadaniem jest pomoc użytkownikowi w następujących krokach (czekaj na jego komendy):
+
+Zastąpienie "symulacji" w raw-worker.js docelowym kodem integracyjnym wybranej przez użytkownika biblioteki (np. magick-wasm lub skompilowanym LibRaw).
+
+Zaprojektowanie narzędzi w interfejsie UI (suwaki jasności, kontrastu) i dodanie logiki, która modyfikuje ImageData na elemencie Canvas.
+
+Zbudowanie funkcji eksportu wyrenderowanego płótna Canvas z powrotem na dysk użytkownika jako obraz .tiff lub .png.
+
+Jak tego użyć?
+Ten blok tekstowy stanowi "kompletny mózg" dla AI dotyczący Twojego problemu. Kiedy wkleisz go do AI Studio (np. w pole "System Instructions" lub po prostu jako pierwszą wiadomość w nowym czacie), AI od razu "zrozumie" całą zaawansowaną architekturę aplikacji, będzie wiedziało o Drag&Drop, Workerach i ograniczeniach PWA, dzięki czemu od razu wygeneruje dla Ciebie kod na poziomie profesjonalnym.
+
+Czy chciałbyś, abym na podstawie tego dokumentu przygotował dla Ciebie również funkcję (krok 3 z sekcji 5) pozwalającą na zapisanie/pobranie już przetworzonego zdjęcia na dysk, abyś miał gotowy pełny cykl życia pliku?
+
+Treść wiadomości Gemini
+Doskonała decyzja. Zbudowanie funkcji eksportu zamyka nam pełen cykl życia pliku: od wczytania surowych danych po stronie klienta, aż po zapisanie gotowego obrazu na dysk.
+
+Do zapisania tak dużych i szczegółowych obrazów wykorzystamy natywną dla przeglądarek metodę canvas.toBlob(). W przeciwieństwie do starszej metody toDataURL() (która generuje gigantyczny i powolny ciąg znaków tekstowych), toBlob() operuje na czystych danych binarnych, co jest znacznie wydajniejsze pamięciowo – a w przypadku renderowania 40-megabajtowych RAW-ów to absolutna konieczność.
+
+Oto jak musisz zaktualizować swój kod, aby dodać tę funkcję.
+
+1. Aktualizacja index.html (Dodanie przycisku)
+Dodajmy do interfejsu przycisk zapisu. Umieść ten fragment w pliku HTML tuż pod elementem <canvas>. Zauważ, że domyślnie jest on ukryty (display: none), a pokażemy go dopiero, gdy zdjęcie poprawnie się załaduje.
+
+HTML
+    <canvas id="photoCanvas"></canvas>
+    
+    <button id="downloadBtn" style="display: none; margin-top: 20px; padding: 10px 20px; font-size: 1.1rem; background-color: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        Zapisz zdjęcie jako PNG
+    </button>
+2. Aktualizacja app.js (Logika pobierania)
+Teraz dodajmy logikę obsługującą ten przycisk na samym dole pliku app.js, a także zmodyfikujmy nieco odbiór wiadomości z Workera, aby przycisk stał się widoczny po sukcesie.
+
+JavaScript
+// Na samej górze app.js dodaj referencję do nowego przycisku
+const downloadBtn = document.getElementById('downloadBtn');
+
+// --- ZMODYFIKOWANY Odbiór danych z Workera ---
+worker.onmessage = (event) => {
+    const message = event.data;
+    if (message.type === 'SUCCESS') {
+        loadingStatus.style.display = 'none';
+        const { width, height, pixels } = message.payload;
+        
+        canvas.width = width;
+        canvas.height = height;
+        const imageData = new ImageData(new Uint8ClampedArray(pixels), width, height);
+        ctx.putImageData(imageData, 0, 0);
+        
+        // NOWE: Pokaż przycisk zapisu po udanym wyrenderowaniu zdjęcia!
+        downloadBtn.style.display = 'block';
+        
+    } else if (message.type === 'ERROR') {
+        loadingStatus.style.display = 'none';
+        alert("Błąd WebAssembly: " + message.payload);
+    }
+};
+
+// --- NOWE: Obsługa kliknięcia przycisku zapisu ---
+downloadBtn.addEventListener('click', () => {
+    // Generujemy plik binarny (Blob) w formacie PNG z zawartości canvasu
+    canvas.toBlob((blob) => {
+        if (!blob) {
+            alert("Błąd podczas generowania pliku do pobrania.");
+            return;
+        }
+
+        // Tworzymy tymczasowy adres URL wskazujący na nasz plik w pamięci
+        const objectUrl = URL.createObjectURL(blob);
+        
+        // Tworzymy "wirtualny" link HTML i automatycznie w niego klikamy
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = objectUrl;
+        
+        // Nazwa, pod jaką plik zapisze się na dysku użytkownika
+        a.download = 'moje_wywolane_zdjecie.png'; 
+        
+        document.body.appendChild(a);
+        a.click();
+        
+        // Sprzątanie pamięci po kliknięciu
+        setTimeout(() => {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(objectUrl);
+        }, 100);
+        
+    }, 'image/png'); // Eksportujemy jako bezstratny format PNG
+});
+Jak to teraz działa?
+Użytkownik wrzuca plik RAW (Drag & Drop).
+
+// Na samej górze app.js dodaj referencję do nowego przycisku
+const downloadBtn = document.getElementById('downloadBtn');
+
+// --- ZMODYFIKOWANY Odbiór danych z Workera ---
+worker.onmessage = (event) => {
+    const message = event.data;
+    if (message.type === 'SUCCESS') {
+        loadingStatus.style.display = 'none';
+        const { width, height, pixels } = message.payload;
+        
+        canvas.width = width;
+        canvas.height = height;
+        const imageData = new ImageData(new Uint8ClampedArray(pixels), width, height);
+        ctx.putImageData(imageData, 0, 0);
+        
+        // NOWE: Pokaż przycisk zapisu po udanym wyrenderowaniu zdjęcia!
+        downloadBtn.style.display = 'block';
+        
+    } else if (message.type === 'ERROR') {
+        loadingStatus.style.display = 'none';
+        alert("Błąd WebAssembly: " + message.payload);
+    }
+};
+
+// --- NOWE: Obsługa kliknięcia przycisku zapisu ---
+downloadBtn.addEventListener('click', () => {
+    // Generujemy plik binarny (Blob) w formacie PNG z zawartości canvasu
+    canvas.toBlob((blob) => {
+        if (!blob) {
+            alert("Błąd podczas generowania pliku do pobrania.");
+            return;
+        }
+
+        // Tworzymy tymczasowy adres URL wskazujący na nasz plik w pamięci
+        const objectUrl = URL.createObjectURL(blob);
+        
+        // Tworzymy "wirtualny" link HTML i automatycznie w niego klikamy
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = objectUrl;
+        
+        // Nazwa, pod jaką plik zapisze się na dysku użytkownika
+        a.download = 'moje_wywolane_zdjecie.png'; 
+        
+        document.body.appendChild(a);
+        a.click();
+        
+        // Sprzątanie pamięci po kliknięciu
+        setTimeout(() => {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(objectUrl);
+        }, 100);
+        
+    }, 'image/png'); // Eksportujemy jako bezstratny format PNG
+});
+
+<canvas id="photoCanvas"></canvas>
+    
+    <button id="downloadBtn" style="display: none; margin-top: 20px; padding: 10px 20px; font-size: 1.1rem; background-color: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        Zapisz zdjęcie jako PNG
+    </button>
+    
+    
+    // Instrukcja dla integracji WASM: W tym miejscu należy zaimportować bibliotekę
+// np. importScripts('libraw.js');
+
+self.onmessage = async (event) => {
+    if (event.data.type === 'PROCESS_RAW') {
+        const rawBuffer = event.data.data;
+
+        try {
+            // --- IMPLEMENTACJA WASM (np. LibRaw) ---
+            // 1. const wasmModule = await LibRaw();
+            // 2. wasmModule.FS.writeFile('/virtual/input.raw', new Uint8Array(rawBuffer));
+            // 3. const decoded = wasmModule.process('/virtual/input.raw', { useCameraWb: true });
+            // 4. const { width, height, rgbaPixels } = decoded;
+            
+            // Symulacja zwracanych danych na potrzeby testów architektury (do usunięcia w produkcji)
+            const width = 1024;
+            const height = 768;
+            const rgbaPixels = new Uint8ClampedArray(width * height * 4);
+            for(let i = 0; i < rgbaPixels.length; i += 4) {
+                rgbaPixels[i] = 40; rgbaPixels[i+1] = 40; rgbaPixels[i+2] = 40; rgbaPixels[i+3] = 255; 
+            }
+            
+            self.postMessage({
+                type: 'SUCCESS',
+                payload: { width, height, pixels: rgbaPixels.buffer }
+            }, [rgbaPixels.buffer]); // Wysyłka jako Transferable
+
+        } catch (error) {
+            self.postMessage({ type: 'ERROR', payload: error.message });
+        }
+    }
+};
+
+const worker = new Worker('raw-worker.js');
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const canvas = document.getElementById('photoCanvas');
+const ctx = canvas.getContext('2d');
+const loadingStatus = document.getElementById('loadingStatus');
+
+// --- Obsługa Drag & Drop ---
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+});
+
+dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length > 0) processFile(e.dataTransfer.files[0]);
+});
+
+// Obsługa kliknięcia (fallback)
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) processFile(e.target.files[0]);
+});
+
+// --- Główna funkcja wysyłająca plik do Workera ---
+function processFile(file) {
+    const validExts = ['.dng', '.nef', '.cr2', '.arw'];
+    const isRaw = validExts.some(ext => file.name.toLowerCase().endsWith(ext));
+    if (!isRaw) return alert("Proszę wybrać plik RAW (DNG, NEF, CR2, ARW).");
+
+    loadingStatus.style.display = 'block';
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const arrayBuffer = e.target.result;
+        // Przekazanie ArrayBuffer jako Transferable Object do workera
+        worker.postMessage({ type: 'PROCESS_RAW', data: arrayBuffer }, [arrayBuffer]);
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+// --- Odbiór danych z Workera ---
+worker.onmessage = (event) => {
+    const message = event.data;
+    if (message.type === 'SUCCESS') {
+        loadingStatus.style.display = 'none';
+        const { width, height, pixels } = message.payload;
+        
+        canvas.width = width;
+        canvas.height = height;
+        const imageData = new ImageData(new Uint8ClampedArray(pixels), width, height);
+        ctx.putImageData(imageData, 0, 0);
+    } else if (message.type === 'ERROR') {
+        loadingStatus.style.display = 'none';
+        alert("Błąd WebAssembly: " + message.payload);
+    }
+};
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA RAW Editor</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #121212; color: #fff; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        
+        /* Styl dla strefy Drag & Drop */
+        #dropZone {
+            width: 100%; max-width: 600px; height: 150px; 
+            border: 2px dashed #4caf50; border-radius: 10px;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; color: #4caf50; font-size: 1.2rem;
+            transition: background 0.3s, border-color 0.3s;
+            cursor: pointer; margin-bottom: 20px;
+        }
+        #dropZone.dragover { background: rgba(76, 175, 80, 0.2); border-color: #81c784; }
+        
+        canvas { max-width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.5); background: #000; border-radius: 8px; }
+        .loader { display: none; margin-bottom: 20px; color: #ffeb3b; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Dekoder RAW w Przeglądarce</h2>
+    
+    <div id="dropZone">
+        Przeciągnij i upuść plik RAW (NEF, DNG, CR2) tutaj<br>lub kliknij, aby wybrać.
+    </div>
+    <input type="file" id="fileInput" accept=".nef,.dng,.cr2,.arw" style="display: none;" />
+    
+    <div id="loadingStatus" class="loader">Przetwarzanie pliku przez WebAssembly...</div>
+    <canvas id="photoCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

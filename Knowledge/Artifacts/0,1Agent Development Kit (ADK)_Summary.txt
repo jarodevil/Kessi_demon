@@ -1,0 +1,501 @@
+--- KESSI ARTIFACT: 0,1Agent Development Kit (ADK)_Summary.txt ---
+Strona g ł ówna
+Integracji
+Narzędzia i integracji dla
+agentów
+Zapoznaj si ę  z nast ę puj ą cymi gotowymi narz ę dziami i
+integracjami, które mo ż na u ż ywa ć  z agentami ADK.
+Informacje na temat tworzenia niestandardowych narz ę dzi
+można znale źć  w sekcji Niestandardowe narz ę dzia. Aby
+uzyskać informacje na temat dodawania integracji w ten
+katalog patrz Instrukcja wnoszeniu wk ł adu w integracj ę.
+Filtr: Wszystkie Kod Złącza
+Dane Google MCP
+Наблюдаемость Odporność
+Wyszukiwanie
+A2UI
+Twórz
+zaawansowane
+strukturalne
+interfejsy
+użytkownika od
+swoich agentów
+za pomoc ą
+protokołu "Agent-
+
+interfejs
+użytkownika"
+Adspirer
+Twórz kampanie
+reklamowe w
+Google, Meta,
+LinkedIn i TikTok
+Ads, zarz ą dzanie
+nimi i ich
+optymalizacja
+AG-interfejs
+UŻYTKOWNIKA
+Stwórz interfejs
+użytkownika czatu
+na żywo z
+transmisj ą
+strumieniow ą ,
+synchronizacj ą
+postaw i dzia ł a ń
+agenta
+Rejestr chmurze
+agentów Google
+Wykrywanie
+agentów sztucznej
+inteligencji i
+serwera MCP i
+dostęp do nich
+Wyszukaj agenta
+Wykonaj
+wyszukiwanie w
+swoich osobistych
+poglądach
+magazynach
+danych w trybie
+wyszukiwania
+agenta
+AgentMail
+Tworzenie
+skrzynek
+pocztowych dla
+agentów sztucznej
+inteligencji do
+wysyłania,
+odbierania
+wiadomo ś ci i
+zarządzanie nimi.
+
+AgentOps
+Powtórki sesji,
+metryki i
+monitorowanie dla
+agentów ADK
+AgentPhone
+Wykonuj
+połączenia
+telefoniczne,
+wysyłać SMS,
+zarządzanie
+numerami i twórz
+głosowych
+agentów ze
+sztuczną
+inteligencj ą
+Rejestr Google
+Cloud API
+Łączność  z
+usługami w
+chmurze Google
+jako narz ę dzi MCP
+Apigee API Hub
+Zamień dowolny
+udokumentowane
+API z Apigee API
+hub w narz ę dzie
+Integracja
+aplikacji
+Połącz swoich
+agentów z
+firmowymi
+aplikacjami za
+pomocą łą czników
+integracji
+Arize AX
+Możliwość
+obserwacji,
+debugowania i
+ulepszenia
+aplikacji LLM
+produkcyjnego
+poziomu
+Asana
+Zarządzanie
+projektami,
+zadaniami i celami
+współpracy w
+zespole.
+Atlassian
+Zarządzanie
+problemami,
+poszukaj strony i
+aktualizuj
+zawartość  grupy
+Plugin analitycy
+agenta BigQuery
+Szczegół owe
+analizy agenta do
+analizy zachowa ń  i
+rejestrowania
+Narzędzia
+BigQuery
+Podłącz si ę  do
+BigQuery do
+zbierania danych i
+analizy
+
+Narzędzia
+Bigtable
+Czatuj z Bigtable
+do pobierania
+danych i
+wykonywania SQL
+Cartesia
+Generowanie
+mowy, dawaj tutaj
+głosy i tworzenie
+muzyki
+Kolor
+Zapisywanie i
+usuwanie
+informacji z
+pomocą
+semantycznego
+wyszukiwania
+wektor
+Śledzenie Google
+Cloud
+Monitoring,
+debugowanie i
+śledzenie interakcji
+agentów ADK
+Narzędzie do
+wykonywania
+kodu za pomoc ą
+środowiska
+wykonawczego
+Agent Runtime
+Uruchamia ć  kod
+wygenerowany
+przez sztuczn ą
+inteligencj ę ,
+bezpieczne i
+skalowalne
+środowisko GKE
+Wykonanie kodu
+Wykonanie kodu i
+debug z
+wykorzystaniem
+modeli Gemini
+Korzystanie z
+komputera
+Zarządzanie
+interfejsami
+użytkownika
+komputera z
+wykorzystaniem
+modeli Gemini
+Couchbase
+Pytaj kolekcji, ucz
+się schematu i
+wykonywa ć
+zapytania SQL ++
+Agenci
+przetwarzania
+danych
+Analizuj dane za
+pomocą agentów
+na bazie sztucznej
+inteligencji
+Usługa pami ę ci
+bazy danych
+Sł i i
+Daytona
+Wykonaj kod,
+uruchomi ć  wiersz
+polecenia i
+zarządzanie
+plikami w
+chronionych
+"песочницах "
+ElevenLabs
+Generowanie
+mowy, sklonuj
+głosu,
+транскрибируйте
+audio i twórz
+efekty dź wi ę kowe.
+Zestaw narz ę dzi
+środowiska
+Tworzenie
+lokalnych i
+niestandardowych
+środowisk
+obliczeniowych dla
+plików, skryptów i
+Szybka agenta
+platformy
+Spróbuj
+opracowanie z
+pomocą us ł ug
+platformy agenta
+za darmo
+Usługa sesji
+Firestore
+Zarządzanie
+stanem sesji dla
+agentów ADK za
+pomocą Firestore
+Freeplay
+Użyj Freeplay do
+tworzenia,
+optymalizacji i
+oceny agentów
+sztucznej
+inteligencji z
+możliwoś ci ą
+kompleksowego
+Galileo
+Kompleksowe
+monitorowanie,
+ocena i monitoring
+dla agentów ADK
+GitHub
+Przeanalizuj kod,
+zarządzanie
+problemami i PR, a
+także pozwala
+zautomatyzowa ć
+procesy robocze
+GitLab
+Należy
+wyszukiwania
+semantycznego
+kodu,
+инспектируйте
+przenośniki,
+zarządzanie
+zapytaniami na
+połączenie.
+GKE Code
+Executor
+Uruchamiaj
+wygenerowany
+sztucznej
+inteligencji kod w
+bezpieczne i
+skalowalne
+środowisko GKE
+GGoodMem
+Dodaj sta łą
+pamięć
+semantyczn ą
+agentów w
+rozmowach.
+Znajomość
+Google dla
+deweloperów
+Znajdź kod i
+zalecenia w
+oficjalnej
+dokumentacji
+Google dla
+deweloperów
+Szukaj w Google
+Wykonaj
+wyszukiwanie w
+Internecie za
+pomocą Google
+Search za pomoc ą
+Gemini
+Ładna twarz
+Uzyskaj dost ę p do
+modeli, zestawów
+danych, prac
+badawczych i
+narzędzi sztucznej
+inteligencji
+LangWatch
+Możliwość
+obserwacji,
+monitorowania,
+oceny i
+optymalizacji
+pamięci ram dla
+agentów ADK
+Liniowe podej ś cie
+Zarządzanie
+problemami, ś led ź
+projekty i
+optymalizacja
+tworzenia
+Mailgun
+Wysyłaj e-maile,
+śledzenie
+wskaźników
+dostawy i
+zarządzanie
+listami
+adresowymi
+
+MCP Toolbox dla
+baz danych
+Należy pod łą cza ć
+do swoich
+agentów ponad 30
+różnych ź róde ł
+danych
+Brama sztucznej
+inteligencji
+MLflow
+Маршрутизирует
+zapytania LLM
+dostępu do wielu
+dostawców z
+wbudowanym
+systemem
+Śledzenie MLflow
+Wykorzystuje
+śledzenia
+OpenTelemetry do
+startów, agentów,
+połączeń  narz ę dzi
+i zapytań  modelu
+
+MongoDB
+Pytaj o kolekcji,
+zarządzanie
+bazami danych i
+analizowa ć
+schematy
+Monocle
+Możliwość
+obserwacji,
+śledzenia i
+debugowania
+aplikacji LLM open
+source
+n8n
+Uruchomi ć
+zautomatyzowane
+przepływy pracy,
+należy pod łą cza ć
+aplikacji i
+przetwarza dane
+Pojęcie
+Poszukaj obszary
+robocze, tworzenie
+stron i zarz ą dzanie
+zadaniami i
+bazami danych
+Paypal
+Zarządzanie
+płatnościami,
+wysyłaj faktury i
+przetwarza
+subskrypcji
+Phoenix
+Otwarty kod
+źródłowy,
+niezależne
+monitorowanie,
+śledzenie i ocena
+wniosków LLM
+Szyszka
+Przechowuj dane,
+należy
+semantyczne
+wyszukiwanie i
+powtarzaj wyniki
+Postman
+Zarządzanie
+kolekcjami API,
+obszarami
+roboczymi i
+generowanie kodu
+klienta.
+Narzędzia
+publikacje / Sub
+Publikuj,
+wyjmowa ć  i
+zatwierdzi ć
+wiadomo ść  z
+Google Cloud Pub
+/ Sub
+Qdrant
+Przechowuje i
+pobiera informacje
+z pomoc ą
+semantycznego
+wyszukiwania
+wektor
+
+RAG Engine
+Wyszukiwanie
+danych
+osobowych za
+pomocą RAG
+Engine
+Plugin Reflect
+and Retry
+Automatyczne
+powtarzanie
+wywołania
+narzędzia, które
+kończą si ę
+niepowodzeniem.
+Powtórz
+procedurę
+Zrównowa ż ony
+wykonanie agenta
+i zarządzanie nim
+za pomoc ą  d ł ugich
+rozmów i
+negocjacji z
+pracownikami.
+
+Narzędzia
+Spanner
+Współpraca z
+Spanner do
+pobierania danych,
+wyszukiwania i
+wykonywania SQL
+StackOne
+Połączenie
+agentów do ponad
+200 dostawców
+SaaS
+Stripe
+Zarządzanie
+płatnościami,
+klientami,
+subskrypcjami i
+rachunkami
+Supermetrics
+Użyj i analizuj
+swoje
+marketingowe,
+reklamowe i CRM-
+dane w czasie
+rzeczywistym
+Ustawienia
+tymczasowe
+Trwałe, skalowalne
+agenci, agenci i
+narzędzia
+długotrwa ł ym
+działaniu,
+oświadczenia
+pracowników i
+bezpieczne
+zarządzanie
+wersjami.
+W & B Weave
+Rejestruj,
+wizualizowanie i
+analizowanie
+połączeń  modelu i
+wydajność  agenta
+Windsor.ai
+Pytaj i analizuj
+dane
+marketingowe,
+dane o sprzeda ż y i
+dane o klientach z
+ponad 325
+platform

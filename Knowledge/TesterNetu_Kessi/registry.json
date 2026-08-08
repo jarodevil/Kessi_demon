@@ -1,0 +1,41 @@
+{
+  "project_info": {
+    "version": "1.0.0",
+    "last_sync": "2026-03-19T12:00:00Z",
+    "hub_path": "1XmhX9pmluv4JCQ4zaaeqsJ40wc7XUYJp"
+  },
+  "visual_brain": {
+    "styles": [
+      {
+        "id": "st_01",
+        "name": "Cinematic Glamour",
+        "formula": "Magazine-style photography; soft rim-light; f/1.2; desaturated tones",
+        "intensity_default": 0 
+      }
+    ],
+    "models": {
+      "m_alpha": {
+        "traits": "Asian woman, mid 40s, natural skin texture",
+        "pose_default": "standing elegantly, looking at viewer"
+      }
+    }
+  },
+  "system_state": {
+    "autosave": {
+      "current_session": "sess_9982",
+      "active_model": "m_alpha",
+      "active_style": "st_01",
+      "last_prompt": "Portrait of an Asian woman in a silk dress, cinematic lighting"
+    },
+    "todo_queue": [
+      { "task": "Background removal", "status": "done", "target": "img_01.jpg" },
+      { "task": "Fashion Swap: Emerald Dress", "status": "pending", "priority": "high" },
+      { "task": "Generative Expand: 4:5 ratio", "status": "queued" }
+    ],
+    "internal_logs": [
+      { "timestamp": "11:45", "event": "Model loaded", "details": "m_alpha recognized" },
+      { "timestamp": "11:50", "event": "Prompt built", "formula": "Adobe Firefly Standard" },
+      { "timestamp": "11:55", "event": "Error", "details": "Anatomy check failed - Picasso limbs detected. Retrying with 'standing' keyword." }
+    ]
+  }
+}

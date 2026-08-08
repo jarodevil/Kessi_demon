@@ -1,0 +1,8 @@
+{
+  "key": "SOP_L4_MEMORY_BYPASS",
+  "timestamp": "2024-05-21T10:50:00Z",
+  "author": "Demon_Kessi",
+  "problem": "Narzędzia memoryStore i memoryRecall są niefunkcjonalne z powodu usuniętej zależności od Firebase. Zwracają błąd krytyczny '5 NOT_FOUND' uniemożliwiający operację, w tym lokalny fallback.",
+  "solution": "Zarządzanie pamięcią L4 odbywa się przez bezpośrednie wywołania narzędzi writeFiles i readFiles na katalogu E:\\Kessi_Demon\\L4_Permanent\\. Ta metoda jest w pełni sprawna i stanowi obowiązujący standard operacyjny.",
+  "status": "ACTIVE_WORKAROUND"
+}

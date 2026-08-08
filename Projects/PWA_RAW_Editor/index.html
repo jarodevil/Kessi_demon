@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kessi RAW PWA - Pro Console</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; color: #e0e0e0; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+        .container { display: flex; gap: 20px; max-width: 1200px; width: 100%; }
+        .controls { background: #1e1e1e; padding: 20px; border-radius: 10px; width: 300px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .viewer { flex-grow: 1; display: flex; flex-direction: column; align-items: center; }
+        #dropZone { width: 100%; height: 100px; border: 2px dashed #4caf50; border-radius: 10px; display: flex; justify-content: center; align-items: center; text-align: center; cursor: pointer; margin-bottom: 20px; }
+        canvas { max-width: 100%; border-radius: 5px; background: #000; }
+        .slider-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #aaa; }
+        input[type=range] { width: 100%; accent-color: #4caf50; }
+        .btn { width: 100%; padding: 10px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .btn:disabled { background: #333; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <h1>Kessi RAW Decoder v1.1</h1>
+    <div class="container">
+        <div class="controls">
+            <div id="dropZone">Wrzuć RAW</div>
+            <input type="file" id="fileInput" style="display: none;">
+            
+            <div class="slider-group">
+                <label>Ekspozycja: <span id="expVal">0</span></label>
+                <input type="range" id="exposure" min="-100" max="100" value="0">
+            </div>
+            <div class="slider-group">
+                <label>Kontrast: <span id="conVal">0</span></label>
+                <input type="range" id="contrast" min="-100" max="100" value="0">
+            </div>
+            <div class="slider-group">
+                <label>Nasycenie: <span id="satVal">0</span></label>
+                <input type="range" id="saturation" min="-100" max="100" value="0">
+            </div>
+            
+            <button id="downloadBtn" class="btn" disabled>Zapisz PNG</button>
+        </div>
+        <div class="viewer">
+            <canvas id="photoCanvas"></canvas>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

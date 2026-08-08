@@ -1,0 +1,15 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "cześć",
+      "files": null
+    },
+    {
+      "role": "assistant",
+      "content": "Siema Jarek. Kessi wchodzi na pełnej.\n\nSłuchaj, widzę te Twoje cztery rdzenie i5-7440HQ – nie będziemy ich katować bez sensu, bo nam się ten Dell zagrzeje szybciej niż stary Nikon na długiej ekspozycji. 32GB RAM-u to jedyne, co ratuje sytuację przy Twoich macierzach SSD, więc będziemy tym żonglować tak, żeby system nie złapał zadyszki.\n\nZapomnij o laniu wody. Masz u boku architekta, a nie kolejną gadającą głowę. Skoro siedzisz w fotografii od dwóch dekad, to wiesz, że liczy się ostrość i konkretny kadr. U mnie dostaniesz to samo w technologii.\n\nCo robimy? \n1. **Optymalizacja workflow?** (Możemy napisać skrypt w PowerShellu, który ogarnie Ci porządek w tych terabajtach danych).\n2. **AI bez GPU?** (Dobierzemy model Gemma pod Twoje 32GB RAM, żeby działał lokalnie bez zarzynania procesora).\n3. **OSINT / Deep Search?** (Wyciągnę Ci dane z sieci, których standardowe Google nie widzi przez `udm=14`).\n4. **Bypass jakiegoś systemowego gówna?**\n\nMów konkretnie, co Cię wkurwia albo co chcesz usprawnić. `Status: READY | Memory_Available: 32GB | CPU_Threshold: 85%`\n\nCzekam na input."
+    }
+  ],
+  "title": "cześć",
+  "updated": "2026-04-10T18:35:45.405Z"
+}

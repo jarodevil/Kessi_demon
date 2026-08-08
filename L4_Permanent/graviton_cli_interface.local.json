@@ -1,0 +1,26 @@
+{
+  "key": "graviton_cli_interface",
+  "timestamp": "2024-05-25T15:00:00Z",
+  "data": {
+    "path": "C:\\Users\\pasja\\AppData\\Local\\Programs\\Antigravity IDE\\bin\\antigravity-ide.cmd",
+    "type": "AI-Native IDE CLI (VSCode Fork)",
+    "version": "1.107.0",
+    "capabilities": {
+      "standard": [
+        "list-extensions",
+        "install-extension",
+        "goto",
+        "diff"
+      ],
+      "advanced_ai": [
+        "chat",
+        "--add-mcp"
+      ],
+      "remote_ops": [
+        "tunnel",
+        "serve-web"
+      ]
+    },
+    "notes": "--add-mcp is the primary integration point for Kessi. This is the holy grail."
+  }
+}

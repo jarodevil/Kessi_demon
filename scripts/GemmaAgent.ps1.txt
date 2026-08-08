@@ -1,0 +1,171 @@
+param(
+    [string]$Model = "gemma-tools",          # nazwa modelu w Ollama
+    [string]$OllamaUrl = "http://localhost:11434"
+)
+
+# --- KONFIG W JEDNYM PLIKU ---
+
+$GemmaConfig = @{
+    model      = $Model
+    ollama_url = $OllamaUrl
+    tools      = @("powershell", "python", "node")
+}
+
+# --- FUNKCJE POMOCNICZE ---
+
+function New-ToolCallId {
+    return "call_" + ([guid]::NewGuid().ToString("N").Substring(0,8))
+}
+
+function Invoke-GemmaChat {
+    param(
+        [array]$Messages
+    )
+
+    $body = @{
+        model    = $GemmaConfig.model
+        messages = $Messages
+        stream   = $false
+    } | ConvertTo-Json -Depth 10
+
+    return Invoke-RestMethod -Uri "$($GemmaConfig.ollama_url)/api/chat" `
+                             -Method Post `
+                             -Body $body `
+                             -ContentType "application/json"
+}
+
+function Invoke-Tool {
+    param(
+        [string]$Name,
+        [string]$Arguments
+    )
+
+    switch ($Name) {
+        "powershell" {
+            $psi = New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName  = "powershell"
+            $psi.Arguments = "-NoProfile -Command $Arguments"
+        }
+        "python" {
+            $psi = New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName  = "python"
+            $psi.Arguments = "-c ""$Arguments"""
+        }
+        "node" {
+            $psi = New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName  = "node"
+            $psi.Arguments = "-e ""$Arguments"""
+        }
+        default {
+            return "Unknown tool: $Name"
+        }
+    }
+
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError  = $true
+    $psi.UseShellExecute        = $false
+
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+    [void]$proc.Start()
+
+    $stdout = $proc.StandardOutput.ReadToEnd()
+    $stderr = $proc.StandardError.ReadToEnd()
+    $proc.WaitForExit()
+
+    if ($stderr.Trim()) {
+        return "STDOUT:`n$stdout`n`nSTDERR:`n$stderr"
+    }
+
+    return $stdout
+}
+
+# --- SYSTEM PROMPT DLA TOOLS (DODATKOWY, NAD TWOIM W OLLAMA) ---
+
+$toolsSystemPrompt = @"
+Masz dostęp do narzędzi systemowych:
+
+- powershell: wykonuje komendy PowerShell
+- python: wykonuje kod Python
+- node: wykonuje kod Node.js
+
+Jeśli chcesz użyć narzędzia, NIE pisz normalnej odpowiedzi.
+Zamiast tego zwróć DOKŁADNIE taki JSON (bez komentarzy, bez dodatkowego tekstu):
+
+{
+  "tool_call": {
+    "id": "<unikalne_id>",
+    "name": "<powershell|python|node>",
+    "arguments": "<komenda do wykonania>"
+  }
+}
+
+Jeśli nie potrzebujesz narzędzi, odpowiedz normalnym tekstem.
+"@
+
+# --- INICJALIZACJA KONWERSACJI ---
+
+$messages = @()
+
+# 1) System prompt z tools (Twój główny prompt jest w modelu w Ollama)
+$messages += @{
+    role    = "system"
+    content = $toolsSystemPrompt
+}
+
+# 2) Pierwszy user prompt z konsoli
+$userInput = Read-Host "User"
+$messages += @{
+    role    = "user"
+    content = $userInput
+}
+
+# --- EVENT-LOOP W STYLU OPENAI TOOLS ---
+
+while ($true) {
+    Write-Host "`n[Gemma] reasoning..." -ForegroundColor Cyan
+
+    $resp = Invoke-GemmaChat -Messages $messages
+    $assistantContent = $resp.message.content
+
+    # Spróbuj zinterpretować odpowiedź jako JSON z tool_call
+    $toolCall = $null
+    try {
+        $parsed = $assistantContent | ConvertFrom-Json -ErrorAction Stop
+        if ($parsed.tool_call) {
+            $toolCall = $parsed.tool_call
+        }
+    } catch {
+        # nie jest JSON-em -> normalna odpowiedź
+    }
+
+    if ($toolCall) {
+        $id   = $toolCall.id
+        $name = $toolCall.name
+        $args = $toolCall.arguments
+
+        Write-Host "[Tool call] $name ($id) => $args" -ForegroundColor Yellow
+
+        $result = Invoke-Tool -Name $name -Arguments $args
+
+        # Doklejamy surową odpowiedź modelu (z tool_call)
+        $messages += @{
+            role    = "assistant"
+            content = $assistantContent
+        }
+
+        # Doklejamy wynik narzędzia z mapowaniem po tool_call_id
+        $messages += @{
+            role         = "tool"
+            tool_call_id = $id
+            content      = $result
+        }
+
+        # kolejna iteracja reasoning-u
+        continue
+    }
+
+    # Normalna odpowiedź – koniec pętli
+    Write-Host "`n[Gemma] $assistantContent" -ForegroundColor Green
+    break
+}

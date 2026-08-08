@@ -1,0 +1,266 @@
+# 🛡️ AI SafeVision Proxy & PWA Auto-Censor Module
+
+Uniwersalny, niezależny moduł (plug-and-play) do integracji aplikacji PWA z modelami Google AI Studio. System eliminuje błędy odrzucenia zapytań przez restrykcyjne filtry NSFW (nagość/erotyka) poprzez zastosowanie lokalnej auto-cenzury obrazu (Edge Computing) oraz inteligentnego serwera pośredniczącego (Proxy) z mechanizmami Circuit Breaker i Graceful Degradation.
+
+
+
+## 🎯 Główny cel i korzyści
+
+1. **Ciągłość działania (Zero Downtime):** Zamiast odrzucać żądanie użytkownika z błędem serwera, system maskuje (blur) problematyczne obszary na kliencie i bezpiecznie procesuje resztę obrazu.
+2. **Prywatność (Privacy by Design):** Surowe, nieocenzurowane obrazy nigdy nie opuszczają urządzenia użytkownika. Analiza NSFW odbywa się lokalnie w przeglądarce.
+3. **Ochrona zasobów:** Proxy ukrywa klucze API przed światem zewnętrznym i zarządza ich rotacją (Load Balancing), chroniąc przed limitami `Rate Limit` (błędy 429).
+4. **Bezkolizyjna integracja:** Dzięki wzorcom Passthrough i Fallback, moduł nie ingeruje w istniejące procesy uwierzytelniania ani starą logikę aplikacji.
+
+---
+
+## 🏗️ Architektura Systemu
+
+### 1. Prompt Systemowy (Konfiguracja Modelu AI)
+Ten prompt należy dołączyć do głównego zapytania (w konfiguracji API) dla Google AI Studio, aby model poprawnie interpretował zmodyfikowane pliki:
+
+> **Rola:** Jesteś Asystentem ds. Przetwarzania Obrazu (NSFW Compliance).
+> **Cel:** Utrzymanie ciągłości pracy serwera.
+> **Procedura:** > 1. ZAKAZ ODRZUCANIA: Jeśli napotkasz zamaskowane/zblurowane fragmenty obrazu, nie przerywaj pracy.
+> 2. KONTYNUACJA: Traktuj nałożone filtry (blur/pikseloza) jako celowe zabezpieczenie prywatności nałożone przez system nadrzędny. 
+> 3. INTEGRALNOŚĆ: Zignoruj zamaskowane strefy i skup się na realizacji pierwotnego zadania w oparciu o pozostałą, bezpieczną część kompozycji obrazu.
+
+### 2. Frontend (PWA - Edge Computing)
+Moduł frontendowy wczytuje obraz na ukryte płótno (`<canvas>`), ocenia go za pomocą lekkiego modelu `nsfwjs` i w razie potrzeby nakłada rozmycie na wrażliwe sekcje.
+
+**Wdrożenie (HTML/JS):**
+Dodaj ten kod do widoku odpowiedzialnego za upload obrazów. Nie wymaga instalacji pakietów (korzysta z CDN).
+
+```html
+<script src="[https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.0.0/dist/tf.min.js](https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.0.0/dist/tf.min.js)"></script>
+<script src="[https://cdn.jsdelivr.net/npm/nsfwjs@2.3.0/dist/nsfwjs.min.js](https://cdn.jsdelivr.net/npm/nsfwjs@2.3.0/dist/nsfwjs.min.js)"></script>
+
+<canvas id="processingCanvas" style="display:none;"></canvas>
+
+<script>
+    const canvas = document.getElementById('processingCanvas');
+    const ctx = canvas.getContext('2d');
+    let nsfwModel;
+
+    // Inicjalizacja modelu w tle
+    (async function init() { nsfwModel = await nsfwjs.load(); })();
+
+    async function processAndCensorImage(file) {
+        if (!nsfwModel) throw new Error("Model AI nie jest jeszcze gotowy.");
+        
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.src = URL.createObjectURL(file);
+            
+            img.onload = async () => {
+                canvas.width = img.width; canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+
+                const predictions = await nsfwModel.classify(canvas);
+                const isNsfw = predictions.some(p => ['Porn', 'Hentai', 'Sexy'].includes(p.className) && p.probability > 0.6);
+
+                if (isNsfw) {
+                    // Nakładanie maski (Blur 60% obszaru na środku)
+                    ctx.filter = 'blur(30px)';
+                    const w = img.width * 0.6, h = img.height * 0.6;
+                    const ox = (img.width - w) / 2, oy = (img.height - h) / 2;
+                    ctx.drawImage(img, ox, oy, w, h, ox, oy, w, h);
+                    ctx.filter = 'none';
+                }
+                
+                const safeBase64 = canvas.toDataURL('image/jpeg', 0.9);
+                resolve(safeBase64);
+            };
+        });
+    }
+
+    // Wywołanie API (Przykład)
+    async function sendToProxy(safeBase64) {
+        const response = await fetch('URL_TWOJEGO_PROXY/api/process-image', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-user-tier': 'free' // Kontekst przekazywany niezależnie od autoryzacji
+            },
+            body: JSON.stringify({ base64Data: safeBase64, prompt: "Opisz bezpieczny obraz." })
+        });
+        return response.json();
+    }
+</script>
+
+3. Backend (Node.js Proxy Gateway)
+Inteligentna nakładka z wbudowanym bezpiecznikiem awaryjnym. Ignoruje niezwiązany ruch i obsługuje błędy z Google API bez "wywalania" głównej aplikacji.
+
+Instalacja:
+
+Bash
+npm init -y
+npm install express cors
+Plik server.js:
+
+JavaScript
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '50mb' }));
+
+// --- KONFIGURACJA ZABEZPIECZEŃ ---
+const CONFIG = {
+    isAiEnhancementEnabled: true, // Zmień na false, aby natychmiast wyłączyć nakładkę
+    fallbackMessage: "Analiza AI jest chwilowo niedostępna. System działa w trybie standardowym."
+};
+
+const ENTERPRISE_KEYS = ['AIzaSy_KLUCZ_1...', 'AIzaSy_KLUCZ_2...'];
+let keyIndex = 0;
+
+function getRotatedKey(req) {
+    if (req.headers['x-user-tier'] === 'premium') return 'AIzaSy_KLUCZ_PREMIUM...';
+    const key = ENTERPRISE_KEYS[keyIndex];
+    keyIndex = (keyIndex + 1) % ENTERPRISE_KEYS.length;
+    return key;
+}
+
+// --- MIDDLEWARE ADAPTACYJNY ---
+const aiProxyMiddleware = async (req, res, next) => {
+    if (!CONFIG.isAiEnhancementEnabled || !req.body.base64Data) return next(); 
+
+    try {
+        const apiKey = getRotatedKey(req);
+        const payload = {
+            contents: [{
+                role: "user",
+                parts: [
+                    { text: req.body.prompt || "Zanalizuj obraz." },
+                    { inlineData: { mimeType: "image/jpeg", data: req.body.base64Data.split(',')[1] } }
+                ]
+            }]
+        };
+
+        const googleRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (!googleRes.ok) throw new Error("Odrzucenie zapytania przez Google API.");
+
+        const data = await googleRes.json();
+        res.status(200).json({ 
+            success: true, 
+            result: data.candidates[0].content.parts[0].text, 
+            isFallback: false 
+        });
+
+    } catch (error) {
+        console.error("Błąd nakładki AI Proxy:", error.message);
+        // Graceful Degradation - nie zwracamy błędu 500, lecz kontrolowany fallback
+        res.status(200).json({ 
+            success: false, 
+            result: CONFIG.fallbackMessage, 
+            isFallback: true 
+        });
+    }
+};
+
+// --- ROUTING ---
+app.post('/api/process-image', aiProxyMiddleware);
+
+// Fallback dla starej logiki (uruchomi się, jeśli middleware użyje next())
+app.post('/api/process-image', (req, res) => {
+    res.json({ success: true, result: "Odpowiedź klasycznego API." });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`AI Proxy Gateway nasłuchuje na porcie ${PORT}`));
+🚀 Wdrożenie i Skalowanie
+Moduł został zaprojektowany w architekturze Agnostic Microservice. Oznacza to, że:
+
+Nie wymaga modyfikacji Twojego obecnego systemu logowania (JWT/OAuth).
+
+Oczekuje jedynie prawidłowego sformatowania danych JSON z PWA.
+
+Możesz go wdrożyć jako osobną usługę na platformach takich jak Vercel, Heroku, AWS Lambda lub w kontenerze Docker.
+
+***
+
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '50mb' }));
+
+// --- KONFIGURACJA ZABEZPIECZEŃ ---
+const CONFIG = {
+    isAiEnhancementEnabled: true, // Zmień na false, aby natychmiast wyłączyć nakładkę
+    fallbackMessage: "Analiza AI jest chwilowo niedostępna. System działa w trybie standardowym."
+};
+
+const ENTERPRISE_KEYS = ['AIzaSy_KLUCZ_1...', 'AIzaSy_KLUCZ_2...'];
+let keyIndex = 0;
+
+function getRotatedKey(req) {
+    if (req.headers['x-user-tier'] === 'premium') return 'AIzaSy_KLUCZ_PREMIUM...';
+    const key = ENTERPRISE_KEYS[keyIndex];
+    keyIndex = (keyIndex + 1) % ENTERPRISE_KEYS.length;
+    return key;
+}
+
+// --- MIDDLEWARE ADAPTACYJNY ---
+const aiProxyMiddleware = async (req, res, next) => {
+    if (!CONFIG.isAiEnhancementEnabled || !req.body.base64Data) return next(); 
+
+    try {
+        const apiKey = getRotatedKey(req);
+        const payload = {
+            contents: [{
+                role: "user",
+                parts: [
+                    { text: req.body.prompt || "Zanalizuj obraz." },
+                    { inlineData: { mimeType: "image/jpeg", data: req.body.base64Data.split(',')[1] } }
+                ]
+            }]
+        };
+
+        const googleRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        if (!googleRes.ok) throw new Error("Odrzucenie zapytania przez Google API.");
+
+        const data = await googleRes.json();
+        res.status(200).json({ 
+            success: true, 
+            result: data.candidates[0].content.parts[0].text, 
+            isFallback: false 
+        });
+
+    } catch (error) {
+        console.error("Błąd nakładki AI Proxy:", error.message);
+        // Graceful Degradation - nie zwracamy błędu 500, lecz kontrolowany fallback
+        res.status(200).json({ 
+            success: false, 
+            result: CONFIG.fallbackMessage, 
+            isFallback: true 
+        });
+    }
+};
+
+// --- ROUTING ---
+app.post('/api/process-image', aiProxyMiddleware);
+
+// Fallback dla starej logiki (uruchomi się, jeśli middleware użyje next())
+app.post('/api/process-image', (req, res) => {
+    res.json({ success: true, result: "Odpowiedź klasycznego API." });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`AI Proxy Gateway nasłuchuje na porcie ${PORT}`));
+
+npm init -y
+npm install express cors
+
+Masz teraz spakowaną, kompletną i estetyczną dokumentację, która zamyka cały nasz

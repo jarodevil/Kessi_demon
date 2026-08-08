@@ -1,0 +1,1056 @@
+--- KESSI ARTIFACT: CYKLE I PĘTLE (ADK) ---
+ Strona
+główna
+Uruchamianie agentówŚrodowisko wykona
+Cykl wydarze ń  w czasie
+wykonywania
+Jest obs ł ugiwana w ADKPython w wersji 0.1.0Typescript wersji 0.2.0Go w wersji 0.1.0
+Java w wersji 0.1.0
+Środowisko wykonawcze ADK - to jest podstawowy silnik,
+który zarz ą dza aplikacj ą -agentem podczas interakcji z
+użytkownikiem. Jest to system, który wykorzystuje pewne
+tobą agenci, narz ę dzia i wywo ł ania zwrotne i organizuje ich
+wykonanie w odpowiedzi na wprowadzenie danych przez
+użytkownika, zarz ą dzanie przep ł ywem informacji, zmiany
+stanu i interakcjami z zewn ę trznymi us ł ugami, takimi jak
+LLM lub magazyn.
+Pomyśl o ś rodowisku wykonawczym jako o "silniku"
+swojego wiekszego aplikacji. Mo ż na zdefiniowa ć  sk ł adniki
+(agenci, narz ę dzia), a ś rodowisko wykonawcze przetwarza,
+jak łączą  si ę  i dzia ł aj ą  razem w celu wykonania żą dania
+użytkownika.
+Podstawowa idea: Cykl zdarze ń
+W swej istocie ś rodowisko wykonawcze ADK dzia ł a z
+cyklem wydarze ń. Ten cykl u ł atwia informacje zwrotne
+między Runner elementem i okre ś lonej przez siebie
+"Logiką wykonania" (która zawiera swoich agentów,
+
+wykonywane przez nich po łą czenia LLM, wywo ł ania
+zwrotne i narz ę dzia).
+W prostych s ł owach:
+1. RunnerOtrzymuje żą danie u ż ytkownika i żą da main
+Agent rozpocząć  przetwarzanie.
+2. Agent (i związany z nim logika) jest wykonywana tak
+długo, dopóki nie pojawi si ę  co poinformowa ć  (np.
+odpowied ź , pro ś ba o korzystanie z narz ę dzia lub
+zmiana stanu) – nast ę pnie udziela lub dajeEvent.
+3. RunnerDostaje to Event, przetwarza wszelkie
+związane z tym czynno ś ci (na przyk ł ad, zapisuje
+zmiany stanu przez Services) i wysyła zdarzenie
+dalej (np. w interfejs u ż ytkownika).
+4. AgentLogika zostanie wznowione od miejsca, w
+którym zosta ł a zawieszona, tylko po tym, jakRunner
+przetwarza zdarzenie, a nast ę pnie potencjalnie widzi
+konsekwencje zmian wprowadzonych przez
+Wykonawc ę .
+5. Ten cykl powtarza si ę  a ż  do momentu, gdy u agenta
+nie pozostanie zdarze ń  dla bie żą cego żą dania
+użytkownika.
+Cykl ten, sterowany zdarzeniami, jest podstawowym
+wzorcem okre ś laj ą cym, jak ADK wykonuje kod swojego
+agenta.
+Bicie serca: Cykl wydarze ń  -
+Wewnętrzna praca
+Cykl wydarze ń  - to g ł ówny operacyjny wzór okre ś laj ą cy
+interakcja mi ę dzy Runner i twój kod u ż ytkownika
+(Agentami, Narz ę dziami, odwrotno ść  wyzwaniami, które w
+dokumentacji projektowej łą cznie nazywane "Logik ą
+wykonania" lub "Logicznymi elementami"). Ustanawia
+wyraźny podzia ł  obowi ą zków:
+Konkretne nazwy metod i parametrów mog ą  si ę
+nieznacznie ró ż ni ć  w zale ż no ś ci od j ę zyka SDK (np.
+agent.run_async(...) w Pythonie, agent.Run(...) w
+Go, agent.runAsync(...) w Java i TypeScript). Zajrzyj
+do dokumentacji API dla danego j ę zyka w celu uzyskania
+szczegó ł owych informacji.
+Rolę biegacza (dyrygenta)
+RunnerDziała jako g ł ówny koordynator do po łą czenia
+jednego u ż ytkownika. Do jego obowi ą zków w cyklu
+wchodzą :
+1. Inicjalizacja: Otrzymuje żą danie u ż ytkownika
+końcowego (new_message) i zwykle dodaje si ę  go w
+historię sesji przez SessionService.Uwaga
+
+2. Start: Uruchamia proces generowania zdarzenia
+poprzez wywo ł anie metody wykonywania g ł ównego
+agenta (na przyk ł ad agent_to_run.run_async(...)).
+3. Uzyskiwanie i przetwarzanie: Czeka, a ż  logika agenta
+przyjmie yield lub emit an Event. Po otrzymaniu
+zdarzenie, Wykonawca szybko przetwarza go. To
+obejmuje:
+Za pomoc ą  wzorów Services (SessionService,
+ArtifactService, MemoryService) do
+zatwierdzenia zmian, o których mowa w
+event.actions (np., state_delta,
+artifact_delta).
+Prowadzenie innej wewn ę trznej ksi ę gowo ś ci.
+4. Wyjście w gór ę  strumienia: wysyła przygotowane
+wydarzenie dalej (np. do aplikacji wywo ł uj ą cej lub
+interfejsu u ż ytkownika do renderowania).
+5. Iterate: Sygnalizuje logice agenta o tym, ż e
+traktowanie tego zdarzenia zako ń czone, pozwalaj ą c
+mu wznowi ć  i wygenerowa ć  następuj ą ce zdarzenie.
+Koncepcyjny cykl Biegacza:
+Python
+
+# Simplified view of Runner's main loop logic
+defrun(new_query,...)->Generator[Event]:
+# 1. Append new_query to session event
+history (via SessionService)
+session_service.append_event(session,
+Event(author='user',content=new_query))
+# 2. Kick off event loop by calling the
+agent
+agent_event_generator=
+agent_to_run.run_async(context)
+
+Maszynopisu tekst
+asyncforeventinagent_event_generator:
+# 3. Process the generated event and
+commit changes
+session_service.append_event(session,
+event)# Commits state/artifact deltas etc.
+# memory_service.update_memory(...) #
+If applicable
+# artifact_service might have already
+been called via context during agent run
+# 4. Yield event for upstream
+processing (e.g., UI rendering)
+yieldevent
+# Runner implicitly signals agent
+generator can continue after yielding
+
+// Simplified view of Runner's main loop logic
+async*runAsync(newQuery:Content,...):
+AsyncGenerator<Event,void,void>{
+// 1. Append newQuery to session event
+history (via SessionService)
+awaitsessionService.appendEvent({
+session,
+event:createEvent({author:'user',
+content:newQuery})
+});
+// 2. Kick off event loop by calling the
+agent
+constagentEventGenerator=
+agentToRun.runAsync(context);
+forawait(consteventof
+agentEventGenerator){
+// 3. Process the generated event and
+commit changes
+// Commits state/artifact deltas etc.
+await
+sessionService.appendEvent({session,event});
+// memoryService.updateMemory(...) //
+If applicable
+// artifactService might have already
+been called via context during agent run
+
+Do przodu
+// 4. Yield event for upstream
+processing (e.g., UI rendering)
+yieldevent;
+// Runner implicitly signals agent
+generator can continue after yielding
+}
+}
+
+// Simplified conceptual view of the Runner's
+main loop logic in Go
+func(r*Runner)RunConceptual(ctx
+context.Context,session*session.Session,
+newQuery*genai.Content)iter.Seq2[*Event,
+error]{
+returnfunc(yieldfunc(*Event,error)bool)
+{
+// 1. Append new_query to session event
+history (via SessionService)
+// ...
+userEvent:=
+session.NewEvent(ctx.InvocationID())//
+Simplified for conceptual view
+userEvent.Author="user"
+userEvent.LLMResponse=
+model.LLMResponse{Content:newQuery}
+if_,err:=
+r.sessionService.Append(ctx,
+&session.AppendRequest{Event:userEvent});err
+!=nil{
+yield(nil,err)
+return
+}
+// 2. Kick off event stream by calling
+the agent
+// Assuming agent.Run also returns
+iter.Seq2[*Event, error]
+agentEventsAndErrs:=r.agent.Run(ctx,
+&agent.RunRequest{Session:session,Input:
+newQuery})
+
+Java forevent,err:=range
+agentEventsAndErrs{
+iferr!=nil{
+if!yield(event,err){//
+Yield event even if there's an error, then stop
+return
+}
+return// Agent finished with
+an error
+}
+// 3. Process the generated event
+and commit changes
+// Only commit non-partial event to
+a session service (as seen in actual code)
+if!event.LLMResponse.Partial{
+if_,err:=
+r.sessionService.Append(ctx,
+&session.AppendRequest{Event:event});err!=
+nil{
+yield(nil,err)
+return
+}
+}
+//
+memory_service.update_memory(...) // If
+applicable
+// artifact_service might have
+already been called via context during agent
+run
+// 4. Yield event for upstream
+processing
+if!yield(event,nil){
+return// Upstream consumer
+stopped
+}
+}
+// Agent finished successfully
+}
+}
+
+
+ // Simplified conceptual view of the Runner's
+main loop logic in Java.
+publicFlowable<Event>runConceptual(
+Sessionsession,
+InvocationContextinvocationContext,
+ContentnewQuery
+){
+// 1. Append new_query to session event
+history (via SessionService)
+// ...
+sessionService.appendEvent(session,
+userEvent).blockingGet();
+// 2. Kick off event stream by calling the
+agent
+Flowable<Event>agentEventStream=
+agentToRun.runAsync(invocationContext);
+// 3. Process each generated event, commit
+changes, and "yield" or "emit"
+returnagentEventStream.map(event->{
+// This mutates the session object
+(adds event, applies stateDelta).
+// The return value of appendEvent (a
+Single<Event>) is conceptually
+// just the event itself after
+processing.
+sessionService.appendEvent(session,
+event).blockingGet();// Simplified blocking
+call
+// memory_service.update_memory(...) //
+If applicable - conceptual
+// artifact_service might have already
+been called via context during agent run
+// 4. "Yield" event for upstream
+processing
+//    In RxJava, returning the event in
+map effectively yields it to the next operator
+or subscriber.
+returnevent;
+});
+}
+Rola logiki wykonania (agent, narz ę dzie,
+oddzwanianie)
+Twój kod w agentach, narz ę dziach i wywo ł aniach
+zwrotnych odpowiada za rzeczywiste obliczenia i
+podejmowanie decyzji. Jego interakcji z cyklem obejmuje:
+1. Wykonanie: Spełnia swoj ą  logik ę  na podstawie
+bieżącego InvocationContext, w tym stan sesji , jak
+to było przy wznowieniu wykonywania.
+2. Wyjście: Kiedy logice nale ż y ustanowi ć  po łą czenie
+(wyślij wiadomo ść  powodowa ć  narz ę dzia,
+poinformowa ć  o zmianie stanu), tworzy Event
+zawierają cy tre ś ci i dzia ł aniu, a nast ę pnie
+yieldwywołuje to zdarzenie z powrotem Runner.
+3. Pauza: Ważne jest, aby pami ę ta ć , ż e wykonanie logiki
+agenta zawieszone raz po yield instrukcji (lub
+return w RxJava). On czeka, a ż  Runner zakończy
+etap 3 (obróbka i zabezpieczenie).
+4. Dopiero po tym, jakResume:Runner przetwarza
+otrzyman ą  zdarzenie, logika agenta wznawia dzia ł anie
+od instrukcji nast ę pnej raz za yield.
+5. Zobacz aktualizuj ą cy stan: Po wznowieniu logika
+agenta teraz mo ż e uzyska ć  niezawodny dost ę p do
+stanu sesji (ctx.session.state), odzwierciedla
+zmiany, które zosta ł y pope ł nione Runner z wcześniej
+wysłanej zdarzenia.
+Koncepcyjna Logika wykonania:
+Python
+
+# Simplified view of logic inside Agent.run_async,
+callbacks, or tools
+
+Maszynopisu tekst
+# ... previous code runs based on current state ...
+# 1. Determine a change or output is needed, construct
+the event
+# Example: Updating state
+update_data={'field_1':'value_2'}
+event_with_state_change=Event(
+author=self.name,
+actions=EventActions(state_delta=update_data),
+content=types.Content(parts=
+[types.Part(text="State updated.")])
+# ... other event fields ...
+)
+# 2. Yield the event to the Runner for processing &
+commit
+yieldevent_with_state_change
+# <<<<<<<<<<<< EXECUTION PAUSES HERE >>>>>>>>>>>>
+# <<<<<<<<<<<< RUNNER PROCESSES & COMMITS THE EVENT
+>>>>>>>>>>>>
+# 3. Resume execution ONLY after Runner is done
+processing the above event.
+# Now, the state committed by the Runner is reliably
+reflected.
+# Subsequent code can safely assume the change from
+the yielded event happened.
+val=ctx.session.state['field_1']
+# here `val` is guaranteed to be "value_2" (assuming
+Runner committed successfully)
+print(f"Resumed execution. Value of field_1 is now: 
+{val}")
+# ... subsequent code continues ...
+# Maybe yield another event later...
+
+// Simplified view of logic inside Agent.runAsync,
+callbacks, or tools
+
+Do przodu
+// ... previous code runs based on current state ...
+// 1. Determine a change or output is needed,
+construct the event
+// Example: Updating state
+constupdateData={'field_1':'value_2'};
+consteventWithStateChange=createEvent({
+author:this.name,
+actions:createEventActions({stateDelta:
+updateData}),
+content:{parts:[{text:"State updated."}]}
+// ... other event fields ...
+});
+// 2. Yield the event to the Runner for processing &
+commit
+yieldeventWithStateChange;
+// <<<<<<<<<<<< EXECUTION PAUSES HERE >>>>>>>>>>>>
+// <<<<<<<<<<<< RUNNER PROCESSES & COMMITS THE EVENT
+>>>>>>>>>>>>
+// 3. Resume execution ONLY after Runner is done
+processing the above event.
+// Now, the state committed by the Runner is reliably
+reflected.
+// Subsequent code can safely assume the change from
+the yielded event happened.
+constval=ctx.session.state['field_1'];
+// here `val` is guaranteed to be "value_2" (assuming
+Runner committed successfully)
+console.log(`Resumed execution. Value of field_1 is
+now: ${val}`);
+// ... subsequent code continues ...
+// Maybe yield another event later...
+
+// Simplified view of logic inside Agent.Run,
+callbacks, or tools
+
+ // ... previous code runs based on current state ...
+// 1. Determine a change or output is needed,
+construct the event
+// Example: Updating state
+updateData:=map[string]interface{}{"field_1":
+"value_2"}
+eventWithStateChange:=&Event{
+Author:self.Name(),
+Actions:&EventActions{StateDelta:updateData},
+Content:genai.NewContentFromText("State
+updated.","model"),
+// ... other event fields ...
+}
+// 2. Yield the event to the Runner for processing &
+commit
+// In Go, this is done by sending the event to a
+channel.
+eventsChan<-eventWithStateChange
+// <<<<<<<<<<<< EXECUTION PAUSES HERE (conceptually)
+>>>>>>>>>>>>
+// The Runner on the other side of the channel will
+receive and process the event.
+// The agent's goroutine might continue, but the
+logical flow waits for the next input or step.
+// <<<<<<<<<<<< RUNNER PROCESSES & COMMITS THE EVENT
+>>>>>>>>>>>>
+// 3. Resume execution ONLY after Runner is done
+processing the above event.
+// In a real Go implementation, this would likely be
+handled by the agent receiving
+// a new RunRequest or context indicating the next
+step. The updated state
+// would be part of the session object in that new
+request.
+// For this conceptual example, we'll just check the
+state.
+val:=ctx.State.Get("field_1")
+// here `val` is guaranteed to be "value_2" because
+the Runner would have
+// updated the session state before calling the agent
+again.
+Java fmt.Printf("Resumed execution. Value of field_1 is
+now: %v\n",val)
+// ... subsequent code continues ...
+// Maybe send another event to the channel later...
+
+// Simplified view of logic inside Agent.runAsync,
+callbacks, or tools
+// ... previous code runs based on current state ...
+// 1. Determine a change or output is needed,
+construct the event
+// Example: Updating state
+ConcurrentMap<String,Object>updateData=new
+ConcurrentHashMap<>();
+updateData.put("field_1","value_2");
+EventActionsactions=
+EventActions.builder().stateDelta(updateData).build();
+ContenteventContent=
+Content.builder().parts(Part.fromText("State
+updated.")).build();
+EventeventWithStateChange=Event.builder()
+.author(self.name())
+.actions(actions)
+.content(Optional.of(eventContent))
+// ... other event fields ...
+.build();
+// 2. "Yield" the event. In RxJava, this means
+emitting it into the stream.
+//    The Runner (or upstream consumer) will subscribe
+to this Flowable.
+//    When the Runner receives this event, it will
+process it (e.g., call sessionService.appendEvent).
+//    The 'appendEvent' in Java ADK mutates the
+'Session' object held within 'ctx'
+(InvocationContext).
+// <<<<<<<<<<<< CONCEPTUAL PAUSE POINT >>>>>>>>>>>>
+
+ // In RxJava, the emission of 'eventWithStateChange'
+happens, and then the stream
+// might continue with a 'flatMap' or 'concatMap'
+operator that represents
+// the logic *after* the Runner has processed this
+event.
+// To model the "resume execution ONLY after Runner is
+done processing":
+// The Runner's `appendEvent` is usually an async
+operation itself (returns Single<Event>).
+// The agent's flow needs to be structured such that
+subsequent logic
+// that depends on the committed state runs *after*
+that `appendEvent` completes.
+// This is how the Runner typically orchestrates it:
+// Runner:
+//   agent.runAsync(ctx)
+//     .concatMapEager(eventFromAgent ->
+//         sessionService.appendEvent(ctx.session(),
+eventFromAgent) // This updates ctx.session().state()
+//             .toFlowable() // Emits the event after
+it's processed
+//     )
+//     .subscribe(processedEvent -> { /* UI renders
+processedEvent */ });
+// So, within the agent's own logic, if it needs to do
+something *after* an event it yielded
+// has been processed and its state changes are
+reflected in ctx.session().state(),
+// that subsequent logic would typically be in another
+step of its reactive chain.
+// For this conceptual example, we'll emit the event,
+and then simulate the "resume"
+// as a subsequent operation in the Flowable chain.
+returnFlowable.just(eventWithStateChange)// Step 2:
+Yield the event
+.concatMap(yieldedEvent->{
+// <<<<<<<<<<<< RUNNER CONCEPTUALLY PROCESSES
+& COMMITS THE EVENT >>>>>>>>>>>>
+// At this point, in a real runner,
+ctx.session().appendEvent(yieldedEvent) would have
+Ten wspólny cykl wyj ś cia / wstrzymywania / wznawiania
+między Runner i Logice wykonania, za po ś rednictwem
+Event obiektami, stanowi j ą dro ś rodowiska
+wykonawczego ADK.
+Kluczowe sk ł adniki ś rodowiska
+wykonawczego
+Kilka składników pracuj ą  razem w ś rodowisku
+wykonawczym ADK aby nawi ą za ć  po łą czenie agenta.
+Zrozumienie ich ról wyja ś nia, jak dzia ł a p ę tla zdarze ń .: been called
+// by the Runner, and ctx.session().state()
+would be updated.
+// Since we are *inside* the agent's
+conceptual logic trying to model this,
+// we assume the Runner's action has
+implicitly updated our 'ctx.session()'.
+// 3. Resume execution.
+// Now, the state committed by the Runner (via
+sessionService.appendEvent)
+// is reliably reflected in
+ctx.session().state().
+Objectval=
+ctx.session().state().get("field_1");
+// here `val` is guaranteed to be "value_2"
+because the `sessionService.appendEvent`
+// called by the Runner would have updated the
+session state within the `ctx` object.
+System.out.println("Resumed execution. Value
+of field_1 is now: "+val);
+// ... subsequent code continues ...
+// If this subsequent code needs to yield
+another event, it would do so here.
+1. Runner
+Rola: Główny punkt wej ś cia i organizator na
+komputerach pojedynczego u ż ytkownika żą dania
+(run_async).
+Funkcja: Zarządza wspólnym cyklem wydarze ń ,
+otrzymuje zdarzenia, wydawane logik ą  realizacji,
+koordynuje z us ł ugami przetwarzanie i utrwalanie
+czynności z wydarzeniami (zmiany stanu /
+artefaktu) i przekazuje przetworzone wydarzenia
+w górę rzeki (np. w interfejs u ż ytkownika). W
+rzeczywisto ś ci, to prowadzi rozmowy turn-by-turn
+na podstawie danych zdarze ń . (Definicj ą
+google.adk.runners.runner).
+2. Elementy logiki wykonania
+Rola: Części, zawieraj ą ce swój w ł asny kod i
+podstawowe funkcje agenta.
+Składniki:
+Agent (BaseAgent, LlmAgent itp.): Twoje
+podstawowe bloki logiczne, które przetwarzaj ą
+informacje i podejmuj ą  decyzje o dzia ł aniach. Oni
+realizują _run_async_impl metoda, która
+prowadzi do wydarze ń .
+Tools (BaseTool, FunctionTool, AgentTool ,
+itp.): Zewn ę trzne funkcje lub mo ż liwo ś ci, u ż ywane
+agentami (cz ę sto LlmAgent) do interakcji ze
+światem zewn ę trznym lub wykonywania
+określonych zada ń . S ą  one wykonywane i
+zwracają  wyniki, które nast ę pnie powoduj ą
+wydarzeniami.
+Callbacks (Opcje): funkcje zdefiniowane przez
+użytkownika, które s ą  do łą czone do agentów (np.,
+before_agent_callback,
+after_model_callback), które pod łą cza si ę  do
+niektórych punktów w strumieniu wykonania,
+potencjalnie zmieniaj ą c zachowanie lub stan,
+których skutki s ą  ustalane w wydarzeniach.
+Funkcja: Wykonywa ć  rzeczywiste my ś lenie,
+rozliczenie lub zewn ę trzne interakcji. Informuj ą
+one o swoich wynikach lub potrzebach,
+przekazuj ą c Event obiekty i robi pauz ę , podczas
+gdy Zawodnik nie przetwarza je.
+3. Event
+Rola: Wiadomo ść  przekazywana do iz powrotem
+między Runner i Logiką wykonania.
+Funkcja: Jest elementarne zdarzenie (enter
+użytkownika, tekst agenta, wywo ł anie narz ę dzia /
+wynik, wniosek o zmian ę  stanu, sygna ł  steruj ą cy).
+Niesie w sobie zarówno zdarzenia, jak i
+przewidywane skutki uboczne (actions podobne
+state_delta).
+4. Services
+Rola: elementy Wewn ę trzne, odpowiedzialne za
+zarządzanie sta ł ymi lub wspó ł dzielonych
+zasobów. S ą  u ż ywane g ł ównie Runner podczas
+obsługi zdarze ń .
+Składniki:
+SessionService (BaseSessionService,
+InMemorySessionService itp.): Zarz ą dza
+Session obiektami, w tym ich zapisywanie /
+pobieranie, stosowanie state_delta do stanu
+sesji i dodawanie zdarze ń  do event history.
+ArtifactService (BaseArtifactService,
+InMemoryArtifactService, GcsArtifactService
+, itp.): Zarz ą dza przechowywaniem i wyj ę ciem
+binarnych артефактных  danych. Chocia ż
+save_artifact wywoływana jest przez kontekst
+podczas logiki wykonania, zdarzenie
+artifact_delta in potwierdza dzia ł anie dla
+Runner / SessionService.
+MemoryService (BaseMemoryServiceitp.):
+(Opcjonalnie) Zarz ą dza d ł ugotrwa ł ej pami ę ci
+semantycznej u ż ytkownika podczas sesji.
+Funkcja: Zapewnia poziom trwa ł o ś ci.
+RunnerKomunikuje si ę  z nimi, aby upewni ć  si ę , ż e
+zmiany, o których sygnalizuje event.actions,
+wiarygodne s ą  zapisywane do wznowienia logiki
+wykonania.
+5. Session
+Rola: Kontener danych, zawieraj ą cy stan i histori ę
+dla jednego konkretnego dialogu między
+użytkownikiem a aplikacj ą .
+Funkcja: Przechowuje aktualny state słownik,
+lista wszystkich poprzednich events (event
+history) i łącza do powi ą zanych artefakty. To
+pierwotny zapis interakcji, którym zarz ą dza
+SessionService.
+6. Invocation
+Rola: Koncepcyjny termin, który reprezentuje
+wszystko, co dzieje si ę  w odpowiedzi na
+pojedynczego u ż ytkownika żądanie, od momentu
+jego otrzymania Runner , aż logika agenta nie
+zakończy wydawanie zdarze ń  dla tego zapytania.
+Funkcja: Połączenie mo ż e obejmowa ć  kilka
+startów agenta (je ś li jest u ż ywany transmisja
+agenta lub AgentTool), kilka po łą cze ń , LLM,
+wykonanie narz ę dzia i wykonanie oddzwonienia,
+wszystkie po łą czone razem w jeden
+invocation_id wewnątrz InvocationContext.
+Zmienne stanu z przedrostkiem temp: ściśle
+ograniczone do jednego wyzwaniem, a nast ę pnie
+wyrzucić .
+Te gracze stale oddzia ł uj ą  poprzez Cykl imprez dla
+przetwarzania żą dania u ż ytkownika.
+Jak to dzia ł a: uproszczony wyzwanie
+Prześled ź my uproszczony przep ł yw dla zwyk ł ego
+użytkownika kwerendy, która zawiera wywo ł anie narz ę dzia
+agentem LLM:
+Turowa podzia ł
+1. Wprowadzanie danych przez u ż ytkownika:
+Użytkownik wysy ł a żą danie (na przyk ł ad, "Jaka jest
+stolica Francji?").
+2. Uruchomienie biegacza:Runner.run_async zaczyna
+się. Wspó ł dzia ł a z SessionService do pobrania
+odpowiedniego Session żądania u ż ytkownika i
+dodaje go pierwszym Event w historii sesji.
+InvocationContext(ctx) gotowe.
+3. Wykonanie agenta:Runner miejscowe
+agent.run_async(ctx) wyznaczonego g ł ównego
+agenta (na przyk ł ad, an LlmAgent).
+4. Wyzwanie LLM (przyk ł ad):Agent_Llm określa, ż e
+potrzebuje informacji, by ć  mo ż e, poprzez wywo ł anie
+narzędzia. Przygotowuje wniosek do LLM. Załóżmy, ż e
+LLM postanawia zadzwoni ć  MyTool.
+5. Wydarzenie Yield FunctionCall:Agent_Llm dostaje
+FunctionCall odpowied ź  od LLM, owija go
+Event(author='Agent_Llm',
+content=Content(parts=
+[Part(function_call=...)])), i yields czy emits
+to zdarzenie.
+6. Agent pauzuje: Wykonanie Agent_Llmwstrzymuje
+natychmiast po yield.
+7. Procesy Runner:Runner otrzymuje zdarzenie
+FunctionCall . Ja przekazuje go SessionService do
+nagrywania w historii. RunnerNastępnie przekazuje
+zdarzenie w gór ę  strumienia User (lub aplikacji).
+8. Agent wznawia prac ę :Runner Sygnalizuje o tym, ż e
+zdarzenie jest obs ł ugiwane, i Agent_Llm wznawia
+działanie.
+9. Wykonanie narz ę dzi: Ś rednica przep ł ywAgent_Llm
+teraz przechodzi do wykonania żą danej MyTool. On
+powoduje tool.run_async(...).
+10. Narzędzie zwraca wynik:MyTool powiedzie si ę  i
+zwraca swój wynik (na przyk ł ad {'result':
+'Paris'}).
+11. Wydarzenie Yield FunctionResponse: Agent
+(Agent_Llm) konwertuje wynik narz ę dzia Event
+zawierają cy FunctionResponse część (na przyk ł ad
+Event(author='Agent_Llm',
+content=Content(role='user', parts=
+[Part(function_response=...)]))). To zdarzenie
+może równie ż  zawiera ć  informacje o tym, actions
+zmienił czy narz ę dzie jest w łą czona (state_delta)
+lub zachowane artefakty (artifact_delta). Agent
+yield uruchamia to wydarzenie.
+12. Agent pauzuje:Agent_Llm znowu robi pauz ę .
+13. Procesy Runner:Runner otrzymuje zdarzenie
+FunctionResponse . Ja przekazuje go w
+SessionService który stosuje any
+state_delta/artifact_delta i dodaje wydarzenie w
+historii. Runner zwraca zdarzenie w gór ę  rzeki.
+14. Agent wznawia prac ę :Agent_Llm wznawia prac ę ,
+teraz znaj ą c wynik pracy narz ę dzia i wszystkie zmiany
+stanu są zablokowane.
+15. Ostatni wyzwanie LLM (przyk ł ad):Agent_Llm wysyła
+wynik narz ę dzi do LLM generowania odpowiedzi w
+języku naturalnym.
+16. Wydarzenie uzyskania ostatecznego tekstu:
+Agent_Llm otrzymuje ostateczny tekst LLM, owija go
+w Event(author='Agent_Llm',
+content=Content(parts=[Part(text=...)])) i
+yield edytuje.
+17. Agent pauzuje:Agent_Llm robi pauz ę .
+18. Procesy Runner:Runner otrzymuje ko ń cowy tekst
+zdarzenia, przekazuje go SessionService for history i
+przekazuje go w gór ę  potoku w User.
+Najprawdopodobniej jest to oznaczone jako
+is_final_response().
+19. Agent odnawia i ko ń czy dzia ł anie:Agent_Llm
+odnawia. Wykonuj ą c swoje zadanie dla tego
+połączenia, jego run_async generator ko ń czy prac ę .
+20. Runner ko ń czy si ę :Runner widzi, że generator agenta
+wyczerpany i ko ń czy cykl dla tego po łą czenia.
+Ten cykl wyj ś cia / wstrzymywania / obs ł ugi / wznowienia
+zapewnia, ż e zmiany stanu stosuje si ę  konsekwentnie i ż e
+logika post ę pu zawsze dzia ł a z opó ź nionym sta ł ym
+stanem po otrzymaniu zdarzenia.
+Ważne parametry zachowania w
+czasie wykonywania
+Zrozumienie kilku kluczowych aspektów tego, jak
+środowisko wykonawcze ADK przetwarza stan, przesy ł anie
+strumieniowe i asynchroniczne operacje, ma kluczowe
+znaczenie dla tworzenia przewidywalnych i skutecznych
+agentów.
+Aktualizacje stanu i terminy wykonania
+zobowiąza ń
+Zasada: Gdy twój kod (w ś rodek, narz ę dzie lub
+odwrotnej wywo ł aniu) zmienia stan sesji (na przyk ł ad
+context.state['my_key'] = 'new_value'), to
+zmiana pierwotnie zapisywane lokalnie w obr ę bie
+bieżącego InvocationContext. Zmiana na pewno
+będzie zapisany (zapisana SessionService) po tym,
+jakEvent, state_delta zawieraj ą ce odpowiednie
+actions w swoim yield, było Runnerzmieniano
+kodem, a nast ę pnie przetworzone w ,,.
+Oznacza: kod, który jest wykonywany po wznowieniu
+pracy z a yield, może śmia ł o za ł o ż y ć , ż e zmiany
+stanu, o których informowali ś my w tym wydarzeniu,
+zostały ustalone.
+Python
+Maszynopisu tekst# Inside agent logic (conceptual)
+# 1. Modify state
+ctx.session.state['status']='processing'
+event1=Event(...,actions=EventActions(state_delta=
+{'status':'processing'}))
+# 2. Yield event with the delta
+yieldevent1
+# --- PAUSE --- Runner processes event1, SessionService
+commits 'status' = 'processing' ---
+# 3. Resume execution
+# Now it's safe to rely on the committed state
+current_status=ctx.session.state['status']#
+Guaranteed to be 'processing'
+print(f"Status after resuming: {current_status}")
+
+// Inside agent logic (conceptual)
+// 1. Modify state
+// In TypeScript, you modify state via the context,
+which tracks the change.
+ctx.state.set('status','processing');
+// The framework will automatically populate actions
+with the state
+// delta from the context. For illustration, it's shown
+here.
+constevent1=createEvent({
+actions:createEventActions({stateDelta:{'status':
+'processing'}}),
+// ... other event fields
+});
+// 2. Yield event with the delta
+yieldevent1;
+
+Do przodu
+// --- PAUSE --- Runner processes event1, SessionService
+commits 'status' = 'processing' ---
+// 3. Resume execution
+// Now it's safe to rely on the committed state in the
+session object.
+constcurrentStatus=ctx.session.state['status'];//
+Guaranteed to be 'processing'
+console.log(`Status after resuming: ${currentStatus}`);
+
+// Inside agent logic (conceptual)
+func(a*Agent)RunConceptual(ctx
+agent.InvocationContext)iter.Seq2[*session.Event,
+error]{
+// The entire logic is wrapped in a function that will
+be returned as an iterator.
+returnfunc(yieldfunc(*session.Event,error)bool){
+// ... previous code runs based on current state
+from the input `ctx` ...
+// e.g., val := ctx.State().Get("field_1") might
+return "value_1" here.
+// 1. Determine a change or output is needed,
+construct the event
+updateData:=map[string]interface{}{"field_1":
+"value_2"}
+eventWithStateChange:=
+session.NewEvent(ctx.InvocationID())
+eventWithStateChange.Author=a.Name()
+eventWithStateChange.Actions=
+&session.EventActions{StateDelta:updateData}
+// ... other event fields ...
+// 2. Yield the event to the Runner for processing
+& commit.
+// The agent's execution continues immediately
+after this call.
+if!yield(eventWithStateChange,nil){
+// If yield returns false, it means the
+consumer (the Runner)
+
+Java // has stopped listening, so we should stop
+producing events.
+return
+}
+// <<<<<<<<<<<< RUNNER PROCESSES & COMMITS THE
+EVENT >>>>>>>>>>>>
+// This happens outside the agent, after the
+agent's iterator has
+// produced the event.
+// 3. The agent CANNOT immediately see the state
+change it just yielded.
+// The state is immutable within a single `Run`
+invocation.
+val:=ctx.State().Get("field_1")
+// `val` here is STILL "value_1" (or whatever it
+was at the start).
+// The updated state ("value_2") will only be
+available in the `ctx`
+// of the *next* `Run` invocation in a subsequent
+turn.
+// ... subsequent code continues, potentially
+yielding more events ...
+finalEvent:=session.NewEvent(ctx.InvocationID())
+finalEvent.Author=a.Name()
+// ...
+yield(finalEvent,nil)
+}
+}
+
+// Inside agent logic (conceptual)
+// ... previous code runs based on current state ...
+// 1. Prepare state modification and construct the event
+ConcurrentHashMap<String,Object>stateChanges=new
+ConcurrentHashMap<>();
+stateChanges.put("status","processing");
+
+"Brudne czytania" stanu sesji
+Definicja: Chociaż  blokada nast ę puje po wyjściu, kod
+działający później w ramach tego samego po łą czenia, EventActionsactions=
+EventActions.builder().stateDelta(stateChanges).build();
+Contentcontent=
+Content.builder().parts(Part.fromText("Status update:
+processing")).build();
+Eventevent1=Event.builder()
+.actions(actions)
+// ...
+.build();
+// 2. Yield event with the delta
+returnFlowable.just(event1)
+.map(
+emittedEvent->{
+// --- CONCEPTUAL PAUSE & RUNNER PROCESSING
+---
+// 3. Resume execution (conceptually)
+// Now it's safe to rely on the committed
+state.
+StringcurrentStatus=(String)
+ctx.session().state().get("status");
+System.out.println("Status after resuming
+(inside agent logic): "+currentStatus);// Guaranteed
+to be 'processing'
+// The event itself (event1) is passed on.
+// If subsequent logic within this agent
+step produced *another* event,
+// you'd use concatMap to emit that new
+event.
+returnemittedEvent;
+});
+// ... subsequent agent logic might involve further
+reactive operators
+// or emitting more events based on the now-updated
+`ctx.session().state()`.
+ale do faktycznego otrzymania i obs ł ugi zdarzenia
+zmiany stanu, często mo ż e zobaczy ć  lokalne,
+niezatwierdzone zmiany. Czasami nazywa si ę  to
+"brudny czytaniem".
+Przykład:
+Python
+Maszynopisu tekst# Code in before_agent_callback
+callback_context.state['field_1']='value_1'
+# State is locally set to 'value_1', but not
+yet committed by Runner
+# ... agent runs ...
+# Code in a tool called later *within the same
+invocation*
+# Readable (dirty read), but 'value_1' isn't
+guaranteed persistent yet.
+val=tool_context.state['field_1']# 'val'
+will likely be 'value_1' here
+print(f"Dirty read value in tool: {val}")
+# Assume the event carrying the state_delta=
+{'field_1': 'value_1'}
+# is yielded *after* this tool runs and is
+processed by the Runner.
+
+// Code in beforeAgentCallback
+callbackContext.state.set('field_1',
+'value_1');
+// State is locally set to 'value_1', but not
+yet committed by Runner
+// --- agent runs ... ---
+// --- Code in a tool called later *within the
+same invocation* ---
+// Readable (dirty read), but 'value_1' isn't
+guaranteed persistent yet.
+
+Do przodu
+Java
+constval=toolContext.state.get('field_1');
+// 'val' will likely be 'value_1' here
+console.log(`Dirty read value in tool: 
+${val}`);
+// Assume the event carrying the state_delta=
+{'field_1': 'value_1'}
+// is yielded *after* this tool runs and is
+processed by the Runner.
+// Code in before_agent_callback
+// The callback would modify the context's
+session state directly.
+// This change is local to the current
+invocation context.
+ctx.State.Set("field_1","value_1")
+// State is locally set to 'value_1', but not
+yet committed by Runner
+// ... agent runs ...
+// Code in a tool called later *within the same
+invocation*
+// Readable (dirty read), but 'value_1' isn't
+guaranteed persistent yet.
+val:=ctx.State.Get("field_1")// 'val' will
+likely be 'value_1' here
+fmt.Printf("Dirty read value in tool: %v\n",
+val)
+// Assume the event carrying the state_delta=
+{'field_1': 'value_1'}
+// is yielded *after* this tool runs and is
+processed by the Runner.
+
+// Modify state - Code in BeforeAgentCallback
+// AND stages this change in
+callbackContext.eventActions().stateDelta().
+callbackContext.state().put("field_1",
+"value_1");
+
+Konsekwencje:
+Zaleta: Pozwala ró ż nych cz ęś ci twojej logiki w ramach
+jednego z ł o ż onego kroku (na przyk ł ad, kilka wywo ł a ń
+zwrotnych lub po łą cze ń  narz ę dzi przed nast ę pnym
+uderzeniem LLM) koordynowa ć  stan u ż ytkowania, nie
+czekając pe ł nego cyklu wydania / zatwierdzenia.
+Uwaga: Polegać  w du ż ej mierze na brudn ą  czytanie
+dla krytycznej logiki mo ż e by ć  ryzykowne. Je ś li
+połączenie nie powiedzie si ę  do tego, jak zdarzenie,
+nośne state_delta, będzie odebrane i przetworzone
+Runner, незафиксированное  zmiana stanu b ę dzie
+stracone. Dla krytycznych przej ść  stanów upewnij si ę ,
+że są one zwi ą zane z wydarzeniem, które z
+powodzeniem s ą  przetwarzane.
+Przesyłanie strumieniowe w porównaniu z
+непотоковой  protocol (). partial=True)
+W pierwszej kolejno ś ci odnosi si ę  to do tego, jak s ą
+przetwarzane odpowiedzi od LLM, zw ł aszcza przy u ż yciu
+// --- agent runs ... ---
+// --- Code in a tool called later *within the
+same invocation* ---
+// Readable (dirty read), but 'value_1' isn't
+guaranteed persistent yet.
+Objectval=
+toolContext.state().get("field_1");// 'val'
+will likely be 'value_1' here
+System.out.println("Dirty read value in tool: "
++val);
+// Assume the event carrying the state_delta=
+{'field_1': 'value_1'}
+// is yielded *after* this tool runs and is
+processed by the Runner.
+API do generowania przesy ł ania strumieniowego.
+Przesyłanie strumieniowe: LLM generuje odpowied ź
+token za tokenem lub w ma ł ych porcjach.
+Framework (cz ę sto wewn ą trz BaseLlmFlow) podaje
+kilka Event obiektów dla jednego poj ę ciowego
+odpowiedzi. Wi ę kszo ść  z tych zdarze ń  b ę d ą  mie ć
+partial=True.
+Runnerpo otrzymaniu zdarzenie z pomoc ą
+partial=True, zwykle natychmiast przesy ł a go w
+górę potoku (do wy ś wietlania interfejsu u ż ytkownika),
+ale pomija jego przetwarzania actions (na przyk ł ad
+state_delta).
+W końcu, framework wydaje ostateczne wydarzenie
+dla tej odpowiedzi, oznaczone jako niepe ł ne
+(partial=False lub niejawnie przez
+turn_complete=True).
+RunnerW pełni obs ł uguje tylko to ostatnie
+wydarzenie, ustalają c wszelkie zwi ą zane z nim
+state_delta lub artifact_delta.
+Непотоковый : LLM generuje pe ł na odpowied ź  na raz.
+Platforma wystawia jedyne wydarzenie, oznaczone
+jako niepe ł ne, która Runner obsługuje w pe ł ni.
+Dlaczego jest to wa ż ne: Gwarantuje, ż e zmiany stanu
+stosuje si ę  atomowo i tylko jeden raz na podstawie
+pełnej odpowiedzi od LLM, jednocze ś nie pozwalaj ą c
+interfejsu u ż ytkownika wy ś wietla ć  tekst stopniowo w
+miarę jego tworzenia.
+Asynchroniczny jest podstawowy
+(run_async)
+Głównym projektu jest: Środowisko wykonawcze ADK
+w zasadzie opiera si ę  na asynchronicznych szablonów
+i bibliotek (takich jak Python asyncio, Java RxJava, a
+także native Promises i AsyncGenerators w
+TypeScript) dla wydajnego traktowania równoleg ł ych
+operacji (takich jak oczekiwanie na odpowiedzi LLM
+lub wykonanie narz ę dzi), bez blokady.
+Główny punkt wej ś cia:Runner.run_async jest to
+podstawowa metoda do wykonywania po łą cze ń
+agentów. Wszystkie g ł ówne elementy wykonywane
+(agenci, konkretne w ą tki) wykorzystuj ą  asynchronous
+metody wewn ą trz firmy.
+Synchroniczne wygoda (run): Synchroniczny
+Runner.run metoda jest g ł ównie dla wygody (np. w
+prostych skryptach lub ś rodowiskach testowych).
+Jednak wewn ę trznie, Runner.run zwykle po prostu
+powoduje Runner.run_async i kieruje wykonaniem
+cyklu zdarze ń  asynchronicznych za ciebie.
+Doświadczenie dewelopera: zaleca si ę  projektowa ć
+aplikacje (na przyk ł ad serwery www z wykorzystaniem
+ADK) asynchroniczne dla uzyskania najlepszej
+wydajnoś ci. W Pythonie oznacza to korzystanie
+asyncio; w Java - korzystanie z RxJava biernej
+modelu programowania; a w TypeScript oznacza to
+budowanie z u ż yciem w ł asnych Promises i
+AsyncGenerators.
+Synchronizacja wywo ł a ń  zwrotnych / narz ę dzi:
+Platforma ADK obs ł uguje zarówno asynchroniczne i
+synchroniczne funkcji narz ę dzi i wywo ł a ń  zwrotnych.
+Blokowanie wej ś cia / wyj ś cia: Do długich
+synchronicznych operacji wej ś cia / wyj ś cia ramy
+stara się unikn ąć  zatrzymania. Python ADK mo ż e
+korzystać  z asyncio.to_thread, podczas gdy Java
+ADK często opiera si ę  na odpowiednich
+wyłączników lub pow ł oki RxJava do blokowania
+połączeń . W TypeScript ramy po prostu czeka na
+funkcję; je ś li synchroniczna funkcja wykonuje
+blokujący wej ś cie, wyj ś cie, to zatrzyma cykl
+zdarzeń. Twórcom nale ż y w miar ę  mo ż liwo ś ci
+używać API asynchronicznego wej ś cia-wyj ś cia
+(które zwracaj ą  obietnica).
+Praca z wi ą zaniem do procesora: Synchroniczne
+zadania z du ż ym obci ąż eniem procesora nadal
+będą blokowa ć  przep ł yw swojego wykonania w
+obu środowiskach.
+Zrozumienie tego post ę powania pomo ż e ci pisa ć  bardziej
+niezawodne aplikacje ADK i debugowa ć  problemy
+związane z koordynacj ą  stanu, radio aktualizacjami i
+asynchroniczna wykonaniem.

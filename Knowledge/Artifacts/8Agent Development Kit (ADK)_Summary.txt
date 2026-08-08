@@ -1,0 +1,133 @@
+--- KESSI ARTIFACT: 8Agent Development Kit (ADK)_Summary.txt ---
+ Strona
+główna
+SkładnikiNarzędzia Gemini Live Toolkit AP
+Narzędzia ADK Gemini Live
+API
+Jest obs ł ugiwana w ADKPython w wersji 0.5.0Eksperymentalny
+Narzędzia Gemini Live API Toolkit w ADK dodaje agentów
+sztucznej inteligencji mo ż liwo ść  dwukierunkowego
+głosowego i видеовзаимодействия  z niskiej latencji
+Gemini Live API.
+Z pomoc ą  ADK Gemini Live API Toolkit mo ż na zapewni ć
+użytkownikom mo ż liwo ść  prowadzenia naturalne rozmów
+głosowych, podobne do ludzkich, w tym mo ż liwo ść
+przerwania odpowiedzi agenta poleceniami g ł osowymi.
+Agenci z transmisj ą  strumieniow ą  mog ą  przetwarza ć
+informacje, wej ś cia audio i wideo, a tak ż e zapewni ć
+tekstowy i wyj ś cie audio.
+
+Live demo
+LensMosaic: Wizualny zakupy z ż ywym sztuczn ą
+inteligencj ą
+Aplikacja demo, która łą czy wprowadzanie danych z
+kamery w czasie rzeczywistym, interakcj ę  g ł osow ą  i
+inteligentne wyszukiwanie produktu. Skieruj aparat
+na obiekt, aby znale źć  podobne przedmioty, łą cz
+wizualne i g ł osowe wprowadzanie aby uzyska ć
+spersonalizowanych rekomendacji lub czatuj z
+asystentem ds. zakupów ze sztuczn ą  inteligencj ą  w
+czasie rzeczywistym. Stworzony z wykorzystaniem
+ADK Gemini Live API Toolkit, osadzania Gemini,
+wektor wyszukiwania i FastAPI.
+Demonstracja LensMosaic
+Kod źród ł owy
+Demo-wersja ADK Gemini Live Toolkit API
+Gotowa do produkcji referencyjna implementacja
+pokazują cy narz ę dzia ADK Gemini Live API Toolkit z
+мультимодальной  obs ł ug ą  (tekst, d ź wi ę k, obraz). Ta
+wersja demonstracyjna na podstawie FastAPI
+wykazuje interakcji z WebSocket w czasie
+rzeczywistym, automatyczne transkrypcji, wywo ł anie
+narzędzia za pomoc ą  wyszukiwarki Google i pe ł ne
+zarządzanie cyklem ż ycia przesy ł ania
+strumieniowego.
+Demo-wersja Bidi
+Kod źród ł owy
+Szybkie uruchamianie (Gemini Live API Toolkit)
+W tym krótkim przewodniku mo ż na stworzy ć  prosty
+agent i b ę dzie korzysta ć  strumieniowo w ADK dla
+realizacji dwukierunkowej komunikacji g ł osowej i
+wideo o niskiej latencji.
+Szybkie uruchamianie (Gemini Live API Toolkit)
+Demo aplikacji Gemini Live Toolkit API
+Gotowa do produkcji referencyjna implementacja
+pokazują cy narz ę dzia ADK Gemini Live API Toolkit z
+мультимодальной  obs ł ug ą  (tekst, d ź wi ę k, obraz). Ta
+wersja demonstracyjna na podstawie FastAPI
+wykazuje interakcji z WebSocket w czasie
+rzeczywistym, automatyczne transkrypcji, wywo ł anie
+narzędzia za pomoc ą  wyszukiwarki Google i pe ł ne
+zarządzanie cyklem ż ycia przesy ł ania
+strumieniowego. Na t ę  wersj ę  demonstracyjn ą  wiele
+odniesie ń  do serii podr ę czników rozwoju.
+Demo-wersja ADK Gemini Live Toolkit API
+Wpis na blogu: Wizualne przypomnienie ADK
+Gemini Live Toolkit API
+Wizualny przewodnik do opracowania
+мультимодальных  agentów AI w czasie
+rzeczywistym za pomoc ą  ADK Gemini Live API
+Toolkit. W tym artykule przedstawione s ą  intuicyjne
+wykresy i ilustracje, które pomog ą  ci zrozumie ć , jak
+działa przesy ł anie i jak tworzy ć  interaktywne agenci
+AI.
+Wpis na blogu: Wizualne przypomnienie ADK
+Gemini Live Toolkit API
+Seria podr ę czników rozwoju instrumentacji
+Gemini Live Toolkit API
+Seria artyku ł ów na bardziej szczegó ł owe badania
+rozwoju instrumentacji Gemini Live API za pomoc ą
+ADK. Mo ż na zapozna ć  si ę  z podstawowymi
+pojęciami i wielokrotnego u ż ytku, g ł ównym API i
+przelotowy projektowania aplikacji.
+Część 1: Wprowadzenie do ADK Gemini Live API
+Toolkit - Podstawy przesy ł ania strumieniowego,
+technologia Live API, elementy architektury ADK i
+pełny cykl ż ycia aplikacji z przyk ł adami FastAPI
+Część 2: Wysy ł anie wiadomo ś ci za pomoc ą
+LiveRequestQueue - przepływ wiadomo ś ci,
+wysyłanie tekstu / audio / wideo, sygna ł ów
+aktywnoś ci i szablonów równoleg ł o ś ci
+Część 3: Obs ł uga zdarze ń  za pomoc ą  run_live() -
+Obsługa zdarze ń , przetwarzanie tekstów / audio
+/ transkrypcje, automatyczne wykonanie
+narzędzia i мультиагентные  procesy robocze
+Część 4: Zrozumienie RunConfig - Sposoby
+odpowiedzi, tryby przesy ł ania strumieniowego,
+zarządzanie sesj ą , wznowienie sesji, kompresja
+kontekstowego okna i zarz ą dzania emisjami
+Część 5: Jak korzysta ć  z d ź wi ę ku, obrazu i wideo
+- Specyfikacje d ź wi ę ku, architektura modelu,
+transkrypcja d ź wi ę ku, wykrywanie aktywno ś ci
+głosowej i funkcji prognostycznej /
+emocjonalnego dialogu
+Strumieniowe Narz ę dzia
+Narzędzia przesy ł ania strumieniowego pozwalaj ą
+narzędzi (funkcji) przekazywa ć  wyniki po ś rednie z
+powrotem agenci i po ś rednicy mog ą  reagowa ć  na te
+wyniki po ś rednie. Na przyk ł ad, mo ż emy u ż y ć
+narzędzia przesy ł ania strumieniowego do ś ledzenia
+zmian kursu akcji i zmusi ć  do agenta reagowa ć  na
+to. Inny przyk ł ad - mo ż emy poprosi ć  agenta ś ledzi ć
+transmisj ę  na ż ywo, i gdy w видеопотоке  zachodz ą
+zmiany, agent mo ż e poinformowa ć  o zmianach.
+Strumieniowe Narz ę dzia
+Wpis na blogu: Google ADK + Gemini Live API
+W tym artykule pokazano, jak korzysta ć  z Gemini Live
+API Toolkit w ADK dla przesy ł ania strumieniowego
+audio / wideo w czasie rzeczywistym. W nim
+wniosek przyk ł ad serwera Python, korzystaj ą cej z
+LiveRequestQueue do tworzenia w ł asnych
+interaktywnych agentów sztucznej inteligencji.
+Wpis na blogu: Google ADK + Gemini Live API
+Wpis na blogu: Przyspiesz rozwój ADK za
+pomocą umiej ę tno ś ci Claude Code
+W tym artykule pokazano, jak korzysta ć  z
+umiejętno ś ci Claude Code do przyspieszenia rozwoju
+ADK, na przyk ł adzie tworzenia aplikacji do
+strumieniowego czatu. Dowiedz si ę , jak korzysta ć  z
+pomocy w programowaniu na bazie sztucznej
+inteligencji do szybkiego tworzenia najlepszych
+agentów.
+Wpis na blogu: Przyspiesz rozwój ADK za
+pomocą umiej ę tno ś ci Claude Code

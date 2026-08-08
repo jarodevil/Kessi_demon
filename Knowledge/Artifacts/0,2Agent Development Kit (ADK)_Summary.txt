@@ -1,0 +1,392 @@
+--- KESSI ARTIFACT: 0,2Agent Development Kit (ADK)_Summary.txt ---
+ Strona
+główna
+Agenci z ł o ż eniaNiestandardowe Narz ę dzia
+Integracja REST API z
+OpenAPI
+Jest obs ł ugiwana w ADKPython w wersji 0.1.0
+ADK ułatwia komunikacj ę  z zewn ę trznymi API REST,
+automatycznie generuj ą c spowodowane przez narz ę dzia
+bezpośrednio ze specyfikacji OpenAPI (v3.x). Eliminuje to
+konieczno ść  r ę cznie zdefiniowa ć  poszczególne funkcje dla
+każdego punktu ko ń cowego API.
+Użyj OpenAPIToolset do szybkiego tworzenia narz ę dzi
+agenta (RestApiTool) na podstawie istniej ą cej
+dokumentacji API (lm OpenAPI), co pozwala agentom bez
+przeszkód wywo ł ywa ć  swoje us ł ugi sieci web.
+Kluczowe elementy
+OpenAPIToolset: Jest to podstawowy klasa, który
+będziesz u ż ywa ć . Ty zaczynasz go swoj ą  specyfikacj ą
+OpenAPI, i przetwarza analizy i wytwarzania narz ę dzi.
+RestApiTool: Klasa ta jest jedyn ą  spowodowane
+operacji API (np. GET /pets/{petId} lub POST
+Główną zalet ą
+
+/pets). OpenAPIToolset tworzy jeden RestApiTool
+egzemplarz dla ka ż dej operacji, okre ś lonej w
+specyfikacji.
+Jak to dzia ł a
+Proces obejmuje nast ę puj ą ce g ł ówne etapy, kiedy u ż ywasz
+OpenAPIToolset:
+1. Inicjowanie i analizy:
+Podasz specyfikacj ę  OpenAPI OpenAPIToolset
+albo w postaci s ł ownika j ę zyka Python, wiersze
+JSON, albo w postaci wiersza YAML.
+Zestaw narz ę dzi wewn ę trznie analizuje
+specyfikacj ę , pozwalaj ą c na jakiekolwiek linki
+wewnętrzne ($ref), aby zrozumie ć  pe ł n ą
+strukturę  API.
+2. Wykrywanie operacji:
+On identyfikuje wszystkie dopuszczalne operacje
+API (np., GET, POST, PUTDELETE, paths),
+określonych w zakresie,, obiektu specyfikacji.
+3. Generowanie narz ę dzi:
+Dla każdego wykrytego operacji OpenAPIToolset
+automatycznie tworzony jest odpowiedni
+RestApiTool egzemplarz.
+Nazwa instrumentu: Pochodne od operationId
+w specyfikacji (przekszta ł cona w snake_case,
+maksymalnie 60 znaków). Je ś li operationId nie
+ma, nazwa jest generowana na podstawie metody
+i sposoby.
+Opis instrumentu: Wykorzystuje summary lub
+description z operacji dla GDA Ń SKIEGO.
+Informacje o API: Zapisuje wewn ą trz żą dany
+HTTP metod ę , sposób, podstawowy adres URL
+serwera, ustawienia ( ś cie ż ka, żą danie, nag ł ówek,
+plik cookie) i schemat cia ł a zapytania.
+4. RestApiToolFunkcjonalno ść: Każdy wygenerowany
+RestApiTool:
+Generowanie schematu: dynamicznie tworzy
+FunctionDeclaration się na podstawie
+parametrów operacji i cia ł a zapytania. Ten
+schemat informuje LLM, jak wywo ł a ć  narz ę dzie
+(jakie argumenty s ą  s ł abe).
+Wykonanie: Po wywo ł aniu LLM tworzy
+odpowiedni żą danie HTTP (URL, nag ł ówki,
+parametry zapytania, cia ł o), wykorzystuj ą c
+argumenty, przedstawione LLM, i szczegó ł y
+specyfikacji OpenAPI. Obs ł uguje uwierzytelnianie
+(jeśli jest skonfigurowany) i wykonuje wywo ł anie
+API z wykorzystaniem requests biblioteki.
+Przetwarzanie odpowiedzi: zwraca odpowied ź
+API (zwykle JSON) z powrotem do strumienia
+agenta.
+5. Uwierzytelnianie: można ustawi ć  globaln ą
+uwierzytelnianie (np. klucze API OAuth - wi ę cej
+informacji mo ż na znale źć  w sekcji Uwierzytelnianie)
+podczas inicjalizacji OpenAPIToolset. Ta konfiguracja
+uwierzytelniania automatycznie stosowane do
+wszystkich utworzonych RestApiTool instancji.
+Proces roboczy u ż ytkowania
+Wykonaj nast ę puj ą ce kroki, aby zintegrowa ć  specyfikacj ę
+OpenAPI w twój agent:
+1. Zobacz specyfikacj ę: Pobierz dokument specyfikacji
+OpenAPI (na przyk ł ad, za ł aduj z pliku .json lub
+.yamlwyjmij z adresu URL).
+2. Instantiate Toolset: Tworzenie OpenAPIToolset
+instancji, przekazuj ą c specyfikacj ę  zawarto ś ci i
+rodzaju (spec_str/spec_dict, spec_str_type).
+Wprowad ź  dane uwierzytelniania (auth_scheme,
+auth_credential), jeżeli wymaga tego API.
+3. Dodaj do agenta: Włącz wyodr ę bnione narz ę dzia do
+swojej LlmAgentlisty tools. from
+google.adk.tools.openapi_tool.openapi_spec_par
+importOpenAPIToolset
+# Example with a JSON string
+openapi_spec_json='...'# Your OpenAPI JSON 
+toolset=OpenAPIToolset(spec_str=openapi_spec
+spec_str_type="json")
+# Example with a dictionary
+# openapi_spec_dict = {...} # Your OpenAPI spe
+# toolset = OpenAPIToolset(spec_dict=openapi_s
+fromgoogle.adk.agentsimportLlmAgent
+my_agent=LlmAgent(
+name="api_interacting_agent",
+model="gemini-flash-latest",# Or your
+preferred model
+tools=[toolset],# Pass the toolset
+# ... other agent config ...
+)
+
+4. Instruowanie agenta: Aktualizacja instrukcji swojego
+agenta, aby poinformowa ć  go o nowych funkcjach API
+i nazwach narz ę dzi, które mo ż e wykorzysta ć  (np.,
+list_pets, create_pet). Opisy narz ę dzi,
+wygenerowane na podstawie specyfikacji, równie ż
+pomogą magistra prawa.
+5. Uruchomi ć  konsol ę: Uruchom twój agent z pomoc ą
+Runner. Kiedy LLM stwierdzi, ż e mu si ę  nale ż y
+wywołać  jeden z API, on wygeneruje wywo ł anie
+funkcji, maj ą cej na odpowiedni RestApiTool, który
+następnie automatycznie przetwarza żą danie HTTP.
+Przykład
+Ten przyk ł ad demonstruje wytwarzanie narz ę dzi z prostej
+specyfikacji OpenAPI sklepie zoologicznym (u ż ywaj ą c
+httpbin.org do макетных  odpowiedzi) i wspó ł praca z
+nimi za po ś rednictwem agenta.
+Kod: API Sklep
+openapi_example.py
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.
+# you may not use this file except in complianc
+License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.
+#
+# Unless required by applicable law or agreed t
+software
+# distributed under the License is distributed 
+BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+implied.
+# See the License for the specific language gov
+and
+# limitations under the License.
+importasyncio
+importuuid# For unique session IDs
+fromdotenvimportload_dotenv
+fromgoogle.adk.agentsimportLlmAgent
+fromgoogle.adk.runnersimportRunner
+fromgoogle.adk.sessionsimportInMemorySession
+fromgoogle.genaiimporttypes
+# --- OpenAPI Tool Imports ---
+from
+google.adk.tools.openapi_tool.openapi_spec_pars
+importOpenAPIToolset
+# --- Load Environment Variables (If ADK tools 
+API keys) ---
+load_dotenv()# Create a .env file in the same 
+needed
+# --- Constants ---
+APP_NAME_OPENAPI="openapi_petstore_app"
+USER_ID_OPENAPI="user_openapi_1"
+SESSION_ID_OPENAPI=f"session_openapi_{uuid.uu
+session ID
+
+ AGENT_NAME_OPENAPI="petstore_manager_agent"
+GEMINI_MODEL="gemini-2.0-flash"
+# --- Sample OpenAPI Specification (JSON String
+# A basic Pet Store API example using httpbin.o
+server
+openapi_spec_string="""
+{
+"openapi": "3.0.0",
+"info": {
+"title": "Simple Pet Store API (Mock)",
+"version": "1.0.1",
+"description": "An API to manage pets in a 
+httpbin for responses."
+},
+"servers": [
+{
+"url": "https://httpbin.org",
+"description": "Mock server (httpbin.org)
+}
+],
+"paths": {
+"/get": {
+"get": {
+"summary": "List all pets (Simulated)",
+"operationId": "listPets",
+"description": "Simulates returning a l
+httpbin's /get endpoint which echoes query para
+"parameters": [
+{
+"name": "limit",
+"in": "query",
+"description": "Maximum number of p
+"required": false,
+"schema": { "type": "integer", "for
+},
+{
+"name": "status",
+"in": "query",
+"description": "Filter pets by sta
+"required": false,
+"schema": { "type": "string", "enu
+"pending", "sold"] }
+}
+],
+"responses": {
+"200": {
+"description": "A list of pets (ech
+params).",
+ "content": { "application/json": { 
+"type": "object" } } }
+}
+}
+}
+},
+"/post": {
+"post": {
+"summary": "Create a pet (Simulated)",
+"operationId": "createPet",
+"description": "Simulates adding a new 
+httpbin's /post endpoint which echoes the reque
+"requestBody": {
+"description": "Pet object to add",
+"required": true,
+"content": {
+"application/json": {
+"schema": {
+"type": "object",
+"required": ["name"],
+"properties": {
+"name": {"type": "string", "d
+of the pet"},
+"tag": {"type": "string", "de
+"Optional tag for the pet"}
+}
+}
+}
+}
+},
+"responses": {
+"201": {
+"description": "Pet created success
+request body).",
+"content": { "application/json": { 
+"type": "object" } } }
+}
+}
+}
+},
+"/get?petId={petId}": {
+"get": {
+"summary": "Info for a specific pet (Si
+"operationId": "showPetById",
+"description": "Simulates returning inf
+Uses httpbin's /get endpoint.",
+"parameters": [
+{
+"name": "petId",
+ "in": "path",
+"description": "This is actually pa
+param to httpbin /get",
+"required": true,
+"schema": { "type": "integer", "for
+}
+],
+"responses": {
+"200": {
+"description": "Information about t
+query params)",
+"content": { "application/json": { 
+"type": "object" } } }
+},
+"404": { "description": "Pet not foun
+}
+}
+}
+}
+}
+"""
+# --- Create OpenAPIToolset ---
+petstore_toolset=OpenAPIToolset(
+spec_str=openapi_spec_string,
+spec_str_type='json',
+# No authentication needed for httpbin.org
+)
+# --- Agent Definition ---
+root_agent=LlmAgent(
+name=AGENT_NAME_OPENAPI,
+model=GEMINI_MODEL,
+tools=[petstore_toolset],# Pass the list o
+objects
+instruction="""You are a Pet Store assistan
+via an API.
+Use the available tools to fulfill user req
+When creating a pet, confirm the details ec
+API.
+When listing pets, mention any filters used
+status).
+When showing a pet by ID, state the ID you 
+""",
+description="Manages a Pet Store using tool
+an OpenAPI spec."
+)
+# --- Session and Runner Setup ---
+ asyncdefsetup_session_and_runner():
+session_service_openapi=InMemorySessionSe
+runner_openapi=Runner(
+agent=root_agent,
+app_name=APP_NAME_OPENAPI,
+session_service=session_service_openapi
+)
+awaitsession_service_openapi.create_sessio
+app_name=APP_NAME_OPENAPI,
+user_id=USER_ID_OPENAPI,
+session_id=SESSION_ID_OPENAPI,
+)
+returnrunner_openapi
+# --- Agent Interaction Function ---
+asyncdefcall_openapi_agent_async(query,runne
+print("\n--- Running OpenAPI Pet Store Agen
+print(f"Query: {query}")
+content=types.Content(role='user',parts=
+[types.Part(text=query)])
+final_response_text="Agent did not provid
+response."
+try:
+asyncforeventinrunner_openapi.run_a
+user_id=USER_ID_OPENAPI,
+session_id=SESSION_ID_OPENAPI,new_message=cont
+):
+# Optional: Detailed event logging 
+# print(f"  DEBUG Event: Author={ev
+{'Final' if event.is_final_response() else 'Int
+Content={str(event.content)[:100]}...")
+ifevent.get_function_calls():
+call=event.get_function_calls
+print(f"  Agent Action: Called 
+'{call.name}' with args {call.args}")
+elifevent.get_function_responses()
+response=event.get_function_r
+print(f"  Agent Action: Receive
+'{response.name}'")
+# print(f"  Tool Response Snipp
+{str(response.response)[:200]}...") # Uncomment
+details
+elifevent.is_final_response()and
+event.content.parts:
+# Capture the last final text r
+final_response_text=
+event.content.parts[0].text.strip()
+ print(f"Agent Final Response: {final_re
+exceptExceptionase:
+print(f"An error occurred during agent 
+importtraceback
+traceback.print_exc()# Print full trac
+print("-"*30)
+# --- Run Examples ---
+asyncdefrun_openapi_example():
+runner_openapi=awaitsetup_session_and_ru
+# Trigger listPets
+awaitcall_openapi_agent_async("Show me the
+available.",runner_openapi)
+# Trigger createPet
+awaitcall_openapi_agent_async("Please add 
+'Dukey'.",runner_openapi)
+# Trigger showPetById
+awaitcall_openapi_agent_async("Get info fo
+123.",runner_openapi)
+# --- Execute ---
+if__name__=="__main__":
+print("Executing OpenAPI example...")
+# Use asyncio.run() for top-level execution
+try:
+asyncio.run(run_openapi_example())
+exceptRuntimeErrorase:
+if"cannot be called from a running eve
+str(e):
+print("Info: Cannot run asyncio.run
+event loop (e.g., Jupyter/Colab).")
+# If in Jupyter/Colab, you might ne
+this:
+# await run_openapi_example()
+else:
+raisee
+print("OpenAPI example finished.")

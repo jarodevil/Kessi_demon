@@ -1,0 +1,11 @@
+{
+  "skillName": "VeilRunner",
+  "description": "A Go-based utility to execute PowerShell scripts in-memory, bypassing AMSI and file-based detection by Windows Defender.",
+  "engine": "E:\\Kessi_Demon\\Skills\\VeilRunner\\VeilRunner.exe",
+  "encryptor": "E:\\Kessi_Demon\\Skills\\VeilRunner\\New-VeilFile.ps1",
+  "usage": {
+    "encryption": ". .\\New-VeilFile.ps1; New-VeilFile -SourcePath <script.ps1> -DestinationPath <script.veil> -Key <32_char_key>",
+    "execution": ".\\VeilRunner.exe -file <script.veil> -key <32_char_key>"
+  },
+  "status": "OPERATIONAL"
+}

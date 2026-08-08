@@ -1,0 +1,12 @@
+{
+  "name": "Resource_implementacja_RAW_txt_1779832216641",
+  "type": "resource_index",
+  "content": "The file \"implementacja RAW.txt\" outlines the development of a Progressive Web App (PWA) for editing RAW images. It utilizes the LibRaw library to decode and process RAW files directly in the web browser without requiring server-side processing. The PWA allows users to drag and drop RAW files to edit and preview the results in real-time.",
+  "metadata": {
+    "originalPath": "E:\\Kessi_Demon\\Knowledge\\implementacja RAW.txt",
+    "fileSize": 20339,
+    "lastModified": "2026-02-23T22:34:02.890Z",
+    "type": ".txt"
+  },
+  "timestamp": "2026-05-26T21:50:16.641Z"
+}

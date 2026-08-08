@@ -1,0 +1,902 @@
+[
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\Kessi_Lejce.ps1",
+    "fileHash": "9ea267718bd33800582109c15d794699ffe9d5c13ff3fdd5b94e56eea8ef8c9e",
+    "fileSize": 8176,
+    "lastModified": 1776563676.6766837,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.590846"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\mediapipe_bypass.py",
+    "fileHash": "bcb8cbcc40930b3e9f17a838e86618c2c137d8fde2208e1f833f3fb2fc4d4e10",
+    "fileSize": 3865,
+    "lastModified": 1777303467.4180696,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.591367"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\aio-sdk-core-master\\aio-sdk-core-master\\jest.config.js",
+    "fileHash": "47a902e6cdcc0ad208426e91f86d71ddbe183deb2f464f0bfb29e5844ef236b1",
+    "fileSize": 274,
+    "lastModified": 1776755248.0791566,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.591589"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\aio-sdk-core-master\\aio-sdk-core-master\\src\\index.js",
+    "fileHash": "9a000e6de7c46a53b759d5bee6f9a6b184646b2b61063b00743f63b0b41214d1",
+    "fileSize": 2127,
+    "lastModified": 1776755248.2076912,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.592156"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\aio-sdk-core-master\\aio-sdk-core-master\\test\\index.test.js",
+    "fileHash": "df8f05cf71e34dfa020fe6f61883cce287c9cebdddfaa02ff7080d1af68ed04a",
+    "fileSize": 888,
+    "lastModified": 1776755248.2214844,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.592816"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\mediapipe_bypass.py",
+    "fileHash": "73a11fe91fa3bfd7282abc7c493407c013636ac008fd7b94d52efc622671815d",
+    "fileSize": 2602,
+    "lastModified": 1776895281.9276192,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.593587"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\pylab.py",
+    "fileHash": "cd45d4d25edeec2e639834896ccd062d0c41ba7df1cee5cd7f5b6ea19600e979",
+    "fileSize": 110,
+    "lastModified": 1776895914.8044825,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.593959"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\six.py",
+    "fileHash": "c51c91f703d3d4b3696c923cb5fec213e05e75d9215393befac7f2fa6a3904df",
+    "fileSize": 34703,
+    "lastModified": 1776895890.1494217,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.595034"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\sounddevice.py",
+    "fileHash": "5f871d3a3ccc52d737e4507d25f785ec414da87115c0048d6b538d872792bce7",
+    "fileSize": 111663,
+    "lastModified": 1776895913.5243988,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.596274"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\typing_extensions.py",
+    "fileHash": "433d11d170d3a24d2eb065ebc1bfe848cea7e3d7ce68567ab52bea2d4c2f7ed8",
+    "fileSize": 160429,
+    "lastModified": 1776895890.0660708,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.597618"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\_sounddevice.py",
+    "fileHash": "d9b58ccf74bdb1c2487eed3cdd47a367f252929cc5079090ebd343b779483531",
+    "fileSize": 13837,
+    "lastModified": 1776895913.5233972,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.598398"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\app.py",
+    "fileHash": "cc2e2d00a70ad39e05ee44ab47ba73482103a8d70928b55bd8092f8c8966be5f",
+    "fileSize": 17065,
+    "lastModified": 1776895906.5877883,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.599085"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\command_name.py",
+    "fileHash": "1605943079a55f4c90c44b8c3d7c45c67e5ac9659948b07472af15c77eb54e95",
+    "fileSize": 2283,
+    "lastModified": 1776895906.5887928,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.599479"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\__init__.py",
+    "fileHash": "b502519ffe6b6d0e605a85dd906015f9f25218508e187e9f1412353712f1e61a",
+    "fileSize": 607,
+    "lastModified": 1776895906.586787,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.599712"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\argparse_flags.py",
+    "fileHash": "bac26e760329cb73fa56fabbf8b98935ad918f7ca01ccde1c034c677599b0337",
+    "fileSize": 14386,
+    "lastModified": 1776895906.5943065,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.600332"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_argument_parser.py",
+    "fileHash": "5c5203c6ed48f0d8e005985477348b5300c785716f382f926c8f05b1599667fd",
+    "fileSize": 20531,
+    "lastModified": 1776895906.5897875,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.601852"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_defines.py",
+    "fileHash": "3f70cb1d801a4a05d206546004de90392ea845c35460db7379aa4be44409e4b0",
+    "fileSize": 52499,
+    "lastModified": 1776895906.5897875,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.602992"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_exceptions.py",
+    "fileHash": "159ce5ce1be48ea3c8993c57a9b4b5a523d82abfd3bed39de5e965be88952c32",
+    "fileSize": 3619,
+    "lastModified": 1776895906.5897875,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.603886"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_flag.py",
+    "fileHash": "7cebff282eedd5ef81a1a6d33f78981d1d5d5244dfdb28607c05a89e3841c844",
+    "fileSize": 19891,
+    "lastModified": 1776895906.5912938,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.604817"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_flagvalues.py",
+    "fileHash": "42a08c4f11c825dc2a630958859efa9ee5f3b0942d176d114f3abec744bfb4f8",
+    "fileSize": 55319,
+    "lastModified": 1776895906.592299,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.606718"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_helpers.py",
+    "fileHash": "d1c5855785c52e47075aef9dbba7acf2c0ac5a5dba935759e9fa823ec599ebc9",
+    "fileSize": 13301,
+    "lastModified": 1776895906.592299,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.607402"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_validators.py",
+    "fileHash": "55cb09b59ce886588dc6c23def8344098a5ea330fcaecc073475e082b43804ba",
+    "fileSize": 14140,
+    "lastModified": 1776895906.5933013,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.608432"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\_validators_classes.py",
+    "fileHash": "3c6516cceeefdf03ce1dbf6578828acebcb7abea4f78a0a8301fceee9acb7676",
+    "fileSize": 6093,
+    "lastModified": 1776895906.5933013,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.609154"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\flags\\__init__.py",
+    "fileHash": "9ffb8b7922bed79ff50ca2dbd305e2be6b7a03cc6f0030c2f3b0f5ca825da955",
+    "fileSize": 7665,
+    "lastModified": 1776895906.5887928,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.610273"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\logging\\converter.py",
+    "fileHash": "e9e07299fbfd50d9288340466ade073d69710bfa12aaf1dc438ea39d276d68c8",
+    "fileSize": 6323,
+    "lastModified": 1776895906.5953078,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.611601"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\logging\\__init__.py",
+    "fileHash": "deab96b6597c09bf78f4262cf95382d409f1741a82957f1a6f9e55076f249d5b",
+    "fileSize": 43883,
+    "lastModified": 1776895906.5943065,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.612711"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\absltest.py",
+    "fileHash": "0a4520279e12e0b2754708cd212bf8a445bf37d91906b343a67cd0d5818f3a57",
+    "fileSize": 104586,
+    "lastModified": 1776895906.5983055,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.614450"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\flagsaver.py",
+    "fileHash": "05e7ed2e937125cb58b5dd38d6d1028024a0950545292b10e0a0454fd0ff9b99",
+    "fileSize": 13291,
+    "lastModified": 1776895906.5983055,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.615543"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\parameterized.py",
+    "fileHash": "4e94e55935178e29067940c4e39020b9bbe7987b0f6c5363fb052d0304fe7ba1",
+    "fileSize": 27817,
+    "lastModified": 1776895906.5993078,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.616311"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\xml_reporter.py",
+    "fileHash": "43491e34754e8772fdcd7c0d2335828d771662508cf5927176331a6321c5dddc",
+    "fileSize": 21424,
+    "lastModified": 1776895906.5993078,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.617343"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\_bazelize_command.py",
+    "fileHash": "aa98a8574da59f6b01049f647651e03692a4f3fc31773da124629b1ba11664c2",
+    "fileSize": 2287,
+    "lastModified": 1776895906.5963075,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.618183"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\_pretty_print_reporter.py",
+    "fileHash": "3d987d35749705b5c38b414e93e04e9a9b1ef0b5daf7612bd7ab60c8146880cb",
+    "fileSize": 3065,
+    "lastModified": 1776895906.5973055,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.619024"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\absl\\testing\\__init__.py",
+    "fileHash": "edc339eecc24d93d47739c319adf89a5c691eb17dd3c9c8bfe5c91aa0383bee3",
+    "fileSize": 584,
+    "lastModified": 1776895906.5963075,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.619243"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\astunparse\\printer.py",
+    "fileHash": "f0ad3db1bc6d22db87f6a13b8e98597cde2fb9db27dcaa485acb2e75e0405c6a",
+    "fileSize": 1408,
+    "lastModified": 1776895920.18387,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.620074"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\astunparse\\unparser.py",
+    "fileHash": "46723ede0a146f737bd8a2031c3462140a4e2597c8700b50e6f108518ee30793",
+    "fileSize": 27426,
+    "lastModified": 1776895920.1848698,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.621124"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\astunparse\\__init__.py",
+    "fileHash": "562d4d8bd25e6725fb9145fb60482f6a3d52ea4cba472532f2a2ff08e375520c",
+    "fileSize": 357,
+    "lastModified": 1776895920.182863,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.621321"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\astunparse\\__main__.py",
+    "fileHash": "39e6628ff15709d1a2949d46e47ec7d028443ae0c952a63f84508b7bc199a5cf",
+    "fileSize": 1222,
+    "lastModified": 1776895920.18387,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.621899"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\certifi\\core.py",
+    "fileHash": "5c55f2727746e697f7edac9e17c377d8752e0da7ecca191531b3b80403d61dad",
+    "fileSize": 3394,
+    "lastModified": 1776895906.571229,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.622684"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\certifi\\__init__.py",
+    "fileHash": "8812585adc5118731a3b54bbde9598a459fdeb6590e257687f61a47cc4911093",
+    "fileSize": 94,
+    "lastModified": 1776895906.5682204,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.622900"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\certifi\\__main__.py",
+    "fileHash": "c410688fdd394d45812d118034e71fee88ba7beddd30fe1c1281bd3b232cd758",
+    "fileSize": 243,
+    "lastModified": 1776895906.5692303,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.623101"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\api.py",
+    "fileHash": "6a506fea1650923a66669941a6175a467da53cef7e08e46cfccee2c5a6ef6562",
+    "fileSize": 42169,
+    "lastModified": 1776895913.211646,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.624290"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\backend_ctypes.py",
+    "fileHash": "879648ccb73a0455579c6c9cf713ea656512eea1b2ef21520ea5deebc49af33e",
+    "fileSize": 42454,
+    "lastModified": 1776895913.2126534,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.625196"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\cffi_opcode.py",
+    "fileHash": "243579974474fce69d057fee13bc4f3d362d31d9a9a7c23d51877a6afeda8835",
+    "fileSize": 5731,
+    "lastModified": 1776895913.2126534,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.626527"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\commontypes.py",
+    "fileHash": "ecdeb33ed08596fc57316847574f29b148dd6082b65e0b0ddf2a39760b9afefe",
+    "fileSize": 2805,
+    "lastModified": 1776895913.2136579,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.627782"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\cparser.py",
+    "fileHash": "4144df9a52fe68ef8c611f1b14696f0141dcdfa390afb5d82ded162e41858d1a",
+    "fileSize": 44790,
+    "lastModified": 1776895913.2136579,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.628711"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\error.py",
+    "fileHash": "bfac53892e14d24bc3732e21fc10d1a39bf7f5942e8fe20c4582efe444dd759b",
+    "fileSize": 877,
+    "lastModified": 1776895913.2146533,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.629187"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\ffiplatform.py",
+    "fileHash": "6afc458dd8a460626812d9893bb7b0566c06fd511597a119fd668d859602aafe",
+    "fileSize": 3584,
+    "lastModified": 1776895913.2171793,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.630096"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\lock.py",
+    "fileHash": "97d4d37703083298ba8c39091a742013d72f4c847b0809ed209afc1061edde96",
+    "fileSize": 747,
+    "lastModified": 1776895913.219169,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.630579"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\model.py",
+    "fileHash": "5b7d14150644ef78cbe4cc7937cd584fbeeeb365b68898d39b45d87e7c33d5c8",
+    "fileSize": 21797,
+    "lastModified": 1776895913.2201724,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.631558"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\pkgconfig.py",
+    "fileHash": "2cfd70eef996be62b0caa2da535676e3714e58635032b80c519aef805b8e95ca",
+    "fileSize": 4374,
+    "lastModified": 1776895913.2216787,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.632420"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\recompiler.py",
+    "fileHash": "efc27a94c1043b28173668cdf7e7ce1453b78fb796fa21714abc5fbd06f9e1b6",
+    "fileSize": 65509,
+    "lastModified": 1776895913.222687,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.633447"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\setuptools_ext.py",
+    "fileHash": "d2b0b0049d56ec51d6b6230a7cd5ec4924fcf15f145ebba2e687971650cd2c6f",
+    "fileSize": 9411,
+    "lastModified": 1776895913.2236855,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.634303"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\vengine_cpy.py",
+    "fileHash": "a3240a0f6de4a44d1a0a150a03c260d1eef6ddfa0f898ccb60475bf89d0c88db",
+    "fileSize": 43881,
+    "lastModified": 1776895913.2246869,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.635166"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\vengine_gen.py",
+    "fileHash": "0d494422b0e25629f53e7867d6c7e86a69d2e4d2ea7c970e76146879235e2518",
+    "fileSize": 26939,
+    "lastModified": 1776895913.2246869,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.636358"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\verifier.py",
+    "fileHash": "a17f23a5aa21836426dda1dcce789d01dbeb566e4de2c4181b46b7128e66225e",
+    "fileSize": 11182,
+    "lastModified": 1776895913.2256866,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.636936"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\_imp_emulation.py",
+    "fileHash": "4714441bccc06c8d913c6070c3dd2eff97e2f2c59d6a1a5d8a93a83f3929ec2d",
+    "fileSize": 2960,
+    "lastModified": 1776895913.21014,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.637955"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\_shimmed_dist_utils.py",
+    "fileHash": "0638f6c26f3265bbc5bd6131e4011f9aa6aa6726458587e8c8b2d01e45d9b9aa",
+    "fileSize": 2230,
+    "lastModified": 1776895913.21014,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.638451"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cffi\\__init__.py",
+    "fileHash": "fa4b0143b31f0f356f6c1955fdfb5805602612a7c0f3a963233331cda65e0252",
+    "fileSize": 511,
+    "lastModified": 1776895913.2081368,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.638638"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\api.py",
+    "fileHash": "987930c5d4c8cce58b343b000d0d08a5e7635bc318d153566a7d4c31ec5e9df7",
+    "fileSize": 39832,
+    "lastModified": 1776895906.4833827,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.639475"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\cd.py",
+    "fileHash": "a313d1ccda86a86326e95e0eb3b948da340afcf7bcbe0cc4396b481f81566214",
+    "fileSize": 15628,
+    "lastModified": 1776895906.4843886,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.640403"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\constant.py",
+    "fileHash": "080f782cb932765eb6e6b9d256222ffde8143a9cd9c75980014982bb740de664",
+    "fileSize": 46481,
+    "lastModified": 1776895906.4843886,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.641276"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\legacy.py",
+    "fileHash": "302cfa7dc563fa1fd51bd94c82731489b112bb888042ace713a1db31d95e4083",
+    "fileSize": 2740,
+    "lastModified": 1776895906.4853907,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.642378"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\md.py",
+    "fileHash": "fd2bfecce6530fae1bcfb2ec31cb3918438174976f62b78e8958ed52211c56e5",
+    "fileSize": 31377,
+    "lastModified": 1776895906.4863894,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.643387"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\models.py",
+    "fileHash": "c33912da9f925c599f39c1a1b395edfde91ed4ec31b61046097c12900306dbf7",
+    "fileSize": 13190,
+    "lastModified": 1776895906.4863894,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.644672"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\utils.py",
+    "fileHash": "373301baf22de48679fec62a6e8a89b3b2f55ffb96870cf945f3d60586833d7d",
+    "fileSize": 12704,
+    "lastModified": 1776895906.487389,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.645778"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\version.py",
+    "fileHash": "477f155d5db90a065d14734eb39169b8bdbdb55694df4d9261406f5a958254dc",
+    "fileSize": 123,
+    "lastModified": 1776895906.4883895,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.645991"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\__init__.py",
+    "fileHash": "d0d4fc3078bb48aab78ee32a61f39dae4ce38ac2b42fbde59de3471f8a9a500b",
+    "fileSize": 1638,
+    "lastModified": 1776895906.482381,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.646548"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\__main__.py",
+    "fileHash": "dac8ff052e87d2c536e42d5b32acfd0d5c1aea438af657214846d253efe2bbb3",
+    "fileSize": 115,
+    "lastModified": 1776895906.482381,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.646787"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\cli\\__init__.py",
+    "fileHash": "77d314c7ed55fea0f7c7d8a0232e094f8a02e42534ca3ba593b4326567911618",
+    "fileSize": 144,
+    "lastModified": 1776895906.4883895,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.646978"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\charset_normalizer\\cli\\__main__.py",
+    "fileHash": "f137ce27ba44dff512325aaecb38354e712f49676c863dd59b272c9ac7741090",
+    "fileSize": 12302,
+    "lastModified": 1776895906.4893875,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.647629"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\clang\\cindex.py",
+    "fileHash": "cc3ff743f5fe7eac713573dda7156773a06247371a72f41c6024245317dd68ca",
+    "fileSize": 137067,
+    "lastModified": 1776895888.7270758,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.649691"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\clang\\enumerations.py",
+    "fileHash": "c4bf4f040b1dedcaa0ff286976555d3370f4046b0baf968c51781644b052624c",
+    "fileSize": 1141,
+    "lastModified": 1776895888.7280793,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.650260"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\clang\\__init__.py",
+    "fileHash": "c535ba7519a33d646e05dbca3efcf2dbaac7bc9f3d16a5dc8ebe392c9450c90a",
+    "fileSize": 617,
+    "lastModified": 1776895888.7225502,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.650470"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\clang\\native\\__init__.py",
+    "fileHash": "e45434b3fdab3dad95a63fdd3a1a7abac5d70073d3f57f8c0555592cfd94a2aa",
+    "fileSize": 23,
+    "lastModified": 1776895888.7280793,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.650689"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\array.py",
+    "fileHash": "b5e96fe8a62a464edff7ce7e15bad4ae64d38a0150ac83194070aeb51b1b1936",
+    "fileSize": 9240,
+    "lastModified": 1776895913.0276423,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.651290"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\chunk.py",
+    "fileHash": "be4d4483a355c73d77316cf8c656c703f3c2193683d7c21e5191b4af659cd991",
+    "fileSize": 3374,
+    "lastModified": 1776895913.0286422,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.652014"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\convert.py",
+    "fileHash": "09eb202736251ffd82c101d52c7fffe2f07679aa37afb400dd61fc24be39cfcf",
+    "fileSize": 26775,
+    "lastModified": 1776895913.0296419,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.652599"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\dechunk.py",
+    "fileHash": "7e1e29e54691071a310eb62cdeb70bdd4212cf61e3ed49217a5ee198dba54ea9",
+    "fileSize": 7963,
+    "lastModified": 1776895913.0296419,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.653012"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\enum_util.py",
+    "fileHash": "852c2467d399e1a55d161e83efbe02d31cce3eb330d1bc406d9756151a6d46dc",
+    "fileSize": 1576,
+    "lastModified": 1776895913.0306442,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.653380"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\typecheck.py",
+    "fileHash": "c72480dcaee26b02024632448ac154f25662f5c6b7c353a592c630f8794e6608",
+    "fileSize": 10950,
+    "lastModified": 1776895913.03115,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.654003"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\types.py",
+    "fileHash": "39bdc4215986e687371e33ff317fabed1b0947b8559df7ea988eb147fd6a7200",
+    "fileSize": 260,
+    "lastModified": 1776895913.0316565,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.654235"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\_version.py",
+    "fileHash": "a2f0e919fb52a5ad5aeadbba82cf8273246e041bde806db84e5d4085bdda01b8",
+    "fileSize": 23,
+    "lastModified": 1776895913.0276423,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.654422"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\__init__.py",
+    "fileHash": "d70192b62745334f1537b14646d7f05753cb3f34c0f633fa0801ab1d61193aca",
+    "fileSize": 12050,
+    "lastModified": 1776895913.0266407,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.655014"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\bokeh_renderer.py",
+    "fileHash": "c02bb2b5a5760d8cb0399dc7e701357035072599d8e11892615b4c4b600d8760",
+    "fileSize": 14175,
+    "lastModified": 1776895913.0326638,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.655888"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\bokeh_util.py",
+    "fileHash": "d18943d883f35bf4d24bfb3ab46eb31934e12703dfaac128fe9249b1455b2610",
+    "fileSize": 2878,
+    "lastModified": 1776895913.033669,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.656313"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\data.py",
+    "fileHash": "947101c8d22589eff8c9025a97988e154c5f14cf697d34e7411bb23fd04a751b",
+    "fileSize": 2664,
+    "lastModified": 1776895913.033669,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.656646"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\mpl_renderer.py",
+    "fileHash": "b640623c8143aeaffa39eec5d9aa2b5ab29ac15c3804ae1f210f4a151d032a23",
+    "fileSize": 20627,
+    "lastModified": 1776895913.0346718,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.657142"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\mpl_util.py",
+    "fileHash": "ea83134f7ca694c83a3e0f7d4504970436b7ada6446540d908fbb7cbe7f84b41",
+    "fileSize": 3529,
+    "lastModified": 1776895913.035672,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.657744"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\renderer.py",
+    "fileHash": "50a4a5f5a7561eb7992c3c239e825d00af7508a577f67de4281b3069fdccce9d",
+    "fileSize": 5284,
+    "lastModified": 1776895913.035672,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.658214"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\_build_config.py",
+    "fileHash": "dcb3bd55811ae076c58ae452b86bd5a415657816b0f68ab881f8a8cc56c38ba4",
+    "fileSize": 2084,
+    "lastModified": 1776895913.0371788,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.658593"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\contourpy\\util\\__init__.py",
+    "fileHash": "6ea2d87819bf9fab6e94eca4f2682a74b51bc17d86b6dbc29b42a478d6c04a56",
+    "fileSize": 123,
+    "lastModified": 1776895913.0326638,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.659013"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\config-3.py",
+    "fileHash": "de28c7b5213cca148f09469916584611b3d66c1c8c432880259d6a3a92380213",
+    "fileSize": 748,
+    "lastModified": 1776895909.090433,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.660606"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\config.py",
+    "fileHash": "6c6367abce55995ae4a8d3c199420ec53afab287cb17dfc2f430378af75dd301",
+    "fileSize": 123,
+    "lastModified": 1776895909.090433,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.660909"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\load_config_py2.py",
+    "fileHash": "7b4cdd4d8c2054c883d7a45a7c15abecf468bf9afc20391f1ece69e9d18b4897",
+    "fileSize": 157,
+    "lastModified": 1776895910.7061095,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.661129"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\load_config_py3.py",
+    "fileHash": "074dfaf20ac94f2ca3815393de3a394944470334c51a85b9521f452e0e17bb85",
+    "fileSize": 253,
+    "lastModified": 1776895910.70711,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.661316"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\version.py",
+    "fileHash": "fb0572360935aa7d223cc1e08549ce86a29846b57f7a34c206ab89cbd8b7d5a5",
+    "fileSize": 96,
+    "lastModified": 1776895910.9871595,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.661478"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\__init__.py",
+    "fileHash": "957a91bfd98ffb07a10cd789b7c5c46806568476b61e34c7ad56a00092b981a5",
+    "fileSize": 6793,
+    "lastModified": 1776895909.0864348,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.661863"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\data\\__init__.py",
+    "fileHash": "f4ce16721ed7f623a4dcc443ba600d1856db610cb2c3d53c13a8ca028cc68f6d",
+    "fileSize": 73,
+    "lastModified": 1776895910.9994655,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.662052"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\gapi\\__init__.py",
+    "fileHash": "74f5fd2a142a31b0a4707b70c0be3637f0fbf8a940eec4372e7ba87e5a5cedb8",
+    "fileSize": 10621,
+    "lastModified": 1776895911.0703375,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.662507"
+  },
+  {
+    "filePath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\venv\\Lib\\site-packages\\cv2\\mat_wrapper\\__init__.py",
+    "fileHash": "c44707ea1c76f35518ae572b6c1989d76c2ada7e850432e41805dfe112d4e306",
+    "fileSize": 1164,
+    "lastModified": 1776895911.1206346,
+    "priority": 1,
+    "status": "indexed",
+    "timestamp_indexed": "2026-05-25T11:24:02.662831"
+  }
+]

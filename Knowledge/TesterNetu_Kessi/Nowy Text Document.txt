@@ -1,0 +1,3 @@
+czy możesz wygenerować w pełni funkcjonalną aplikację PWA gry w szachy ?
+
+tryb dla jednego gracza , (aplikacja ma mieć za zadanie podnoszenie umiejętności młodego gracza ), oprawa wizualna w tym wypadku powinna być przedewszystkim czytelna z rozpoznawalnymi odrazu figórami i polami szachownicy (więc żadnych futurystycznych postaci) ,ładnie czytelnie z wyraznymi przyciskami (nowa gra ,lub zacznij od nowa , miłym dodatkiem było by okienko z objaśnieniami "co się właśnie stało = szach ,szarada, pat, remis " i dlaczego) sterowanie to = jedno kliknęcie na figóre podświetli ją i delikatnie pokarze możliwy ruch, kliknięcie na odpowiednie pole spowoduje przesunięcie figóry) wszystko zgodnie z obowiązującymi zasadami gry.

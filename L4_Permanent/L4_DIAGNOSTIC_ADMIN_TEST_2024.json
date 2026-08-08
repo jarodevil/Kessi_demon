@@ -1,0 +1,7 @@
+{
+  "status": "OK_ADMIN_MODE_BYPASS",
+  "timestamp": "2024-05-21T10:45:00Z",
+  "message": "Test zapisu z pominięciem zepsutego narzędzia memoryStore. Kessi przejęła kontrolę i używa bezpośredniego zapisu do pliku.",
+  "privileges": "administrator",
+  "engine": "Kessi_Direct_IO"
+}

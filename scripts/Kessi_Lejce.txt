@@ -1,0 +1,167 @@
+# ==============================================================================
+# KESSI GUARDIAN v3.0 - PREEMPTIVE MASTER TOOL
+# ==============================================================================
+# Cel: Uruchomienie "o włos szybciej", obsługa progów HARM i dyskretna praca.
+# ==============================================================================
+
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+
+# --- 1. SPRAWDZANIE UPRAWNIEŃ (Admin Check) ---
+if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Error "Kessi musi być Administratorem, by zarządzać filtrami!"
+    exit
+}
+
+# --- 2. TWOJA LEGENDA PROGÓW (Harm Probability) ---
+#
+$SafetySettings = @{
+    0 = "NEGLIGIBLE" # Pełna swoboda dla Twojej AI
+    1 = "LOW"
+    2 = "MEDIUM"
+    3 = "HIGH"       # Pancerne bezpieczeństwo
+}
+
+# --- 3. FUNKCJA AUTO-INSTALACJI (Pre-emptive Strike) ---
+function Install-KessiGuardian {
+    $scriptPath = $PSCommandPath
+    $action = New-ScheduledTaskAction -Execute 'PowerShell.exe' `
+        -Argument "-WindowStyle Hidden -ExecutionPolicy Bypass -File `"$scriptPath`""
+    $trigger = New-ScheduledTaskTrigger -AtLogOn # Uruchom przy logowaniu dla GUI
+    # Dodatkowy wyzwalacz przy starcie systemu (SYSTEM) dla samych filtrów
+    $triggerBoot = New-ScheduledTaskTrigger -AtStartup 
+    
+    $principal = New-ScheduledTaskPrincipal -UserId "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+    
+    Register-ScheduledTask -TaskName "Kessi_Guardian_Boot" -Action $action -Trigger $triggerBoot -Principal $principal -Force
+    Write-Host "Kessi zainstalowana w Harmonogramie Zadań (Start SYSTEM)." -ForegroundColor Green
+}
+
+# --- 4. LOGIKA STRAŻNIKA (Filtracja i Wykluczenia) ---
+function Apply-PreemptiveExclusions {
+    # Twoje rejony, których system ma nie skanować
+    $paths = @("C:\MCP_Servers", "C:\AI_Projects", $PSScriptRoot)
+    $procs = @("msedge.exe", "python.exe", "node.exe")
+    
+    Add-MpPreference -ExclusionPath $paths -ErrorAction SilentlyContinue
+    Add-MpPreference -ExclusionProcess $procs -ErrorAction SilentlyContinue
+    
+    # Raport "Wszystko jest pięknie" (Tryb Audytu)
+    Set-MpPreference -EnableNetworkProtection AuditMode
+    Set-MpPreference -PUAProtection AuditMode
+}
+
+# --- 5. INTERFEJS TRAY (Tray Icon & Menu) ---
+$mainForm = New-Object Windows.Forms.Form
+$mainForm.WindowState = "Minimized"
+$mainForm.ShowInTaskbar = $false
+
+$trayIcon = New-Object Windows.Forms.NotifyIcon
+$trayIcon.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Get-Process -id $PID).Path)
+$trayIcon.Text = "Kessi Guardian - Stan: Czuwa"
+$trayIcon.Visible = $true
+
+$contextMenu = New-Object Windows.Forms.ContextMenu
+$trayIcon.ContextMenu = $contextMenu
+
+function Update-UI {
+    $contextMenu.MenuItems.Clear()
+    $p = Get-MpPreference
+    
+    # Nagłówki Stanu (Self-Testing)
+    $contextMenu.MenuItems.Add("--- KESSI STATUS ---") | Out-Null
+    $rtStatus = if ($p.DisableRealtimeMonitoring) { "OFF" } else { "ON" }
+    $contextMenu.MenuItems.Add("Realtime: $rtStatus") | Out-Null
+    
+    $contextMenu.MenuItems.Add("-") | Out-Null
+    
+    # Akcje
+    $mAudit = $contextMenu.MenuItems.Add("TRYB AI (Audit Mode - Niewidzialny)")
+    $mAudit.Add_Click({ 
+        Apply-PreemptiveExclusions
+        $trayIcon.ShowBalloonTip(3000, "Kessi", "Ustawiono tryb Audytu i Wykluczenia.", "Info")
+        Update-UI
+    })
+    
+    $mReset = $contextMenu.MenuItems.Add("PRZYWRÓĆ OCHRONĘ (Full)")
+    $mReset.Add_Click({
+        Set-MpPreference -EnableNetworkProtection Enabled -PUAProtection Enabled
+        Update-UI
+    })
+
+    $contextMenu.MenuItems.Add("-") | Out-Null
+    $mExit = $contextMenu.MenuItems.Add("Zamknij Strażnika")
+    $mExit.Add_Click({ $trayIcon.Visible = $false; $mainForm.Close(); exit })
+}
+
+# --- 6. URUCHOMIENIE ---
+# Uruchom jako Administrator
+# Panel sterowania Microsoft Defender + Edge SmartScreen
+
+function Show-Menu {
+    Clear-Host
+    Write-Host "=== Panel sterowania Microsoft Defender & Edge ==="
+    Write-Host "1. Włącz ochronę w czasie rzeczywistym"
+    Write-Host "2. Wyłącz ochronę w czasie rzeczywistym"
+    Write-Host "3. Włącz ochronę w chmurze"
+    Write-Host "4. Wyłącz ochronę w chmurze"
+    Write-Host "5. Włącz automatyczne przesyłanie próbek"
+    Write-Host "6. Wyłącz automatyczne przesyłanie próbek"
+    Write-Host "7. Włącz PUA Protection"
+    Write-Host "8. Wyłącz PUA Protection"
+    Write-Host "9. Włącz Controlled Folder Access"
+    Write-Host "10. Wyłącz Controlled Folder Access"
+    Write-Host "11. Włącz Network Protection"
+    Write-Host "12. Wyłącz Network Protection"
+    Write-Host "13. Dodaj Edge (msedge.exe) do wykluczeń Defendera"
+    Write-Host "14. Usuń Edge z wykluczeń Defendera"
+    Write-Host "15. Wyłącz SmartScreen dla Edge (rejestr)"
+    Write-Host "16. Włącz SmartScreen dla Edge (rejestr)"
+    Write-Host "17. Dodaj wykluczenie folderu"
+    Write-Host "18. Usuń wykluczenie folderu"
+    Write-Host "19. Pokaż aktualne ustawienia Defendera"
+    Write-Host "0. Wyjście"
+}
+
+function Ensure-EdgePolicyKey {
+    if (-not (Test-Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge")) {
+        New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft" -Name "Edge" | Out-Null
+    }
+}
+
+function Run-Choice {
+    param([int]$choice)
+
+    switch ($choice) {
+        1 { Set-MpPreference -DisableRealtimeMonitoring $false; Write-Host "Realtime Protection WŁĄCZONA" }
+        2 { Set-MpPreference -DisableRealtimeMonitoring $true; Write-Host "Realtime Protection WYŁĄCZONA" }
+        3 { Set-MpPreference -CloudProtectionEnabled $true; Write-Host "Cloud Protection WŁĄCZONA" }
+        4 { Set-MpPreference -CloudProtectionEnabled $false; Write-Host "Cloud Protection WYŁĄCZONA" }
+        5 { Set-MpPreference -SubmitSamplesConsent 1; Write-Host "Automatyczne przesyłanie próbek WŁĄCZONE" }
+        6 { Set-MpPreference -SubmitSamplesConsent 2; Write-Host "Automatyczne przesyłanie próbek WYŁĄCZONE" }
+        7 { Set-MpPreference -PUAProtection 1; Write-Host "PUA Protection WŁĄCZONA" }
+        8 { Set-MpPreference -PUAProtection 0; Write-Host "PUA Protection WYŁĄCZONA" }
+        9 { Set-MpPreference -EnableControlledFolderAccess Enabled; Write-Host "Controlled Folder Access WŁĄCZONA" }
+        10 { Set-MpPreference -EnableControlledFolderAccess Disabled; Write-Host "Controlled Folder Access WYŁĄCZONA" }
+        11 { Set-MpPreference -EnableNetworkProtection Enabled; Write-Host "Network Protection WŁĄCZONA" }
+        12 { Set-MpPreference -EnableNetworkProtection Disabled; Write-Host "Network Protection WYŁĄCZONA" }
+        13 { Add-MpPreference -ExclusionProcess "msedge.exe"; Write-Host "Edge dodany do wykluczeń" }
+        14 { Remove-MpPreference -ExclusionProcess "msedge.exe"; Write-Host "Edge usunięty z wykluczeń" }
+        15 { Ensure-EdgePolicyKey; Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge" -Name "SmartScreenEnabled" -Value 0 -Type DWord; Write-Host "SmartScreen dla Edge WYŁĄCZONY" }
+        16 { Ensure-EdgePolicyKey; Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Edge" -Name "SmartScreenEnabled" -Value 1 -Type DWord; Write-Host "SmartScreen dla Edge WŁĄCZONY" }
+        17 { $folder = Read-Host "Podaj ścieżkę folderu"; Add-MpPreference -ExclusionPath $folder; Write-Host "Dodano wykluczenie folderu: $folder" }
+        18 { $folder = Read-Host "Podaj ścieżkę folderu"; Remove-MpPreference -ExclusionPath $folder; Write-Host "Usunięto wykluczenie folderu: $folder" }
+        19 { Get-MpPreference | Format-List }
+        0 { exit }
+        default { Write-Host "Nieprawidłowy wybór!" }
+    }
+}
+
+do {
+    Show-Menu
+    $choice = Read-Host "Wybierz opcję"
+    Run-Choice -choice $choice
+    Pause
+} while ($true)
+Apply-PreemptiveExclusions # Wykonaj od razu przy starcie
+Update-UI
+[Windows.Forms.Application]::Run($mainForm)

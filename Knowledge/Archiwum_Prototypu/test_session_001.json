@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "test message"
+    }
+  ],
+  "title": "Test Session",
+  "updated": "2026-04-09T16:59:10.209Z"
+}

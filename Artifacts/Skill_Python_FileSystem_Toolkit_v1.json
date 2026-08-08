@@ -1,0 +1,39 @@
+{
+  "name": "Skill_Artifact: Python_FileSystem_Toolkit_v1",
+  "type": "python_skill_module",
+  "content": {
+    "summary": "Zestaw technik i protokołów do zaawansowanego zarządzania plikami w Pythonie, ze szczególnym uwzględnieniem problemów specyficznych dla Windows i deduplikacji danych.",
+    "core_skills": {
+      "long_path_fix": {
+        "problem": "Windows MAX_PATH limit (260 chars)",
+        "solution": "Prefix paths with `\\\\\\\\?\\\\` for long path awareness.",
+        "implementation": "def long_path(path): if sys.platform == 'win32': abs_path = os.path.abspath(path); if not abs_path.startswith('\\\\\\\\?\\\\'): return '\\\\\\\\?\\\' + abs_path; return path"
+      },
+      "safe_file_removal": {
+        "problem": "Operations can fail due to permissions, locks, or path issues.",
+        "solution": "Wrap file operations (os.remove, os.path.getsize) in a try-except block and use the long_path fix.",
+        "implementation": "def _safe_remove(entry): try: os.remove(long_path(entry.path)); log('Success'); except Exception as e: log(f'Error: {e}')"
+      },
+      "efficient_deduplication": {
+        "strategy": "Multi-pass deduplication.",
+        "pass_1": "Group files by EXIF timestamp to find potential duplicates from the same burst/event.",
+        "pass_2": "For files without EXIF or for general purpose, compute SHA256 hashes.",
+        "pass_3": "Identify groups with more than one file and remove older versions based on creation time (ctime)."
+      }
+    },
+    "diagnostic_protocol": [
+      "1. Check for `WinError` codes in logs.",
+      "2. Analyze file paths for excessive length or special characters.",
+      "3. Review Python code for direct calls to `os` module functions without error handling or long path support.",
+      "4. Prioritize fixing file system interaction before analyzing business logic."
+    ],
+    "activation_triggers": [
+      "user mentions 'problem z plikami'",
+      "user mentions 'python script not working'",
+      "user mentions 'usuwanie duplikatów'",
+      "user mentions 'WinError'",
+      "user mentions 'długie nazwy plików'",
+      "task involves cleaning a directory"
+    ]
+  }
+}

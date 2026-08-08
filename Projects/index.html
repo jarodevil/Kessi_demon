@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>MAZEKIN RAW v11.5</title>
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        #dropZone { width: 80%; height: 100px; border: 2px dashed #00ff41; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 20px; }
+        #dropZone.hover { background: #003300; }
+        canvas { max-width: 90vw; border: 1px solid #333; box-shadow: 0 0 20px #000; }
+        .stats { margin-top: 10px; font-size: 0.8rem; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>MAZEKIN_RAW_DECODER</h1>
+    <div id="dropZone">WRZUĆ RAW (NEF, CR2, DNG)</div>
+    <input type="file" id="fileInput" hidden>
+    <div id="status">SYSTEM_READY</div>
+    <canvas id="outCanvas"></canvas>
+    <div class="stats" id="stats">CPU_SAFE_MODE: ACTIVE</div>
+    <script src="app.js"></script>
+</body>
+</html>

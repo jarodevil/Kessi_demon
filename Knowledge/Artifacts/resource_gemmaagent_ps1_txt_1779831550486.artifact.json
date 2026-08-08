@@ -1,0 +1,12 @@
+{
+  "name": "Resource_GemmaAgent_ps1_txt_1779831550486",
+  "type": "resource_index",
+  "content": "The GemmaAgent.ps1.txt script provides a conversational interface that interacts with the Ollama platform. It allows users to run various tools like PowerShell, Python, and Node.js directly from the chat interface by sending specific command requests. The script automatically detects and handles these requests and displays the results within the conversation.",
+  "metadata": {
+    "originalPath": "E:\\Kessi_Demon\\Knowledge\\GemmaAgent.ps1.txt",
+    "fileSize": 4502,
+    "lastModified": "2026-04-09T06:40:22.686Z",
+    "type": ".txt"
+  },
+  "timestamp": "2026-05-26T21:39:10.486Z"
+}

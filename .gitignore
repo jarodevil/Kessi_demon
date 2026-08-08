@@ -1,0 +1,39 @@
+# Node dependencies
+node_modules/
+package-lock.json
+
+# Environment and secrets
+.env
+SEKRETS/
+DANGER_ZONE_FIREBASE/
+*.pem
+*.key
+firebase-key.json
+
+# Local history and backups
+.history/
+history/
+history_backup/
+System_Snapshot_Backup/
+scratch/
+Temp/
+ChromeProfile/
+uploads/
+vision_output/
+
+# Log files
+*.log
+Log/
+
+# OS and Editor junk
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Unzipped prototype archives in Knowledge
+Knowledge/Archiwum_Prototypu/gemini-cli-main/
+Knowledge/Archiwum_Prototypu/gemini-skills-main/
+Knowledge/Archiwum_Prototypu/genai-processors-main/
+Knowledge/Archiwum_Prototypu/veo-3-nano-banana-gemini-api-quickstart-main/
+Knowledge/Archiwum_Prototypu/aio-sdk-core-master/
+Knowledge/Archiwum_Prototypu/da-live-main/

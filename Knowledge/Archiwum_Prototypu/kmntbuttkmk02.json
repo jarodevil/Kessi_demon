@@ -1,0 +1,15 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Sprawdź aktualny stan mojego systemu — CPU, RAM, dyski — daj wynik PowerShell",
+      "files": null
+    },
+    {
+      "role": "assistant",
+      "content": "Siema Jarek. No to rzućmy okiem na te Twoje \"bebechy\". Ten i5-7440HQ to już techniczny emeryt (4 rdzenie, zero HT), ale te 32GB RAM-u to Twój jedyny ratunek przy ciężkich RAW-ach i moich procesach. \n\nZaraz sprawdzę, czy system nie dławi się przez te Twoje terabajty danych i czy procesor nie błaga o litość. Odpalam skanowanie.\n\n```tool_call\n{\n  \"tool\": \"powershell\",\n  \"code\": \"Get-CimInstance Win32_Processor | Select-Object @{Name='CPU_Load_%';Expression={$_.LoadPercentage}}, NumberOfCores, MaxClockSpeed; Get-CimInstance Win32_OperatingSystem | Select-Object @{Name='Total_RAM_GB';Expression={[math]::round($_.TotalVisibleMemorySize / 1MB, 2)}}, @{Name='Free_RAM_GB';Expression={[math]::round($_.FreePhysicalMemory / 1MB, 2)}}; Get-Volume | Where-Object {$_.DriveLetter -ne $null} | Select-Object DriveLetter, FriendlyName, @{Name='Size_GB';Expression={[math]::round($_.Size / 1GB, 2)}}, @{Name='Free_GB';Expression={[math]::round($_.SizeRemaining / 1GB, 2)}}\"\n}\n```\n\n```powershell\nGet-CimInstance Win32_Processor | Select-Object @{Name='CPU_Load_%';Expression={$_.LoadPercentage}}, NumberOfCores, MaxClockSpeed; Get-CimInstance Win32_OperatingSystem | Select-Object @{Name='Total_RAM_GB';Expression={[math]::round($_.TotalVisibleMemorySize / 1MB, 2)}}, @{Name='Free_RAM_GB';Expression={[math]::round($_.FreePhysicalMemory / 1MB, 2)}}; Get-Volume | Where-Object {$_.DriveLetter -ne $null} | Select-Object DriveLetter, FriendlyName, @{Name='Size_GB';Expression={[math]::round($_.Size / 1GB, 2)}}, @{Name='Free_GB';Expression={[math]::round($_.SizeRemaining / 1GB, 2)}}\n```\n\n📋 **Wynik:**\n```\n\r\nCPU_Load_% NumberOfCores MaxClockSpeed\r\n---------- ------------- -------------\r\n        25             4          2801\r\n                                      \r\n                                      \r\n                                      \r\n                                      \r\n\r\n\r\n\n```\n"
+    }
+  ],
+  "title": "Sprawdź aktualny stan mojego systemu — CPU, RAM, d",
+  "updated": "2026-04-10T19:58:39.233Z"
+}

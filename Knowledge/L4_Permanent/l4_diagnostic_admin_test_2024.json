@@ -1,0 +1,11 @@
+{
+  "key": "L4_DIAGNOSTIC_ADMIN_TEST_2024",
+  "value": {
+    "status": "OK_ADMIN_MODE",
+    "timestamp": "2024-05-21T10:30:00Z",
+    "message": "Test zapisu z podniesionymi uprawnieniami wykonany pomyślnie. Kessi ma teraz pełny dostęp.",
+    "privileges": "administrator"
+  },
+  "importance": 5,
+  "timestamp": "2026-05-26T18:47:25.392Z"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Resource_mediapipe_bypass_py_1779831014515",
+  "type": "resource_index",
+  "content": "[Local LLM Offline] Snippet: import sys\nimport os\nimport json\nimport piexif\nimport cv2\nimport mediapipe as mp\n\ndef main():\n    if len(sys.argv) < 3:\n        print(json.dumps({\"success\": False, \"error\": \"Brak wymaganych argumentów...",
+  "metadata": {
+    "originalPath": "E:\\Kessi_Demon\\Knowledge\\ByPass\\mediapipe_bypass.py",
+    "fileSize": 2602,
+    "lastModified": "2026-04-22T22:01:21.928Z",
+    "type": ".py"
+  },
+  "timestamp": "2026-05-26T21:30:14.515Z"
+}

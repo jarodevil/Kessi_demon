@@ -1,0 +1,6 @@
+{
+  "key": "openclaw_incident_2026",
+  "value": "Jarek musiał ręcznie ubić procesy OpenClaw z powodu braku uprawnień Kessi do schtasks. Od teraz monitorować gateway.cmd i openclaw.json przy każdej sesji.",
+  "importance": 10,
+  "timestamp": "2026-05-26T20:40:21.863Z"
+}

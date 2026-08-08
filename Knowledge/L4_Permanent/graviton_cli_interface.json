@@ -1,0 +1,18 @@
+{
+  "key": "graviton_cli_interface",
+  "value": {
+    "path": "C:\\Users\\pasja\\AppData\\Local\\Programs\\Antigravity IDE\\bin\\antigravity-ide.cmd",
+    "type": "VSCode-like CLI",
+    "capabilities": [
+      "list-extensions",
+      "install-extension",
+      "uninstall-extension",
+      "goto",
+      "diff",
+      "manage-profiles"
+    ],
+    "discovery_date": "2024-05-25"
+  },
+  "importance": 10,
+  "timestamp": "2026-05-25T12:33:22.030Z"
+}

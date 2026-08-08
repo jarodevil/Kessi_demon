@@ -1,0 +1,23 @@
+﻿{
+    "notes":  "System cleaned. No auto-indexing allowed. | L4 Cloud is down. Using local fallback. | Kessi is now a persistent Daemon",
+    "last_sync":  "2026-05-26 22:45:15",
+    "incidents":  [
+                      {
+                          "date":  "2026-05-26",
+                          "status":  "Suppressed by Jarek",
+                          "target":  "OpenClaw"
+                      },
+                      {
+                          "date":  "2026-05-26 22:48:53",
+                          "status":  "Kessi is now a persistent Daemon",
+                          "hardware_check":  "i5-7440HQ load monitored",
+                          "action":  "Watchdog Installed"
+                      },
+                      {
+                          "date":  "2026-05-26 23:24:48",
+                          "status":  "VENV deleted, Ollama killed, Indexing loop broken",
+                          "action":  "Great Cleanup",
+                          "files_reduced":  "from 1400 to ~150"
+                      }
+                  ]
+}

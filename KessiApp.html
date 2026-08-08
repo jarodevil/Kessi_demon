@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon_Kessi // Neural Architect v14 "Odrodzenie Demon"</title>
+    <meta name="description"
+        content="Demon_Kessi — Autonomiczny Agent AI v14 'Odrodzenie Demon' | Hive Mind A2A | Code Execution | Web Search | Image Gen | Google Drive sync.">
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffd700">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Demon_Kessi">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --bg-void: #06060b;
+            --bg-base: #0c0c14;
+            --bg-surface: #12131e;
+            --bg-raised: #191a28;
+            --bg-hover: #1f2033;
+            --accent-gold: #ffd700;
+            --accent-gold-dim: rgba(255, 215, 0, 0.15);
+            --accent-cloud: #8b5cf6;
+            --accent-cloud-dim: rgba(139, 92, 246, 0.15);
+            --accent-exec: #10b981;
+            --accent-exec-dim: rgba(16, 185, 129, 0.12);
+            --text-primary: #e8eaed;
+            --text-secondary: #8b8fa3;
+            --text-dim: #555770;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-active: rgba(255, 215, 0, 0.25);
+            --success: #34d399;
+            --error: #f87171;
+            --warning: #fbbf24;
+            --sidebar-w: 280px;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-full: 9999px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding-left: var(--sidebar-w);
+        }
+
+        body.sidebar-collapsed {
+            padding-left: 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-dim);
+            border-radius: 10px;
+        }
+
+
+
+        /* SIDEBAR */
+        #sidebar {
+            background: var(--bg-base);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: var(--sidebar-w);
+            min-width: var(--sidebar-w);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1500;
+            transform: translateX(0);
+        }
+
+        body.sidebar-collapsed #sidebar {
+            transform: translateX(-100%);
+        }
+
+        .side-header {
+            padding: 16px 14px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+        }
+
+        .brand-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .brand-ver {
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            border: 1px dashed rgba(255, 215, 0, 0.3);
+            background: var(--accent-gold-dim);
+            color: var(--accent-gold);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .new-chat-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        .side-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 12px;
+        }
+
+        .side-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin: 14px 0 6px 4px;
+        }
+
+        .side-label:first-child {
+            margin-top: 0;
+        }
+
+        .engine-group {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+
+        .engine-btn {
+            flex: 1;
+            padding: 7px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .engine-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        .engine-btn.a-local {
+            background: var(--accent-gold-dim);
+            border-color: var(--border-active);
+            color: var(--accent-gold);
+        }
+
+        .engine-btn.a-cloud {
+            background: var(--accent-cloud-dim);
+            border-color: rgba(139, 92, 246, 0.3);
+            color: var(--accent-cloud);
+        }
+
+        .engine-btn.a-auto {
+            background: var(--accent-exec-dim);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--accent-exec);
+        }
+
+        .model-select {
+            width: 100%;
+            padding: 7px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            cursor: pointer;
+            outline: none;
+            margin-bottom: 4px;
+        }
+
+        .model-select option {
+            background: var(--bg-surface);
+        }
+
+        /* HIVE MIND DASHBOARD */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .agent-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+            cursor: help;
+            position: relative;
+        }
+
+        .agent-card:hover {
+            border-color: var(--accent-gold-dim);
+            background: var(--bg-raised);
+        }
+
+        .agent-status {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: 6px;
+            right: 6px;
+        }
+
+        .agent-status.online {
+            background: var(--success);
+            box-shadow: 0 0 5px var(--success);
+        }
+
+        .agent-status.offline {
+            background: var(--text-dim);
+        }
+
+        .agent-card span {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .agent-card.active {
+            border-color: var(--accent-gold);
+            background: var(--accent-gold-dim);
+        }
+
+        .agent-card.active span {
+            color: var(--accent-gold);
+        }
+
+        .side-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+        }
+
+        .side-item:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .side-item-icon {
+            font-size: 0.9rem;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .session-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            transition: 0.15s;
+            overflow: hidden;
+        }
+
+        .session-item:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .session-item.active {
+            background: var(--accent-gold-dim);
+            color: var(--accent-gold);
+            border: 1px solid var(--border-active);
+        }
+
+        .session-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .side-footer {
+            padding: 10px 12px;
+            border-top: 1px solid var(--border);
+            font-size: 0.68rem;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            color: var(--text-dim);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--error);
+            flex-shrink: 0;
+        }
+
+        .status-dot.online {
+            background: var(--success);
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+        }
+
+        /* MAIN */
+        #main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            background: var(--bg-void);
+            min-width: 0;
+        }
+
+        #main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 215, 0, 0.02) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            height: 50px;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            background: rgba(6, 6, 11, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .header-badge {
+            font-size: 0.65rem;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            background: var(--bg-raised);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        .header-badge.cloud-mode {
+            background: var(--accent-cloud-dim);
+            color: var(--accent-cloud);
+        }
+
+        .header-badge.local-mode {
+            background: var(--accent-gold-dim);
+            color: var(--accent-gold);
+        }
+
+        .header-status {
+            font-size: 0.65rem;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-dim);
+        }
+
+        .cpu-badge {
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: var(--accent-exec-dim);
+            color: var(--accent-exec);
+            margin-left: 6px;
+        }
+
+        /* CHAT */
+        #chat {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 24px 10%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+        }
+
+        .welcome {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            text-align: center;
+            animation: fadeUp .6s ease;
+            padding-bottom: 40px;
+        }
+
+        .welcome-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 16px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .welcome h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .welcome p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        .welcome-shortcuts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 20px;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .shortcut {
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text-primary);
+        }
+
+        .shortcut:hover {
+            border-color: var(--border-active);
+            background: var(--bg-raised);
+            transform: translateY(-1px);
+        }
+
+        .shortcut-title {
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .shortcut-desc {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+        }
+
+        /* --- FIX: message layout --- */
+        .msg {
+            display: flex;
+            gap: 10px;
+            animation: fadeUp .3s ease;
+            max-width: 92%;
+            min-width: 0;
+            /* KLUCZOWE: zapobiega overflow flex child */
+            width: fit-content;
+        }
+
+        .kessi-msg {
+            align-self: flex-start;
+            max-width: 88%;
+        }
+
+        .user-msg {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+            max-width: 88%;
+        }
+
+        .error-msg {
+            align-self: center;
+            max-width: 90%;
+        }
+
+        .meta-msg {
+            align-self: center;
+            max-width: 90%;
+        }
+
+        .msg-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .kessi-msg .msg-avatar {
+            background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+        }
+
+        .user-msg .msg-avatar {
+            background: var(--bg-raised);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .bubble {
+            padding: 12px 18px;
+            border-radius: var(--radius-lg);
+            line-height: 1.6;
+            font-size: 0.85rem;
+            /* --- FIX: text wrapping --- */
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            /* zapobiega wychodzeniu poza bubble */
+        }
+
+        .user-msg .bubble {
+            background: var(--bg-raised);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-bottom-right-radius: 6px;
+        }
+
+        .kessi-msg .bubble {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 6px;
+        }
+
+        .error-msg .bubble {
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            color: var(--error);
+            font-size: 0.78rem;
+            overflow-wrap: break-word;
+        }
+
+        .meta-msg .bubble {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            overflow-wrap: break-word;
+        }
+
+        /* Markdown */
+        .bubble p {
+            margin: 0 0 8px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bubble p:last-child {
+            margin: 0;
+        }
+
+        .bubble strong {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .bubble a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .bubble a:hover {
+            text-decoration: underline;
+        }
+
+        .bubble ul,
+        .bubble ol {
+            margin: 6px 0;
+            padding-left: 18px;
+        }
+
+        .bubble li {
+            margin-bottom: 3px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bubble blockquote {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 10px;
+            margin: 8px 0;
+            color: var(--text-secondary);
+        }
+
+        .bubble h1,
+        .bubble h2,
+        .bubble h3 {
+            margin: 10px 0 6px;
+            color: var(--accent-gold);
+            word-wrap: break-word;
+        }
+
+        .bubble h1 {
+            font-size: 1.1rem;
+        }
+
+        .bubble h2 {
+            font-size: 1rem;
+        }
+
+        .bubble h3 {
+            font-size: 0.9rem;
+        }
+
+        .bubble code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+        }
+
+        .bubble code:not(pre code) {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent-gold);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 0.78em;
+            word-break: break-all;
+        }
+
+        /* --- FIX: code blocks scroll only horizontally within bubble --- */
+        .bubble pre {
+            background: #0d1117;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            margin: 8px 0;
+            overflow-x: auto;
+            /* scroll poziomo tylko w bloku kodu */
+            overflow-y: visible;
+            position: relative;
+            max-width: 100%;
+            /* nie wychodź poza bubble */
+            box-sizing: border-box;
+        }
+
+        .bubble pre code {
+            background: none !important;
+            color: #c9d1d9 !important;
+            padding: 0 !important;
+            white-space: pre;
+        }
+
+        .code-copy {
+            position: absolute;
+            top: 5px;
+            right: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.15s;
+        }
+
+        .code-copy:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+        }
+
+        /* File attachments in chat */
+        .file-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .file-chip {
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 215, 0, 0.08);
+            color: var(--accent-gold);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Thinking */
+        .thinking-wrap {
+            display: none;
+            padding: 0 16px 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .thinking-inner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            color: var(--accent-gold);
+            padding-left: 10%;
+        }
+
+        .thinking-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .thinking-dots span {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            animation: pulse 1.4s ease-in-out infinite;
+        }
+
+        .thinking-dots span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .thinking-dots span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        /* INPUT */
+        #input-zone {
+            padding: 10px 10% 18px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+
+        .file-prev-item {
+            font-size: 0.68rem;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            background: var(--bg-raised);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .file-prev-remove {
+            cursor: pointer;
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-left: 2px;
+        }
+
+        .input-bar {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 5px 5px 5px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border);
+            transition: border-color .2s, box-shadow .2s;
+            overflow: hidden;
+        }
+
+        .input-bar:focus-within {
+            border-color: var(--border-active);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.05);
+        }
+
+        #prompt-in {
+            flex: 1;
+            min-width: 0;
+            /* FIX: zapobiega rozciąganiu flex */
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            outline: none;
+            font-family: inherit;
+            font-size: 0.88rem;
+            padding: 10px 0;
+            resize: none;
+            max-height: 200px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            /* prawidłowe zawijanie w textarea */
+            word-wrap: break-word;
+        }
+
+        #prompt-in::placeholder {
+            color: var(--text-dim);
+        }
+
+        .input-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .sidebar-toggle-btn {
+            position: fixed;
+            left: 12px;
+            top: 7px;
+            z-index: 5000;
+            background: var(--accent-gold-dim);
+            border: 1px solid var(--border-active);
+            color: var(--accent-gold);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            transition: 0.2s;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+            color: #000;
+            font-size: 1rem;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .input-hint {
+            text-align: center;
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        /* Overlay - MOVED TO RIGHT TO AVOID SIDEBAR CLASH */
+        #overlay {
+            position: fixed;
+            right: 20px;
+            top: 60px;
+            bottom: 20px;
+            width: 340px;
+            background: var(--bg-base);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            transform: translateX(400px);
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1), opacity .3s;
+            z-index: 2000;
+            padding: 16px;
+            opacity: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        #overlay.open {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        .ov-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ov-header h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .ov-close {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .log-entry {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            padding: 4px 6px;
+            border-left: 2px solid var(--accent-gold);
+            background: rgba(255, 215, 0, 0.02);
+            border-radius: 0 3px 3px 0;
+            line-height: 1.3;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .log-ok {
+            color: var(--success);
+        }
+
+        .log-err {
+            color: var(--error);
+        }
+
+        .log-warn {
+            color: var(--warning);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            80%,
+            100% {
+                opacity: .3;
+                transform: scale(.8)
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1.1)
+            }
+        }
+
+        /* VISION — Generated Images */
+        .vision-image-wrap {
+            margin: 12px 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            background: var(--bg-raised);
+            animation: fadeUp .4s ease;
+        }
+
+        .vision-image-wrap img {
+            display: block;
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            cursor: pointer;
+            transition: transform .3s, filter .3s;
+        }
+
+        .vision-image-wrap img:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        .vision-caption {
+            padding: 8px 12px;
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .vision-engine-tag {
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 140, 0, 0.15));
+            color: var(--accent-gold);
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .vision-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .vision-action-btn {
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: .15s;
+            font-family: inherit;
+        }
+
+        .vision-action-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-color: var(--border-active);
+        }
+
+        /* Vision fullscreen overlay */
+        .vision-fullscreen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            animation: fadeUp .2s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .vision-fullscreen img {
+            max-width: 95vw;
+            max-height: 95vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.15);
+        }
+
+        /* SEARCH PANEL — Podmenu wyszukiwarki */
+        .search-panel {
+            display: none;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            margin: 4px 0 8px;
+            animation: fadeUp .25s ease;
+        }
+
+        .search-panel.open {
+            display: block;
+        }
+
+        .search-panel-title {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .search-field label {
+            font-size: 0.62rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            font-size: 0.72rem;
+            font-family: inherit;
+            outline: none;
+            transition: border .2s;
+            box-sizing: border-box;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+
+        .search-select {
+            flex: 1;
+            padding: 5px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            font-size: 0.65rem;
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .search-select:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .search-btns {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .search-btn {
+            flex: 1;
+            padding: 6px 0;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.65rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .search-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-color: var(--border-active);
+        }
+
+        .search-btn.primary {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 140, 0, 0.12));
+            border-color: rgba(255, 215, 0, 0.3);
+            color: var(--accent-gold);
+        }
+
+        .search-btn.primary:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 140, 0, 0.22));
+        }
+
+        .search-status {
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+            min-height: 14px;
+        }
+
+        .sidebar-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-color: var(--border-active);
+        }
+
+        body.sidebar-collapsed .sidebar-toggle-btn {
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        @media(max-width:900px) {
+            body {
+                padding-left: 0 !important;
+            }
+
+            #sidebar {
+                transform: translateX(-100%);
+                z-index: 3000;
+            }
+
+            #sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            #chat {
+                padding: 20px 4%
+            }
+
+            #input-zone {
+                padding: 8px 4% 14px
+            }
+
+            #overlay {
+                left: 10px;
+                right: 10px;
+                width: auto;
+                top: 70px;
+            }
+
+            .sidebar-toggle-btn {
+                left: 10px;
+                top: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+
+    <div id="overlay">
+        <div class="ov-header">
+            <h3 id="ov-title">System Monitor</h3><button class="ov-close" onclick="closeOv()">✕</button>
+        </div>
+        <div id="ov-content"></div>
+    </div>
+
+    <aside id="sidebar">
+        <div class="side-header">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div><span class="brand-name">Demon_Kessi</span><br><span class="brand-ver">Neural Architect v14
+                        "Odrodzenie Demon"</span><br><span class="brand-ver">DAEMON · Gen.14</span></div>
+            </div>
+            <button class="new-chat-btn" onclick="newSession()">＋ Nowy czat</button>
+        </div>
+        <div class="side-body">
+            <div class="side-label">Kessi Brain — Engine Hub</div>
+            <div class="engine-group">
+                <button id="eng-auto" class="engine-btn" onclick="setEngine('auto')">🧠 Mózg Kessi (Auto)</button>
+                <button id="eng-local" class="engine-btn" onclick="setEngine('local')">🌐 Lokalny</button>
+                <button id="eng-cloud" class="engine-btn" onclick="setEngine('cloud')">☁️ Chmura</button>
+            </div>
+            <select id="model-select" class="model-select"
+                onchange="state.model=this.value;localStorage.setItem('kessi_model',this.value);updateBadge();updateCloudStatusBar()"></select>
+
+            <div class="side-label">Hive Mind Agents</div>
+            <div class="agent-grid">
+                <div class="agent-card active" title="Gemma 4 (Local Analyst)">
+                    <div class="agent-status online"></div>
+                    <span>Analyst</span>
+                </div>
+                <div class="agent-card" title="Gemini 3.6 Flash (Cloud Architect)">
+                    <div class="agent-status online"></div>
+                    <span>Architect</span>
+                </div>
+                <div class="agent-card" title="Deep Research (Researcher)">
+                    <div class="agent-status online"></div>
+                    <span>Researcher</span>
+                </div>
+                <div class="agent-card" title="Hermes (Coder)">
+                    <div class="agent-status online"></div>
+                    <span>Coder</span>
+                </div>
+            </div>
+
+            <div class="side-label">Narzędzia</div>
+            <div class="side-item" onclick="showMonitor()"><span class="side-item-icon">📊</span>System Monitor</div>
+            <div class="side-item" onclick="insertCmd('[KESSI:HARDWARE]')"><span
+                    class="side-item-icon">⚙️</span>[KESSI:HARDWARE]</div>
+            <div class="side-item" onclick="toggleSearchPanel()" id="search-toggle"><span
+                    class="side-item-icon">🔍</span>[KESSI:SEARCH]</div>
+            <div class="search-panel" id="search-panel">
+                <div class="search-panel-title" onclick="toggleSearchPanel()" style="cursor:pointer"
+                    title="Kliknij aby zwinąć">🔍 Kessi Search Engine</div>
+                <div class="search-field">
+                    <label>🌐 Pobierz treść URL</label>
+                    <input type="text" class="search-input" id="search-url"
+                        placeholder="https://example.com/artykuł...">
+                </div>
+                <div class="search-field">
+                    <label>🔎 Wyszukaj w sieci</label>
+                    <input type="text" class="search-input" id="search-query" placeholder="Szukaj...">
+                </div>
+                <div class="search-row">
+                    <select class="search-select" id="search-engine">
+                        <option value="auto">⚡ Auto (SearXNG → DDG)</option>
+                        <option value="searxng">🔒 SearXNG</option>
+                        <option value="duckduckgo">🦆 DuckDuckGo</option>
+                    </select>
+                    <select class="search-select" id="search-category">
+                        <option value="general">📋 Ogólne</option>
+                        <option value="it">💻 IT</option>
+                        <option value="science">🔬 Nauka</option>
+                        <option value="news">📰 Wiadomości</option>
+                        <option value="images">🖼️ Obrazy</option>
+                        <option value="videos">🎬 Wideo</option>
+                        <option value="files">📁 Pliki</option>
+                    </select>
+                </div>
+                <div class="search-btns">
+                    <button class="search-btn primary" onclick="runSearch()">🔍 Szukaj</button>
+                    <button class="search-btn" onclick="runFetchUrl()">🌐 Pobierz URL</button>
+                    <button class="search-btn" onclick="injectSearchToChat()">💬 Wklej do czatu</button>
+                </div>
+                <div class="search-status" id="search-status"></div>
+            </div>
+            <div class="side-item" onclick="insertCmd('[KESSI:BYPASS]')"><span
+                    class="side-item-icon">🛡️</span>[KESSI:BYPASS]</div>
+
+            <div class="side-item" onclick="toggleVisionPanel()" id="vision-toggle"><span
+                    class="side-item-icon">🎨</span>[KESSI:VISION]</div>
+            <div class="search-panel" id="vision-panel">
+                <div class="search-panel-title" onclick="toggleVisionPanel()" style="cursor:pointer"
+                    title="Kliknij aby zwinąć">🎨 Kessi Vision Engine</div>
+                <div class="search-field">
+                    <label>📝 Opisz co chcesz wygenerować</label>
+                    <textarea class="search-input" id="vision-prompt" placeholder="Mroczny las, cinematic, 4k..."
+                        rows="3" style="resize:vertical"></textarea>
+                </div>
+                <div class="search-row">
+                    <select class="search-select" id="vision-intent">
+                        <option value="photorealism">📸 Fotorealizm / Portret</option>
+                        <option value="artistic">🎨 Artystyczny / Surrealny</option>
+                        <option value="draft">✏️ Szybki szkic</option>
+                        <option value="diagram">📊 Diagram</option>
+                        <option value="edit">🖌️ Edycja</option>
+                        <option value="basic">⚡ Kessi Base (Gemini Flash)</option>
+                    </select>
+                    <select class="search-select" id="vision-ratio">
+                        <option value="16:9">📺 16:9</option>
+                        <option value="3:2" selected>📷 3:2</option>
+                        <option value="1:1">⬛ 1:1</option>
+                        <option value="9:16">📱 9:16</option>
+                        <option value="2:3">📸 2:3</option>
+                    </select>
+                </div>
+                <div class="search-btns">
+                    <button class="search-btn primary" onclick="runVision()">🖌️ Generuj</button>
+                    <button class="search-btn" onclick="injectVisionToChat()">💬 Wklej</button>
+                </div>
+                <div class="search-status" id="vision-status"></div>
+            </div>
+
+            <div class="side-item" onclick="injectHermes()"><span class="side-item-icon">🦞</span>[KESSI:HERMES]</div>
+
+            <div class="side-item" onclick="togglePromptPanel()" id="prompt-toggle"><span
+                    class="side-item-icon">🎛️</span>[KESSI-PROMPT]</div>
+            <div class="search-panel" id="prompt-panel">
+                <div class="search-panel-title" onclick="togglePromptPanel()" style="cursor:pointer"
+                    title="Kliknij aby zwinąć">🎛️ Kessi Prompt Tuner</div>
+                <div class="search-field">
+                    <label>🌡️ Temperatura modelu</label>
+                    <input type="range" id="prompt-temperature" min="0.0" max="2.0" step="0.1" value="0.8"
+                        style="width: 100%; margin-top:5px;"
+                        oninput="document.getElementById('prompt-temp-val').innerText = this.value">
+                    <div
+                        style="display:flex; justify-content:space-between; font-size:10px; color:#8b949e; margin-top:5px;">
+                        <span>0.0 (Logika)</span>
+                        <span id="prompt-temp-val" style="font-weight:bold; color:#00ffcc">0.8</span>
+                        <span>2.0 (Kreatywność)</span>
+                    </div>
+                </div>
+                <div class="search-field">
+                    <label>🎭 Modyfikator zachowania (Override)</label>
+                    <textarea class="search-input" id="prompt-modifier"
+                        placeholder="np. Odpowiadaj wyłącznie kodem. Bądź zwięzła i konkretna." rows="3"
+                        style="resize:vertical"></textarea>
+                </div>
+                <div class="search-btns">
+                    <button class="search-btn primary" onclick="togglePromptPanel()">✅ Zastosuj</button>
+                    <button class="search-btn" onclick="resetPromptTuner()">🔄 Reset</button>
+                </div>
+            </div>
+
+            <div class="side-item" onclick="toggleSkillPanel()" id="skill-toggle"><span
+                    class="side-item-icon">🧠</span>[KESSI:SKILL]</div>
+            <div class="search-panel" id="skill-panel">
+                <div class="search-panel-title" onclick="toggleSkillPanel()" style="cursor:pointer"
+                    title="Kliknij aby zwinąć">🧠 Kessi Skills (Knowledge)</div>
+                <div class="search-panel-title">🧠 Zarządzanie Skillami (L3)</div>
+                <div class="search-field">
+                    <label>📚 Wybierz istniejący</label>
+                    <div style="display:flex; gap:5px">
+                        <select class="search-input" id="skill-select" style="flex:1; margin-bottom:0">
+                            <option value="">Wybierz...</option>
+                        </select>
+                        <button class="search-btn" onclick="loadSkill()" style="flex:0 0 60px">Wczytaj</button>
+                    </div>
+                </div>
+                <div class="search-field">
+                    <label>📝 Lub stwórz nowy (nazwa i treść)</label>
+                    <input type="text" class="search-input" id="skill-name" placeholder="nazwa_skilla">
+                    <textarea class="search-input" id="skill-content" placeholder="Instrukcje, szablony, kod..."
+                        rows="4" style="resize:vertical; margin-top:4px"></textarea>
+                </div>
+                <div class="search-btns">
+                    <button class="search-btn primary" onclick="saveSkill()">💾 Zapisz</button>
+                    <button class="search-btn" onclick="injectSkillToChat()">💬 Wklej do czatu</button>
+                </div>
+                <div class="search-status" id="skill-status"></div>
+            </div>
+
+            <div class="side-item" onclick="toggleSyncPanel()" id="sync-toggle"><span
+                    class="side-item-icon">☁️</span>Kopia zapasowa</div>
+            <div class="search-panel" id="sync-panel">
+                <div class="search-panel-title" onclick="toggleSyncPanel()" style="cursor:pointer"
+                    title="Kliknij aby zwinąć">☁️ Bezpieczeństwo i Backup</div>
+
+                <div class="search-field"
+                    style="border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 10px;">
+                    <label style="color: #ffcc00;">🛡️ Tarcza Systemowa (Zrzut Rdzenia)</label>
+                    <p style="font-size: 10px; color:#888; margin-top:2px; margin-bottom:6px;">Zabezpiecza (lub cofa)
+                        zmiany w KessiBridge, UI i promptach systemowych w razie "wariowania" modelu.</p>
+                    <div class="search-btns">
+                        <button class="search-btn primary" onclick="runSystemSnapshot('backup')">📸 Zrób Snapshot
+                            (TERAZ)</button>
+                        <button class="search-btn" style="color:#ff4444; border-color:#ff4444;"
+                            onclick="runSystemSnapshot('restore')">🔙 Reset (Wgraj Zrzut)</button>
+                    </div>
+                </div>
+
+                <div class="search-field">
+                    <label>📁 Kopia Historii i Skilli (Dysk/Drive)</label>
+                    <input type="text" class="search-input" id="sync-path" placeholder="C:\Backup\Kessi"
+                        value="G:\Mój dysk\Kessi_Backup">
+                </div>
+                <div class="search-btns">
+                    <button class="search-btn" onclick="runLocalBackup()">💾 Zapisz (Backup)</button>
+                    <button class="search-btn" onclick="runLocalRestore()">📥 Odczytaj (Restore)</button>
+                </div>
+                <div class="search-status" id="sync-status"></div>
+            </div>
+
+            <div class="side-item" onclick="toggleHistoryPanel()" id="history-toggle"><span
+                    class="side-item-icon">📂</span>Historia czatów</div>
+            <div class="search-panel" id="history-panel" style="padding:0; border:none; background:transparent;">
+                <div style="padding: 10px 15px; border-bottom: 1px solid #333; background: rgba(0,0,0,0.2);">
+                    <input type="text" class="search-input" id="session-search-input"
+                        placeholder="🔍 Szukaj w pamięci (L2)..." onkeyup="if(event.key==='Enter') searchSessions()">
+                </div>
+                <div id="session-list"></div>
+            </div>
+            <div class="side-item"
+                style="margin-top:10px; border-top:1px solid #333; padding-top:15px; opacity:0.7; font-size:10px;">HIVE
+                MIND STATUS</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:0 15px; margin-bottom:15px;">
+                <div style="background:#111; padding:5px; border-radius:4px; font-size:9px; border:1px solid #222">
+                    Analyst: <span id="status-analyst" style="color:#00ffcc">READY</span></div>
+                <div style="background:#111; padding:5px; border-radius:4px; font-size:9px; border:1px solid #222">
+                    Architect: <span id="status-architect" style="color:#00ffcc">CLOUD</span></div>
+                <div style="background:#111; padding:5px; border-radius:4px; font-size:9px; border:1px solid #222">
+                    Research: <span id="status-research" style="color:#00ffcc">LIVE</span></div>
+                <div style="background:#111; padding:5px; border-radius:4px; font-size:9px; border:1px solid #222">
+                    Coder: <span id="status-coder" style="color:#ffcc00">SANDBOX</span></div>
+            </div>
+        </div>
+        <div class="side-footer">
+            <div class="status-row">
+                <div id="local-dot" class="status-dot"></div><span id="local-status">Local API: checking...</span>
+            </div>
+            <div class="status-row">
+                <div id="ollama-dot" class="status-dot"></div><span id="ollama-status">Ollama: checking...</span>
+            </div>
+            <div class="status-row">
+                <div id="cloud-dot" class="status-dot"></div><span id="cloud-status">Cloud: checking...</span>
+            </div>
+            <div class="status-row">
+                <div id="drive-dot" class="status-dot"></div><span id="drive-status">Dysk E: checking...</span>
+            </div>
+            <div class="status-row" style="margin-top:4px"><span id="cpu-info" style="color:var(--accent-exec)">CPU:
+                    ---%</span></div>
+        </div>
+
+    </aside>
+
+    <main id="main">
+        <header>
+            <div class="header-left">
+                <span class="header-title">Demon_Kessi</span>
+                <span id="header-badge" class="header-badge local-mode">gemma3:latest</span>
+                <span id="cpu-badge" class="cpu-badge">CPU: ---</span>
+            </div>
+            <div id="header-status" class="header-status">
+                <div id="main-dot" class="status-dot"></div><span id="main-status-text">...</span>
+            </div>
+        </header>
+        <div id="chat"></div>
+        <div class="thinking-wrap" id="thinking">
+            <div class="thinking-inner">
+                <div class="thinking-dots"><span></span><span></span><span></span></div><span
+                    id="thinking-label">Demon_Kessi analizuje...</span>
+            </div>
+        </div>
+        <div id="input-zone">
+            <div class="file-preview" id="file-preview"></div>
+            <div class="input-bar">
+                <input type="file" id="file-input" multiple
+                    accept="image/*,.txt,.md,.js,.ts,.py,.ps1,.html,.css,.json,.xml,.yaml,.yml,.sh,.bat,.csv,.log,.pdf,.env,.cfg,.ini,.toml">
+                <button class="input-btn attach-btn" onclick="document.getElementById('file-input').click()"
+                    title="Załącz pliki">📎</button>
+                <textarea id="prompt-in" placeholder="Zapytaj Demon_Kessi..." autocomplete="off" rows="1"></textarea>
+                <button class="input-btn send-btn" id="send-btn" onclick="send()">➤</button>
+            </div>
+            <div class="input-hint">Enter = wyślij · <span id="hint-model">gemma3:latest</span> · Pliki: drag & drop lub
+                📎</div>
+        </div>
+    </main>
+
+    <script>
+        // ═══════════ STATE ═══════════
+        const state = {
+            engine: localStorage.getItem('kessi_engine') || 'auto',
+            model: localStorage.getItem('kessi_model') || 'gemini-3.6-flash',
+            sessionId: genId(),
+            history: [],
+            models: [],
+            cloudModels: [],
+            geminiModels: [],
+            pendingFiles: [],
+            cloudAvailable: false,
+            sending: false
+        };
+        const logs = [];
+
+        function genId() { return 'k' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6); }
+
+        // ═══════════ INIT ═══════════
+        marked.setOptions({ breaks: true, gfm: true });
+
+        async function init() {
+            // Restore Prompt Tuner & Sync Path from localStorage
+            const savedTemp = localStorage.getItem('kessi_temp');
+            if (savedTemp) {
+                const tEl = document.getElementById('prompt-temperature');
+                if (tEl) {
+                    tEl.value = savedTemp;
+                    document.getElementById('prompt-temp-val').innerText = savedTemp;
+                }
+            }
+            const savedMod = localStorage.getItem('kessi_modifier');
+            if (savedMod) {
+                const mEl = document.getElementById('prompt-modifier');
+                if (mEl) mEl.value = savedMod;
+            }
+            const savedSync = localStorage.getItem('kessi_sync_path');
+            if (savedSync) {
+                const sEl = document.getElementById('sync-path');
+                if (sEl) sEl.value = savedSync;
+            }
+
+            await Promise.all([loadModels(), checkLocal(), checkCloud(), loadSessions(), fetchSystemInfo()]);
+            setEngine(state.engine); // Initialize UI state
+            // Load current session if exists
+            try {
+                const saved = localStorage.getItem('kessi_session_id');
+                if (saved) { state.sessionId = saved; await loadSessionData(saved); }
+                else showWelcome();
+            } catch (e) { showWelcome(); }
+            setInterval(() => { checkLocal(); checkCloud(); fetchSystemInfo(); }, 15000);
+            addLog('⚡ Demon_Kessi v11.6 "Odrodzenie" — online.', 'ok');
+
+            // Listeners for persistence
+            document.getElementById('prompt-temperature').addEventListener('change', (e) => localStorage.setItem('kessi_temp', e.target.value));
+            document.getElementById('sync-path').addEventListener('change', (e) => localStorage.setItem('kessi_sync_path', e.target.value));
+
+            // File input handler
+            document.getElementById('file-input').addEventListener('change', handleFileSelect);
+
+            // Drag & drop
+            const dz = document.getElementById('input-zone');
+            dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = 'var(--accent-gold)'; });
+            dz.addEventListener('dragleave', () => { dz.style.borderColor = ''; });
+            dz.addEventListener('drop', e => { e.preventDefault(); dz.style.borderColor = ''; handleFiles(e.dataTransfer.files); });
+        }
+
+        // ═══════════ MODELS & STATUS ═══════════
+        async function loadModels() {
+            try {
+                const r = await fetch('/api/models');
+                const d = await r.json();
+                // Inclue models even if size is 0 (tags like gemma4:31b-cloud)
+                state.models = (d.models || [])
+                    .sort((a, b) => (b.size || 0) - (a.size || 0));
+                renderModelSelect();
+            } catch (e) {
+                addLog('Błąd ładowania modeli Local API', 'err');
+            }
+        }
+        function renderModelSelect() {
+            const s = document.getElementById('model-select');
+            s.innerHTML = '';
+            if (state.engine === 'cloud') {
+                s.disabled = false;
+
+                // ►►► Użyj kuratowanej listy modeli Gemini (z backendu lub hardcoded fallback)
+                const TIER_ICONS = { latest: '⚡', stable: '✅', eco: '💡', pro: '🧠', legacy: '🕰️', alias: '🔗' };
+                const geminiList = state.geminiModels && state.geminiModels.length > 0
+                    ? state.geminiModels
+                    : [
+                        { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', tier: 'latest', desc: 'Najnowszy — szybki, oszczędny' },
+                        { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', tier: 'stable', desc: 'Stabilny, rekomendowany' },
+                        { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash Lite', tier: 'eco', desc: 'Ekonomiczny, szybki' },
+                        { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro Preview', tier: 'pro', desc: 'Rozumowanie, złożone zadania' },
+                        { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', tier: 'pro', desc: 'Legacy Pro — głębokie myślenie' },
+                        { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', tier: 'legacy', desc: 'Legacy stabilny' },
+                        { id: 'gemini-flash-latest', name: 'Gemini Flash Latest', tier: 'alias', desc: 'Alias najnowszego Flash' },
+                        { id: 'gemini-pro-latest', name: 'Gemini Pro Latest', tier: 'alias', desc: 'Alias najnowszego Pro' },
+                    ];
+
+                // Wyczyść stary model z localStorage jeśli to preview/deprecated
+                const deprecatedModels = ['gemini-3-flash-preview', 'gemini-3-pro-preview', 'gemma3:latest', 'gemini-2.0-flash'];
+                if (deprecatedModels.includes(state.model) || !geminiList.some(m => m.id === state.model)) {
+                    state.model = geminiList[0].id; // reset do pierwszego (najnowszego)
+                    localStorage.setItem('kessi_model', state.model);
+                }
+
+                geminiList.forEach(m => {
+                    const o = document.createElement('option');
+                    o.value = m.id;
+                    const icon = TIER_ICONS[m.tier] || '☁️';
+                    o.textContent = `${icon} ${m.name}`;
+                    if (m.desc) o.title = m.desc;
+                    if (state.model === m.id) o.selected = true;
+                    s.appendChild(o);
+                });
+                return;
+            }
+            s.disabled = false;
+            if (state.models.length === 0) {
+                const o = document.createElement('option');
+                o.textContent = '⚠️ Brak modeli (Local API offline?)';
+                o.disabled = true;
+                s.appendChild(o);
+            } else {
+                state.models.forEach(m => {
+                    const o = document.createElement('option');
+                    o.value = m.name;
+                    const sizeGB = (m.size / 1e9).toFixed(1);
+                    o.textContent = `${m.name} (${sizeGB}GB)`;
+                    if (m.name === state.model) o.selected = true;
+                    s.appendChild(o);
+                });
+            }
+
+            // Fallback if current model no longer exists in list
+            if (state.models.length > 0 && !state.models.find(m => m.name === state.model)) {
+                state.model = state.models[0].name;
+            }
+            updateBadge();
+        }
+        async function checkLocal() {
+            try {
+                const r = await fetch('/api/local/status');
+                const d = await r.json();
+                // Local API status
+                const dot = document.getElementById('local-dot');
+                const txt = document.getElementById('local-status');
+                if (d.jan) { dot.classList.add('online'); txt.textContent = 'Local API: ONLINE'; }
+                else { dot.classList.remove('online'); txt.textContent = 'Local API: OFFLINE'; }
+                // Ollama status
+                const oDot = document.getElementById('ollama-dot');
+                const oTxt = document.getElementById('ollama-status');
+                if (d.ollama) { oDot.classList.add('online'); oTxt.textContent = 'Ollama: ONLINE'; }
+                else { oDot.classList.remove('online'); oTxt.textContent = 'Ollama: OFFLINE'; }
+                updateMainStatus();
+            } catch (e) { }
+        }
+        async function checkCloud() {
+            try {
+                const r = await fetch('/api/cloud/status');
+                const d = await r.json();
+                state.cloudAvailable = d.available;
+                state.cloudModel = d.model;  // model serwera (domyślny)
+                if (d.geminiModels && d.geminiModels.length > 0) {
+                    state.geminiModels = d.geminiModels;
+                }
+                const dot = document.getElementById('cloud-dot');
+                const txt = document.getElementById('cloud-status');
+                if (d.available) {
+                    dot.classList.add('online');
+                    // Pokaż aktualnie WYBRANY model (z dropdownu), nie domyślny serwera
+                    const chosen = state.model && state.model !== 'gemma4:latest' ? state.model : d.model;
+                    const modelInfo = state.geminiModels && state.geminiModels.find(m => m.id === chosen);
+                    const displayName = modelInfo ? modelInfo.name : chosen;
+                    txt.textContent = 'Google: ' + displayName;
+                } else {
+                    dot.classList.remove('online');
+                    txt.textContent = 'Google: nieaktywne';
+                }
+                updateMainStatus();
+                renderModelSelect();
+                updateBadge();
+            } catch (e) { }
+        }
+        async function fetchSystemInfo() {
+            try {
+                const r = await fetch('/api/system');
+                const d = await r.json();
+                let usageText = '';
+                if (d.usage) {
+                    usageText = ` | 🪙 ${d.usage.totalTokens.toLocaleString()} tokens`;
+                }
+                // Zapisz kuratowana listę modeli Gemini do state
+                if (d.geminiModels && d.geminiModels.length > 0) {
+                    state.geminiModels = d.geminiModels;
+                }
+                if (d.cloudModels) {
+                    state.cloudModels = d.cloudModels;
+                    if (state.engine === 'cloud') renderModelSelect();
+                }
+                document.getElementById('cpu-info').textContent = `CPU: ${d.cpu}% | RAM: ${d.ramFree}/${d.ramTotal}GB${usageText}`;
+                document.getElementById('cpu-badge').textContent = `CPU: ${d.cpu}%`;
+                document.getElementById('cpu-badge').style.color = d.cpu > 80 ? 'var(--error)' : 'var(--accent-exec)';
+
+                const dd = document.getElementById('drive-dot');
+                const dt = document.getElementById('drive-status');
+                if (d.driveConnected) { dd.classList.add('online'); dt.textContent = d.driveLabel || 'Dysk E: OK'; }
+                else { dd.classList.remove('online'); dt.textContent = 'Dysk E: brak'; }
+
+                // Update HIVE MIND grid
+                if (d.agents) {
+                    const updateAgent = (id, agent) => {
+                        const el = document.getElementById(`status-${id}`);
+                        if (!el) return;
+                        if (id === 'analyst') el.textContent = d.cpu > 50 ? 'BUSY' : 'READY';
+                        else if (id === 'architect') el.textContent = d.agents.architect ? 'CLOUD' : 'OFFLINE';
+                        else if (id === 'researcher') el.textContent = 'LIVE';
+                        else if (id === 'coder') el.textContent = 'SANDBOX';
+                    };
+                    updateAgent('analyst', d.agents.analyst);
+                    updateAgent('architect', d.agents.architect);
+                    updateAgent('research', d.agents.researcher);
+                    updateAgent('coder', d.agents.coder);
+                }
+                updateMainStatus();
+            } catch (e) { }
+        }
+
+        function updateMainStatus() { const lO = document.getElementById('local-dot').classList.contains('online'); const cO = document.getElementById('cloud-dot').classList.contains('online'); const d = document.getElementById('main-dot'); const t = document.getElementById('main-status-text'); if ((state.engine === 'local' && lO) || (state.engine === 'cloud' && cO)) { d.classList.add('online'); t.textContent = 'ONLINE'; } else { d.classList.remove('online'); t.textContent = 'OFFLINE'; } }
+
+        // ═══════════ ENGINE ═══════════
+        function setEngine(e) {
+            state.engine = e;
+            localStorage.setItem('kessi_engine', e);
+            document.getElementById('eng-auto').className = 'engine-btn' + (e === 'auto' ? ' a-auto' : '');
+            document.getElementById('eng-local').className = 'engine-btn' + (e === 'local' ? ' a-local' : '');
+            document.getElementById('eng-cloud').className = 'engine-btn' + (e === 'cloud' ? ' a-cloud' : '');
+            renderModelSelect();
+            updateBadge();
+            updateMainStatus();
+        }
+        function updateBadge() {
+            const b = document.getElementById('header-badge');
+            const h = document.getElementById('hint-model');
+            if (state.engine === 'cloud') {
+                // Pokaż aktualnie WYBRANY model (z dropdownu), nie model serwera
+                const chosenModel = state.model || state.cloudModel || 'gemini-3.6-flash';
+                // Znajdź pełną nazwę z listy (jeśli dostępna)
+                const modelInfo = state.geminiModels && state.geminiModels.find(m => m.id === chosenModel);
+                const displayName = modelInfo ? modelInfo.name : chosenModel;
+                b.textContent = '☁️ ' + displayName;
+                b.className = 'header-badge cloud-mode';
+                b.style.background = '';
+                b.style.color = '';
+                h.textContent = chosenModel;
+            } else if (state.engine === 'auto') {
+                b.textContent = '🧠 Mózg Kessi (Auto)';
+                b.className = 'header-badge';
+                b.style.background = 'var(--accent-exec-dim)';
+                b.style.color = 'var(--accent-exec)';
+                h.textContent = 'Auto-selection active';
+            } else {
+                b.textContent = state.model;
+                b.className = 'header-badge local-mode';
+                b.style.background = '';
+                b.style.color = '';
+                h.textContent = state.model;
+            }
+        }
+
+        // ═══════════ FILE HANDLING ═══════════
+        function handleFileSelect(e) { handleFiles(e.target.files); e.target.value = ''; }
+        async function handleFiles(fileList) {
+            for (const f of fileList) {
+                const ext = f.name.split('.').pop().toLowerCase();
+                const isImg = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'].includes(ext);
+                const isTxt = ['txt', 'md', 'js', 'ts', 'py', 'ps1', 'html', 'css', 'json', 'xml', 'yaml', 'yml', 'sh', 'bat', 'csv', 'log', 'env', 'cfg', 'ini', 'toml'].includes(ext);
+                const entry = { name: f.name, size: f.size, mimeType: f.type, type: isImg ? 'image' : isTxt ? 'text' : 'binary' };
+                if (isTxt) { entry.content = await f.text(); }
+                if (isImg) { entry.base64 = await fileToBase64(f); }
+                state.pendingFiles.push(entry);
+            }
+            renderFilePreviews();
+        }
+        function fileToBase64(file) { return new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result.split(',')[1]); rd.readAsDataURL(file); }); }
+        function renderFilePreviews() {
+            const c = document.getElementById('file-preview');
+            c.innerHTML = state.pendingFiles.map((f, i) => `<div class="file-prev-item">${f.type === 'image' ? '🖼️' : f.type === 'text' ? '📄' : '📎'} ${f.name} <span class="file-prev-remove" onclick="removeFile(${i})">✕</span></div>`).join('');
+        }
+        function removeFile(i) { state.pendingFiles.splice(i, 1); renderFilePreviews(); }
+
+        // ═══════════ SESSION MANAGEMENT ═══════════
+        async function loadSessions() {
+            const searchVal = document.getElementById('session-search-input').value;
+            if (searchVal) return searchSessions(); // Don't override search results
+            try { const r = await fetch('/api/sessions'); const d = await r.json(); renderSessionList(d.sessions); } catch (e) { }
+        }
+
+        async function searchSessions() {
+            const query = document.getElementById('session-search-input').value.trim();
+            if (!query) { loadSessions(); return; }
+
+            const list = document.getElementById('session-list');
+            list.innerHTML = '<div style="padding:10px; color:var(--accent-gold); font-size:0.7rem;">🔍 Przeszukiwanie L2...</div>';
+
+            try {
+                const r = await fetch(`/api/sessions/search?q=${encodeURIComponent(query)}`);
+                const d = await r.json();
+                renderSessionList(d.sessions);
+                if (d.sessions.length === 0) {
+                    list.innerHTML = '<div style="padding:10px; color:var(--text-dim); font-size:0.7rem;">Brak wyników w L2</div>';
+                }
+            } catch (e) {
+                list.innerHTML = '<div style="padding:10px; color:var(--error); font-size:0.7rem;">Błąd wyszukiwania</div>';
+            }
+        }
+        function renderSessionList(sessions) {
+            const c = document.getElementById('session-list');
+            if (!sessions || sessions.length === 0) {
+                c.innerHTML = '<div style="padding:10px; color:var(--text-dim); font-size:0.7rem;">Brak historii rozmów</div>';
+                return;
+            }
+            c.innerHTML = sessions.slice(0, 15).map(s => `<div class="session-item${s.id === state.sessionId ? ' active' : ''}" onclick="switchSession('${s.id}')"><span class="side-item-icon">💬</span><span class="session-title">${esc(s.title)}</span></div>`).join('');
+        }
+        async function switchSession(id) {
+            state.sessionId = id;
+            localStorage.setItem('kessi_session_id', id);
+            await loadSessionData(id);
+            loadSessions();
+        }
+        async function loadSessionData(id) {
+            try { const r = await fetch(`/api/sessions/${id}`); const d = await r.json(); state.history = d.messages || []; document.getElementById('chat').innerHTML = ''; if (state.history.length > 0) state.history.forEach(m => addMsgDOM(m.content, m.role, m.files)); else showWelcome(); }
+            catch (e) { showWelcome(); }
+        }
+        function newSession() {
+            state.sessionId = genId(); state.history = []; state.pendingFiles = [];
+            localStorage.setItem('kessi_session_id', state.sessionId);
+            renderFilePreviews(); showWelcome(); loadSessions(); addLog('Nowy czat.', 'ok');
+        }
+        async function saveCurrentSession() {
+            const title = state.history.length > 0 ? (state.history.find(m => m.role === 'user')?.content || 'Rozmowa').substring(0, 50) : 'Nowa rozmowa';
+            try { await fetch(`/api/sessions/${state.sessionId}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: state.history, title }) }); } catch (e) { }
+        }
+        async function syncCurrentToDrive() {
+            try { const r = await fetch(`/api/sessions/${state.sessionId}/sync`, { method: 'POST' }); const d = await r.json(); if (d.ok) addLog('✓ Zsynchronizowano z Google Drive', 'ok'); else addLog('Google Drive sync failed', 'err'); } catch (e) { addLog('Drive sync error', 'err'); }
+        }
+
+        // ═══════════ CHAT ═══════════
+        function showWelcome() {
+            document.getElementById('chat').innerHTML = `<div class="welcome" id="welcome"><div class="welcome-icon">D</div><h2>Cześć Jarek 👋</h2><p>Demon_Kessi v11.6 "Odrodzenie" — Neural Hive Mind (Local AI + Cloud). 4 sub-agenty, Vision Engine i głęboki research gotowe do pracy.</p>
+    <div class="welcome-shortcuts">
+    <button class="shortcut" onclick="qSend('Sprawdź aktualny stan mojego systemu — CPU, RAM, dyski — daj wynik PowerShell')"><div class="shortcut-title">⚙️ System Check</div><div class="shortcut-desc">Realny scan PowerShell</div></button>
+    <button class="shortcut" onclick="qSend('[KESSI:HARDWARE] Jaki model lokalny jest optymalny dla mojego i5?')"><div class="shortcut-title">🧠 Model Advisor</div><div class="shortcut-desc">Optymalna konfiguracja</div></button>
+    <button class="shortcut" onclick="qSend('Napisz mi skrypt Python do batch resize zdjęć w folderze na 2048px max, zachowaj EXIF')"><div class="shortcut-title">🐍 Batch Resize</div><div class="shortcut-desc">Real Python script</div></button>
+    <button class="shortcut" onclick="qSend('Pokaż mi porównanie: lokalna Gemma 3 vs Cloud Gemini — koszty, jakość, prywatność')"><div class="shortcut-title">☁️ Local vs Cloud</div><div class="shortcut-desc">Koszt-benefit analysis</div></button>
+    </div></div>`;
+        }
+        function qSend(t) { const pin = document.getElementById('prompt-in'); pin.value = t; pin.style.height = 'auto'; pin.style.height = (pin.scrollHeight) + 'px'; send(); }
+        function addMsgDOM(content, role, files) {
+            const w = document.getElementById('welcome'); if (w) w.remove();
+            const c = document.getElementById('chat'); const d = document.createElement('div');
+            d.className = `msg ${role === 'user' ? 'user' : role === 'error' ? 'error' : role === 'meta' ? 'meta' : 'kessi'}-msg`;
+            if (role === 'meta') { d.innerHTML = `<div class="bubble">${esc(content)}</div>`; c.appendChild(d); scrollBot(); return d; }
+            const av = role === 'user' ? 'J' : role === 'error' ? '⚠' : 'K';
+            const rendered = role === 'user' ? esc(content) : renderMd(content);
+            let fileHtml = '';
+            if (files && files.length > 0) fileHtml = `<div class="file-chips">${files.map(f => `<span class="file-chip">${f.type === 'image' ? '🖼️' : f.type === 'text' ? '📄' : '📄'} ${f.name}</span>`).join('')}</div>`;
+            if (role === 'error') { d.innerHTML = `<div class="bubble">${esc(content)}</div>`; }
+            else { d.innerHTML = `<div class="msg-avatar">${av}</div><div class="bubble">${rendered}${fileHtml}</div>`; }
+            c.appendChild(d); scrollBot();
+            if (role !== 'user' && role !== 'error' && role !== 'meta') { d.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el)); addCopyBtns(d); }
+            return d;
+        }
+        function createStreamBubble() {
+            const w = document.getElementById('welcome'); if (w) w.remove();
+            const c = document.getElementById('chat'); const d = document.createElement('div');
+            d.className = 'msg kessi-msg'; d.innerHTML = `<div class="msg-avatar">K</div><div class="bubble" id="stream-bubble"></div>`;
+            c.appendChild(d); return document.getElementById('stream-bubble');
+        }
+
+        // ═══════════ INPUT HANDLING ═══════════
+        const pin = document.getElementById('prompt-in');
+        pin.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                send();
+            }
+        });
+        pin.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        async function send() {
+            if (state.sending) return;
+            const text = pin.value.trim(); if (!text) return;
+            state.sending = true; document.getElementById('send-btn').disabled = true;
+
+            const msgFiles = state.pendingFiles.length > 0 ? [...state.pendingFiles] : null;
+            addMsgDOM(text, 'user', msgFiles);
+            state.history.push({ role: 'user', content: text, files: msgFiles });
+            pin.value = '';
+            pin.style.height = 'auto';
+
+            document.getElementById('thinking').style.display = 'block';
+            document.getElementById('thinking-label').textContent = state.engine === 'cloud' ? 'Gemini przetwarza...' : state.model + ' generuje...';
+
+            try {
+                const temp = document.getElementById('prompt-temperature') ? document.getElementById('prompt-temperature').value : 0.8;
+                const mod = document.getElementById('prompt-modifier') ? document.getElementById('prompt-modifier').value : "";
+                const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: state.history.map(m => ({ role: m.role === 'meta' ? 'assistant' : m.role, content: m.content })), model: state.model, engine: state.engine, files: msgFiles, temperature: temp, systemModifier: mod }) });
+                const reader = r.body.getReader(); const dec = new TextDecoder(); let full = ''; let buf = '';
+                const bubble = createStreamBubble();
+                state.pendingFiles = []; renderFilePreviews();
+
+                // OPTYMALIZACJA: throttled render — max co 120ms, nie na każdy chunk (O(n²) → O(n))
+                let streamTimer = null;
+                const scheduleRender = () => {
+                    if (!streamTimer) {
+                        streamTimer = setTimeout(() => {
+                            bubble.innerHTML = renderMd(full);
+                            scrollBot();
+                            streamTimer = null;
+                        }, 120);
+                    }
+                };
+
+                while (true) {
+                    const { done, value } = await reader.read(); if (done) break;
+                    buf += dec.decode(value, { stream: true }); const lines = buf.split('\n'); buf = lines.pop();
+                    for (const line of lines) {
+                        if (!line.startsWith('data: ')) continue;
+                        try {
+                            const j = JSON.parse(line.substring(6));
+                            if (j.error) { if (streamTimer) clearTimeout(streamTimer); bubble.innerHTML = `<span style="color:var(--error)">⚠️ ${esc(j.error)}</span>`; addLog(j.error, 'err'); break; }
+                            if (j.meta) { addMsgDOM(j.meta, 'meta'); continue; }
+                            if (j.content) { full += j.content; scheduleRender(); }
+                            if (j.vision) { handleVisionEvent(j.vision, bubble); }
+                            if (j.done) break;
+                        } catch (e) { }
+                    }
+                }
+                // Wyczyść pending timer i zrób finalne renderowanie z highlight
+                if (streamTimer) { clearTimeout(streamTimer); streamTimer = null; }
+                if (full) {
+                    bubble.innerHTML = renderMd(full); bubble.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+                    addCopyBtns(bubble.closest('.msg')); bubble.removeAttribute('id'); scrollBot();
+                    state.history.push({ role: 'assistant', content: full });
+                    saveCurrentSession(); loadSessions(); addLog(`Response: ${full.length} chars [${state.engine}]`, 'ok');
+                }
+            } catch (e) { addMsgDOM('Błąd: ' + e.message, 'error'); addLog(e.message, 'err'); }
+            finally { state.sending = false; document.getElementById('send-btn').disabled = false; document.getElementById('thinking').style.display = 'none'; }
+        }
+
+        // ═══════════ UTILS ═══════════
+        function renderMd(t) { try { return marked.parse(t); } catch (e) { return esc(t); } }
+        function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+        function scrollBot() { const c = document.getElementById('chat'); c.scrollTop = c.scrollHeight; }
+        function addCopyBtns(w) { if (!w) return; w.querySelectorAll('pre').forEach(p => { if (p.querySelector('.code-copy')) return; const b = document.createElement('button'); b.className = 'code-copy'; b.textContent = 'Copy'; b.onclick = () => { navigator.clipboard.writeText(p.querySelector('code')?.textContent || p.textContent); b.textContent = '✓'; setTimeout(() => b.textContent = 'Copy', 1500); }; p.style.position = 'relative'; p.appendChild(b); }); }
+        function insertCmd(c) { document.getElementById('prompt-in').value = c + ' '; document.getElementById('prompt-in').focus(); }
+
+        // ═══════════ VISION IMAGE HANDLER ═══════════
+        function handleVisionEvent(vision, bubble) {
+            if (!vision || !vision.imageBase64) return;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'vision-image-wrap';
+
+            const img = document.createElement('img');
+            img.src = `data:${vision.mimeType || 'image/png'};base64,${vision.imageBase64}`;
+            img.alt = vision.originalPrompt || 'Generated image';
+            img.title = 'Kliknij aby powiększyć';
+            img.onclick = () => openVisionFullscreen(img.src, vision);
+
+            const caption = document.createElement('div');
+            caption.className = 'vision-caption';
+            caption.innerHTML = `
+                <span class="vision-engine-tag">🎨 ${esc(vision.engine || 'Nano Banana')} [${esc(vision.priority || 'ultra')}]</span>
+                <div class="vision-actions">
+                    <button class="vision-action-btn" onclick="downloadVisionImage('${vision.url || ''}', '${vision.filename || 'kessi_image.png'}')" title="Pobierz">💾 Pobierz</button>
+                    <button class="vision-action-btn" onclick="openVisionFullscreen('${img.src}')" title="Powiększ">🔍 Zoom</button>
+                </div>
+            `;
+
+            wrap.appendChild(img);
+            wrap.appendChild(caption);
+
+            if (bubble) {
+                bubble.appendChild(wrap);
+                scrollBot();
+            }
+        }
+
+        function openVisionFullscreen(src, meta) {
+            const overlay = document.createElement('div');
+            overlay.className = 'vision-fullscreen';
+            overlay.onclick = () => overlay.remove();
+
+            const img = document.createElement('img');
+            img.src = src;
+            overlay.appendChild(img);
+            document.body.appendChild(overlay);
+
+            // ESC to close
+            const esc = (e) => { if (e.key === 'Escape') { overlay.remove(); document.removeEventListener('keydown', esc); } };
+            document.addEventListener('keydown', esc);
+        }
+
+        function downloadVisionImage(url, filename) {
+            if (!url) return;
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        // ═══════════ SEARCH PANEL HANDLER ═══════════
+        function toggleSearchPanel() {
+            const panel = document.getElementById('search-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                document.getElementById('vision-panel').classList.remove('open');
+                document.getElementById('skill-panel').classList.remove('open');
+                document.getElementById('history-panel').classList.remove('open');
+                document.getElementById('sync-panel').classList.remove('open');
+                document.getElementById('prompt-panel').classList.remove('open');
+            }
+        }
+
+        function toggleVisionPanel() {
+            const panel = document.getElementById('vision-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                document.getElementById('search-panel').classList.remove('open');
+                document.getElementById('skill-panel').classList.remove('open');
+                document.getElementById('history-panel').classList.remove('open');
+                document.getElementById('sync-panel').classList.remove('open');
+                document.getElementById('prompt-panel').classList.remove('open');
+            }
+        }
+
+        function toggleSkillPanel() {
+            const panel = document.getElementById('skill-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                document.getElementById('search-panel').classList.remove('open');
+                document.getElementById('vision-panel').classList.remove('open');
+                document.getElementById('history-panel').classList.remove('open');
+                document.getElementById('sync-panel').classList.remove('open');
+                document.getElementById('prompt-panel').classList.remove('open');
+                refreshSkillsList();
+            }
+        }
+
+        function toggleHistoryPanel() {
+            const panel = document.getElementById('history-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                document.getElementById('search-panel').classList.remove('open');
+                document.getElementById('vision-panel').classList.remove('open');
+                document.getElementById('skill-panel').classList.remove('open');
+                document.getElementById('sync-panel').classList.remove('open');
+                document.getElementById('prompt-panel').classList.remove('open');
+                loadSessions();
+            }
+        }
+
+        function toggleSyncPanel() {
+            const panel = document.getElementById('sync-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                document.getElementById('search-panel').classList.remove('open');
+                document.getElementById('vision-panel').classList.remove('open');
+                document.getElementById('skill-panel').classList.remove('open');
+                document.getElementById('history-panel').classList.remove('open');
+                document.getElementById('prompt-panel').classList.remove('open');
+            }
+        }
+
+        function togglePromptPanel() {
+            const panel = document.getElementById('prompt-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                document.getElementById('search-panel').classList.remove('open');
+                document.getElementById('vision-panel').classList.remove('open');
+                document.getElementById('skill-panel').classList.remove('open');
+                document.getElementById('history-panel').classList.remove('open');
+                document.getElementById('sync-panel').classList.remove('open');
+            } else {
+                // Save modifier when panel is closed (Apply clicked)
+                localStorage.setItem('kessi_modifier', document.getElementById('prompt-modifier').value);
+            }
+        }
+
+        function resetPromptTuner() {
+            document.getElementById('prompt-temperature').value = "0.8";
+            document.getElementById('prompt-temp-val').innerText = "0.8";
+            document.getElementById('prompt-modifier').value = "";
+            localStorage.removeItem('kessi_temp');
+            localStorage.removeItem('kessi_modifier');
+        }
+
+        let lastSearchResults = null;
+
+        async function runSearch() {
+            const query = document.getElementById('search-query').value.trim();
+            if (!query) { setSearchStatus('⚠️ Wpisz zapytanie'); return; }
+
+            const engine = document.getElementById('search-engine').value;
+            const category = document.getElementById('search-category').value;
+
+            setSearchStatus('🔍 Wyszukuję...');
+
+            try {
+                const resp = await fetch('/api/search/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query, engine, categories: category, max_results: 10 })
+                });
+                const data = await resp.json();
+                lastSearchResults = data;
+
+                if (data.success && data.results?.length > 0) {
+                    // Format results as markdown and add to chat
+                    let md = `🔍 **Wyniki**: "${esc(query)}" via *${esc(data.engine || engine)}*\n\n`;
+                    for (const r of data.results) {
+                        md += `**${r.index}. [${r.title}](${r.url})**\n${r.snippet || ''}\n\n`;
+                    }
+                    addMsgDOM(md, 'assistant');
+                    setSearchStatus(`✓ ${data.results.length} wyników`);
+                } else {
+                    setSearchStatus(`⚠️ ${data.error || 'Brak wyników'}`);
+                }
+            } catch (e) {
+                setSearchStatus(`✗ Błąd: ${e.message}`);
+            }
+        }
+
+        async function runFetchUrl() {
+            const url = document.getElementById('search-url').value.trim();
+            if (!url) { setSearchStatus('⚠️ Wpisz URL'); return; }
+
+            setSearchStatus('🌐 Pobieram...');
+
+            try {
+                const resp = await fetch('/api/search/url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, maxLength: 50000 })
+                });
+                const data = await resp.json();
+                lastSearchResults = data;
+
+                if (data.success) {
+                    let md = `🌐 **Pobrano**: [${esc(data.title || url)}](${esc(url)})\n`;
+                    if (data.description) md += `📝 *Opis*: ${esc(data.description)}\n`;
+                    if (data.keywords) md += `🏷️ *Tagi*: \`${esc(data.keywords)}\`\n`;
+                    md += `📄 ${esc(data.mimeType || 'text/html')} | ${data.contentLength || '?'} znaków\n\n---\n\n`;
+                    md += data.content || '(brak treści)';
+                    if (data.links?.length > 0) {
+                        md += `\n\n---\n📎 **Linki** (${data.links.length}):\n`;
+                        for (const l of data.links.slice(0, 8)) {
+                            md += `- [${l.text}](${l.url})\n`;
+                        }
+                    }
+                    addMsgDOM(md, 'assistant');
+                    setSearchStatus(`✓ Pobrano: ${data.title || url}`);
+                } else {
+                    setSearchStatus(`✗ ${data.error || 'Błąd pobierania'}`);
+                }
+            } catch (e) {
+                setSearchStatus(`✗ Błąd: ${e.message}`);
+            }
+        }
+
+        function injectSearchToChat() {
+            const query = document.getElementById('search-query').value.trim();
+            const url = document.getElementById('search-url').value.trim();
+            if (url) {
+                document.getElementById('prompt-in').value = `[KESSI:SEARCH] Pobierz i przeanalizuj treść: ${url}`;
+            } else if (query) {
+                document.getElementById('prompt-in').value = `[KESSI:SEARCH] Wyszukaj: ${query}`;
+            } else {
+                document.getElementById('prompt-in').value = '[KESSI:SEARCH] ';
+            }
+            document.getElementById('prompt-in').focus();
+            document.getElementById('search-panel').classList.remove('open');
+        }
+
+        function setSearchStatus(text) {
+            const el = document.getElementById('search-status');
+            if (el) el.textContent = text;
+        }
+
+        // ═══════════ VISION PANEL HANDLER ═══════════
+        async function runVision() {
+            const prompt = document.getElementById('vision-prompt').value.trim();
+            if (!prompt) { setVisionStatus('⚠️ Wpisz prompt'); return; }
+
+            const intent = document.getElementById('vision-intent').value;
+            const ratio = document.getElementById('vision-ratio').value;
+
+            setVisionStatus('🖌️ Generuję obraz...');
+
+            try {
+                const resp = await fetch('/api/vision/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt, style: intent, aspect_ratio: ratio })
+                });
+                const data = await resp.json();
+
+                if (data.success) {
+                    if (data.type === 'mermaid') {
+                        let md = `🎨 **Diagram Mermaid** (Intent: ${data.meta?.intent})\n\n\`\`\`mermaid\n${data.code}\n\`\`\`\n`;
+                        addMsgDOM(md, 'assistant');
+                        setVisionStatus(`✓ Wygenerowano diagram`);
+                    } else if (data.image) {
+                        const bubble = createStreamBubble();
+                        handleVisionEvent({
+                            imageBase64: data.image.base64,
+                            mimeType: data.image.mimeType,
+                            filename: data.image.filename,
+                            url: data.image.url,
+                            engine: data.meta?.engine,
+                            priority: data.meta?.priority,
+                            intent: data.meta?.intent,
+                            originalPrompt: data.meta?.originalPrompt,
+                            enhancedPrompt: data.meta?.enhancedPrompt
+                        }, bubble);
+                        bubble.removeAttribute('id');
+                        setVisionStatus(`✓ Wygenerowano obraz`);
+                    }
+                } else {
+                    setVisionStatus(`⚠️ ${data.error || 'Błąd generowania'}`);
+                }
+            } catch (e) {
+                setVisionStatus(`✗ Błąd: ${e.message}`);
+            }
+        }
+
+        function injectVisionToChat() {
+            const prompt = document.getElementById('vision-prompt').value.trim();
+            if (prompt) {
+                document.getElementById('prompt-in').value = `[KESSI:VISION] ${prompt}`;
+            } else {
+                document.getElementById('prompt-in').value = '[KESSI:VISION] ';
+            }
+            document.getElementById('prompt-in').focus();
+            document.getElementById('vision-panel').classList.remove('open');
+        }
+
+        function setVisionStatus(text) {
+            const el = document.getElementById('vision-status');
+            if (el) el.textContent = text;
+        }
+
+        // ═══════════ SKILL PANEL HANDLER ═══════════
+        async function refreshSkillsList() {
+            try {
+                const r = await fetch('/api/skills');
+                const d = await r.json();
+                const sel = document.getElementById('skill-select');
+                sel.innerHTML = '<option value="">-- Wybierz skill --</option>' +
+                    (d.skills || []).map(s => `<option value="${s}">${s}</option>`).join('');
+            } catch (e) { }
+        }
+
+        async function loadSkill() {
+            const name = document.getElementById('skill-select').value;
+            if (!name) return;
+            setSkillStatus('Wczytuję...');
+            try {
+                const r = await fetch(`/api/skills/${name}`);
+                const d = await r.json();
+                if (d.success) {
+                    document.getElementById('skill-name').value = name.replace(/\.(md|txt)$/, '');
+                    document.getElementById('skill-content').value = d.content;
+                    setSkillStatus('✓ Wczytano skill');
+                } else {
+                    setSkillStatus('⚠️ Błąd wczytywania');
+                }
+            } catch (e) {
+                setSkillStatus('✗ Błąd sieci');
+            }
+        }
+
+        async function saveSkill() {
+            const name = document.getElementById('skill-name').value.trim();
+            const content = document.getElementById('skill-content').value.trim();
+            if (!name || !content) { setSkillStatus('⚠️ Wpisz nazwę i treść'); return; }
+            setSkillStatus('Zapisuję...');
+            try {
+                const r = await fetch('/api/skills', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, content })
+                });
+                const d = await r.json();
+                if (d.success) {
+                    setSkillStatus(`✓ Zapisano jako ${d.filename}`);
+                    refreshSkillsList();
+                } else {
+                    setSkillStatus('⚠️ Błąd zapisu');
+                }
+            } catch (e) {
+                setSkillStatus('✗ Błąd sieci');
+            }
+        }
+
+        function injectSkillToChat() {
+            const name = document.getElementById('skill-name').value.trim();
+            const content = document.getElementById('skill-content').value.trim();
+            if (name && content) {
+                const cmd = `[KESSI:SKILL] Użyj umiejętności: ${name}\n\nTreść skilla:\n\`\`\`\n${content}\n\`\`\`\nPrzeanalizuj to i bądź gotowa do użycia.`;
+                document.getElementById('prompt-in').value = cmd;
+                document.getElementById('prompt-in').style.height = 'auto';
+                document.getElementById('prompt-in').style.height = (document.getElementById('prompt-in').scrollHeight) + 'px';
+                document.getElementById('prompt-in').focus();
+            } else {
+                document.getElementById('prompt-in').value = '[KESSI:SKILL] ';
+                document.getElementById('prompt-in').focus();
+            }
+            document.getElementById('skill-panel').classList.remove('open');
+        }
+
+        function injectHermes() {
+            const el = document.getElementById('prompt-in');
+            el.value = '[KESSI:HERMES] Uruchom sub-agenta i zleć mu: \n';
+            el.focus();
+            // Przewiń na koniec
+            el.selectionStart = el.selectionEnd = el.value.length;
+        }
+
+        function setSkillStatus(text) {
+            const el = document.getElementById('skill-status');
+            if (el) el.textContent = text;
+        }
+
+        async function searchKnowledge() {
+            const query = document.getElementById('knowledge-search-input').value.trim();
+            if (!query) return;
+
+            const resEl = document.getElementById('knowledge-results');
+            resEl.innerHTML = '<div style="color:var(--accent-gold)">🔍 Przeszukiwanie L3...</div>';
+
+            try {
+                const r = await fetch(`/api/knowledge/search?q=${encodeURIComponent(query)}`);
+                const d = await r.json();
+
+                if (d.results && d.results.length > 0) {
+                    resEl.innerHTML = d.results.map(r => `
+                        <div class="knowledge-result-item" style="padding:8px; border-bottom:1px solid #222; cursor:pointer;" onclick="loadKnowledgeFile('${r.path}')">
+                            <div style="color:var(--accent-gold); font-weight:bold;">📄 ${r.filename}</div>
+                            <div style="color:var(--text-dim); font-size:10px; margin-bottom:4px;">${r.path}</div>
+                            <div style="color:var(--text-secondary); line-height:1.3;">${esc(r.snippet)}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    resEl.innerHTML = '<div style="color:var(--text-dim)">Brak wyników w L3</div>';
+                }
+            } catch (e) {
+                resEl.innerHTML = '<div style="color:var(--error)">Błąd wyszukiwania</div>';
+            }
+        }
+
+        async function loadKnowledgeFile(relPath) {
+            setSkillStatus('Wczytuję z L3...');
+            try {
+                // We'll reuse the skill load logic if we can, or add a generic file reader
+                const r = await fetch(`/api/skills/${encodeURIComponent(relPath)}`);
+                const d = await r.json();
+                if (d.success) {
+                    document.getElementById('skill-name').value = relPath.split(/[\\\/]/).pop().replace(/\.(md|txt)$/, '');
+                    document.getElementById('skill-content').value = d.content;
+                    setSkillStatus('✓ Wczytano z L3');
+                } else {
+                    setSkillStatus('⚠️ Błąd wczytywania');
+                }
+            } catch (e) {
+                setSkillStatus('✗ Błąd sieci');
+            }
+        }
+
+        // ═══════════ SYNC PANEL HANDLER ═══════════
+        async function runSystemSnapshot(action) {
+            const statusEl = document.getElementById('sync-status');
+            statusEl.textContent = '⏳ Wykonywanie operacji tarczy...';
+            statusEl.className = 'search-status';
+
+            try {
+                const response = await fetch('/api/snapshot/system', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    statusEl.textContent = '✅ ' + data.message;
+                    statusEl.className = 'search-status success';
+                    if (action === 'restore') {
+                        setTimeout(() => location.reload(), 2000);
+                    }
+                } else {
+                    statusEl.textContent = '❌ ' + data.error;
+                    statusEl.className = 'search-status error';
+                }
+            } catch (err) {
+                statusEl.textContent = '❌ Błąd serwera tarczy.';
+                statusEl.className = 'search-status error';
+            }
+        }
+
+        async function runLocalBackup() {
+            const path = document.getElementById('sync-path').value.trim();
+            if (!path) { setSyncStatus('⚠️ Podaj ścieżkę do folderu!'); return; }
+
+            setSyncStatus('💾 Kopiowanie plików...');
+            try {
+                const r = await fetch('/api/sync/local', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'backup', path })
+                });
+                const d = await r.json();
+                if (d.success) {
+                    setSyncStatus('✓ Zapisano kopię zapasową');
+                    addLog('Backup wykonany', 'ok');
+                } else {
+                    setSyncStatus(`⚠️ Błąd: ${d.error}`);
+                }
+            } catch (e) {
+                setSyncStatus('✗ Błąd połączenia');
+            }
+        }
+
+        async function runLocalRestore() {
+            const path = document.getElementById('sync-path').value.trim();
+            if (!path) { setSyncStatus('⚠️ Podaj ścieżkę do folderu!'); return; }
+
+            if (!confirm(`Czy na pewno chcesz nadpisać obecną historię i wiedzę plikami z ${path}? To działanie jest nieodwracalne.`)) return;
+
+            setSyncStatus('📥 Przywracanie plików...');
+            try {
+                const r = await fetch('/api/sync/local', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'restore', path })
+                });
+                const d = await r.json();
+                if (d.success) {
+                    setSyncStatus('✓ Przywrócono pomyślnie');
+                    addLog('Odtworzono z backupu', 'ok');
+                    loadSessions();
+                    refreshSkillsList();
+                } else {
+                    setSyncStatus(`⚠️ Błąd: ${d.error}`);
+                }
+            } catch (e) {
+                setSyncStatus('✗ Błąd połączenia');
+            }
+        }
+
+        function setSyncStatus(text) {
+            const el = document.getElementById('sync-status');
+            if (el) el.textContent = text;
+        }
+
+        // Enter         // ═══════════ SELF-REPAIR ENGINE ═══════════
+        async function selfRepair(autoFix = false) {
+            addLog('🔧 Uruchamiam diagnostykę systemu...', 'info');
+            try {
+                const r = await fetch('/api/self_repair');
+                const report = await r.json();
+
+                const statusColor = report.status === 'HEALTHY' ? 'var(--success)' :
+                    report.status === 'DEGRADED' ? 'var(--warning)' : 'var(--error)';
+                const statusIcon = report.status === 'HEALTHY' ? '✅' :
+                    report.status === 'DEGRADED' ? '⚠️' : '🚨';
+
+                let html = `<div style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">`;
+                html += `<div style="color:${statusColor};font-weight:700;margin-bottom:8px;">${statusIcon} SELF-REPAIR: ${report.status}</div>`;
+                html += `<div style="color:var(--text-dim);margin-bottom:10px;">${report.summary}</div>`;
+
+                const failed = report.checks.filter(c => !c.ok);
+                const ok = report.checks.filter(c => c.ok);
+
+                if (failed.length > 0) {
+                    html += `<div style="color:var(--error);margin-bottom:6px;">❌ Problemy (${failed.length}):</div>`;
+                    failed.forEach(c => {
+                        html += `<div style="padding:3px 0 3px 10px;border-left:2px solid var(--error);margin:3px 0;">`;
+                        html += `<span style="color:var(--text-primary)">${c.name}</span>: <span style="color:var(--error)">${c.detail}</span>`;
+                        if (c.fix) html += `<br><span style="color:var(--text-dim);font-size:0.7rem;">→ ${c.fix}</span>`;
+                        html += `</div>`;
+                    });
+                }
+
+                html += `<div style="color:var(--success);margin:8px 0 4px;">✅ OK (${ok.length}/${report.checks.length})</div>`;
+
+                if (autoFix && failed.length > 0) {
+                    html += `<div style="color:var(--accent-gold);margin-top:8px;">🔧 Uruchamiam auto-fix...</div>`;
+                    const fixR = await fetch('/api/self_repair/fix', { method: 'POST' });
+                    const fixD = await fixR.json();
+                    if (fixD.actions?.length > 0) {
+                        html += fixD.actions.map(a => `<div style="padding:2px 0;">${a}</div>`).join('');
+                    }
+                }
+
+                html += `</div>`;
+
+                // Wyślij raport jako wiadomość meta do czatu
+                addMsg('kessi', `## 🔧 Raport Diagnostyczny Systemu\n\n**Status: ${report.status}**\n\n${report.summary}\n\n${failed.length > 0
+                        ? '### ❌ Problemy:\n' + failed.map(c => `- **${c.name}**: ${c.detail}${c.fix ? `\n  > Fix: ${c.fix}` : ''}`).join('\n')
+                        : '### Wszystkie moduły sprawne!'
+                    }${autoFix && failed.length > 0 ? '\n\n### 🔧 Auto-fix wykonany:\n' + (await fetch('/api/self_repair').then(r => r.json())).summary : ''}`);
+
+                addLog(`🔧 Diagnostyka zakończona: ${report.status} (${failed.length} błędów)`, failed.length === 0 ? 'ok' : 'warn');
+            } catch (e) {
+                addLog('✗ Błąd diagnostyki: ' + e.message, 'err');
+            }
+        }
+
+        // Obsługa komendy [KESSI:SELF_REPAIR] w promptach
+        document.addEventListener('DOMContentLoaded', () => {
+            const promptInput = document.getElementById('prompt-in');
+            if (promptInput) {
+                promptInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        const val = promptInput.value.trim();
+                        if (val === '[KESSI:SELF_REPAIR]') {
+                            e.preventDefault();
+                            promptInput.value = '';
+                            selfRepair(true);
+                        }
+                    }
+                });
+            }
+            // Enter key handlers for search inputs
+            const queryInput = document.getElementById('search-query');
+            const urlInput = document.getElementById('search-url');
+            if (queryInput) queryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runSearch(); });
+            if (urlInput) urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runFetchUrl(); });
+        });
+
+        // ═══════════ MONITOR ═══════════
+        function addLog(m, t = 'info') { const ts = new Date().toLocaleTimeString(); logs.unshift({ ts, m, cls: t === 'ok' ? 'log-ok' : t === 'err' ? 'log-err' : t === 'warn' ? 'log-warn' : '' }); if (logs.length > 50) logs.pop(); refreshLogs(); }
+        function refreshLogs() { const el = document.getElementById('ov-content'); if (el) el.innerHTML = logs.map(l => `<div class="log-entry"><span style="color:var(--text-dim)">[${l.ts}]</span> <span class="${l.cls}">${l.m}</span></div>`).join(''); }
+        function showMonitor() { fetchSystemInfo(); document.getElementById('overlay').classList.add('open'); refreshLogs(); }
+        function closeOv() { document.getElementById('overlay').classList.remove('open'); }
+
+        // ═══════════ SIDEBAR TOGGLE ═══════════
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth <= 900) {
+                sidebar.classList.toggle('mobile-open');
+            } else {
+                const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('kessi_sidebar_collapsed', isCollapsed);
+            }
+        }
+
+        // Restore sidebar state
+        if (window.innerWidth > 900 && localStorage.getItem('kessi_sidebar_collapsed') === 'true') {
+            document.body.classList.add('sidebar-collapsed');
+        }
+
+        init();
+
+        // ═══════════ PWA: Service Worker Registration ═══════════
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => addLog('⚡ PWA: Service Worker aktywny', 'ok'))
+                    .catch(err => console.warn('[SW] Registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
